@@ -411,6 +411,7 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
 .exbox{display:flex;flex-direction:column;gap:6px;margin:.6rem 0}
 .exgrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .exgrp>b{font-size:.82rem;color:var(--navy);min-width:8.5em}
+a.chip{text-decoration:none;display:inline-block}
 </style>
 </head>
 <body>
@@ -755,6 +756,7 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
         </div>
         <div class="pick"><h4><span class="pn">④</span> 내 자격증 <span class="note">가진 자격증만 눌러요 (다시 누르면 취소)</span></h4>
           <div class="tabs" id="cCerts"></div>
+          <details class="pjtog"><summary>자격증 설명 바로 보기</summary><div class="exrow" id="cCertInfo"></div></details>
           <div class="inputs"><label class="field">그 밖의 자격증<input id="cOther" placeholder="예: 한국사능력검정시험 3급, 토익 600점"></label></div>
           <p class="note">국가자격은 큐넷, 컴퓨터활용능력·워드프로세서는 대한상공회의소, ITQ·GTQ는 한국생산성본부 이름 그대로예요. 바리스타는 민간자격이라 발급 기관을 함께 적어요. 목록에 없는 건 아래 칸에 적어요.</p>
         </div>
@@ -1521,7 +1523,7 @@ const PC2 = () => {
   return ["너는 특성화고 학생의 취업을 돕는 선생님이야.\n나는 ", ...me(), "이야. ", ...goal,
     "내 자격증: ", F(haveLine(), "가진 자격증 (없으면 '아직 없음')"), "\n\n",
     st.plan === "진학" ? "그 학과 공부와 이어지고 이 직무에도 도움이 되는 자격증을 표로 정리해 줘.\n" : st.plan === "아직 모름" ? "이 직무에 필요한 자격증을 표로 정리해 줘. 취업할 때와 진학할 때 모두 도움이 되는 자격증이 있으면 따로 표시해 줘.\n" : "이 직무에 필요한 자격증을 표로 정리해 줘.\n",
-    "표: 자격증 이름 / 중요도(필수·우대·있으면 좋음) / 종류(국가기술자격·국가전문자격·민간자격) / 시행 기관 / 고등학생 응시 가능 여부 / 내 상태(있음·없음) / 확인 사이트\n\n규칙:\n- 확인 사이트 칸에는 아래 주소 중 맞는 것 하나만 써. 다른 주소는 만들지 마.\n  국가기술자격·국가전문자격 → https://www.q-net.or.kr\n  컴퓨터활용능력·워드프로세서 → https://license.korcham.net\n  ITQ·GTQ → https://license.kpc.or.kr\n  그 밖의 민간자격 → https://www.pqi.or.kr (자격 이름으로 검색)\n- 자격증 이름과 시행 기관은 정확한 공식 이름만 써. 확실하지 않으면 지어내지 말고 \"확인 필요\"라고 써.\n- 개수를 늘리지 말고, 이 직무에 가장 중요한 자격증 2~3개에만 ★를 붙여 줘.\n- 마지막에 내가 앞으로 6개월 동안 할 일 3가지를 순서대로 알려 줘."];
+    "표: 자격증 이름 / 한 줄 설명(어떤 일을 할 수 있다는 자격인지, 시험은 필기·실기 중 무엇인지) / 중요도(필수·우대·있으면 좋음) / 종류(국가기술자격·국가전문자격·민간자격) / 시행 기관 / 고등학생 응시 가능 여부 / 내 상태(있음·없음) / 확인 사이트\n\n규칙:\n- 확인 사이트 칸에는 아래 주소 중 맞는 것 하나만 써. 다른 주소는 만들지 마.\n  국가기술자격·국가전문자격 → https://www.q-net.or.kr\n  컴퓨터활용능력·워드프로세서 → https://license.korcham.net\n  ITQ·GTQ → https://license.kpc.or.kr\n  그 밖의 민간자격 → https://www.pqi.or.kr (자격 이름으로 검색)\n- 자격증 이름과 시행 기관은 정확한 공식 이름만 써. 확실하지 않으면 지어내지 말고 \"확인 필요\"라고 써.\n- 개수를 늘리지 말고, 이 직무에 가장 중요한 자격증 2~3개에만 ★를 붙여 줘.\n- 마지막에 내가 앞으로 6개월 동안 할 일 3가지를 순서대로 알려 줘."];
 };
 const PC4 = () => {
   if (st.adMode === "major") return ["나는 ", ...me(), "이고, 졸업 후 '", F(v("cMajor"), "희망 학과"), "'에 진학하고 싶어.\n이 학과를 고등학생이 이해할 수 있는 말로 표로 정리해 줘.\n표: 배우는 과목 예시 / 졸업 후 많이 가는 직무 / 지금 특성화고에서 준비하면 좋은 것 / 내 전공과 이어지는 점\n입시 전형, 모집 인원, 경쟁률처럼 해마다 바뀌는 정보는 지어내지 말고 \"대학 입학처 확인 필요\"라고 써 줘.\n내 준비: ", F(haveLine(), "자격증"), ", 경험 ", F(JA.expLine(), "경험")];
@@ -1548,7 +1550,8 @@ const MAP = () => {
 
 function renderCertStatic() {
   const list = CERTS[sid()].concat(Object.keys(st.certs).filter((k) => !CERTS[sid()].includes(k)));
-  $("cCerts").innerHTML = list.map((c) => { const s = st.certs[c]; return '<button class="tab cstate ' + (s === "있음" ? "has" : "") + '" type="button" data-cert="' + esc(c) + '">' + (s ? "✔ " : "") + esc(c) + "</button>"; }).join("");
+  $("cCertInfo").innerHTML = '<span class="note">🔎 자격증이 뭔지 궁금하면 눌러요</span> ' + list.map((c) => { const q = c.replace(/\s*\(.*\)$/, ""); return '<a class="chip" href="https://search.naver.com/search.naver?query=' + encodeURIComponent(q + " 자격증") + '" target="_blank" rel="noopener">' + esc(q) + " ↗</a>"; }).join(" ");
+  $("cCerts").innerHTML = list.map((c) => { const s = st.certs[c]; return '<button class="tab cstate ' + (s === "있음" ? "has" : "") + '" type="button" data-cert="' + esc(c) + '">' + esc(c) + "</button>"; }).join("");
   $("cPlan").innerHTML = PLANS.map((p) => '<button class="tab" type="button" data-plan="' + p + '" aria-selected="' + (st.plan === p) + '">' + p + "</button>").join("");
   $("cMajorBox").hidden = !(st.plan === "진학" || st.adMode === "major");
   $("cMajorPick").hidden = st.adMode !== "major";
