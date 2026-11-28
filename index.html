@@ -720,6 +720,12 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
 <article class="stepcard" id="c2">
   <div class="head" role="button" tabindex="0"><span class="num">1</span><h3>작업대: AI로 내 직무의 자격증 지도 만들기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
+    <div class="teacher-only tpanel">
+      <h4>🧪 선생님 테스트: 2차시 가상 학생 고르기 <span class="note">선생님 모드에서만 보여요. 누르면 1~4단계 작업대가 한 번에 채워져요</span></h4>
+      <p><button class="chip" type="button" id="t2Reset">🧹 테스트 값 모두 지우기 (새로 시작)</button></p>
+      <div class="cogrid small" id="t2Personas"></div>
+      <div id="t2Guide"></div>
+    </div>
     <details class="tipbox" style="margin-bottom:1rem"><summary>📚 자격증 기초 3가지 (먼저 읽어 봐요)</summary><div class="inner">
     <div class="tablewrap"><table>
       <tr><th>종류</th><th>누가 만들었나</th><th>예</th></tr>
@@ -1753,6 +1759,60 @@ document.addEventListener("click", (e) => {
   }
 });
 render();
+}
+
+{
+/* 2차시 선생님 테스트: 1차시와 같은 가상 학생 6명을 2차시 값으로 채워 본다 */
+const JA = window.JA;
+const { st, esc, $ } = JA;
+const P2 = [
+  { id: "u1", exp: { 봉사: "학교 축제 안내 도우미" }, name: "관광경영과 · 아직 모름 → 접객서비스", sid: "gj", job: "접객서비스", biz: "호텔·리조트", plan: "바로 취업",
+    certs: { "컴퓨터활용능력 2급": "준비 중" }, other: "", region: "경북 경주", wants: ["우리 지역 회사"] },
+  { id: "u2", exp: { 아르바이트: "카페 아르바이트" }, name: "관광경영과 · 호텔 객실관리", sid: "gj", job: "객실관리", biz: "호텔", plan: "바로 취업",
+    certs: { "컴퓨터활용능력 2급": "있음", "호텔서비스사": "준비 중" }, other: "토익 준비 중", region: "경북 경주, 부산", wants: ["대기업·중견기업 고졸 채용"] },
+  { id: "u3", exp: { 자격증: "바리스타 2급", 대회: "조주 대회 참가" }, name: "관광경영과 · 커피관리", sid: "gj", job: "커피관리", biz: "호텔 카페, 레스토랑", plan: "취업 후 진학",
+    certs: { "바리스타 (민간자격)": "있음", "조주기능사": "준비 중" }, other: "", region: "상관없음", wants: ["우리 지역 회사", "작아도 탄탄한 강소기업"] },
+  { id: "u4", exp: { 실습: "제과제빵 실습" }, name: "식품생명과학과 · 식품품질관리", sid: "sw", job: "식품품질관리", biz: "식품 공장", plan: "바로 취업",
+    certs: { "제과기능사": "준비 중" }, other: "", region: "경기 수원·화성", wants: ["대기업·중견기업 고졸 채용"] },
+  { id: "u5", exp: { 실습: "한방 원료 다루는 실습" }, name: "한방생명과학과 · 의약품품질관리", sid: "hb", job: "의약품품질관리", biz: "의약품 회사", plan: "취업 후 진학",
+    certs: { "컴퓨터활용능력 2급": "있음", "식품가공기능사": "준비 중" }, other: "", region: "상관없음", wants: ["공기업·공공기관 고졸 채용", "대기업·중견기업 고졸 채용"] },
+  { id: "u6", exp: { 동아리: "방송반 행사 영상 편집" }, name: "학과와 상관없이 · 영상편집", sid: "open", job: "영상편집", biz: "방송·영상 제작사", plan: "아직 모름",
+    certs: { "GTQ": "준비 중" }, other: "", region: "서울·경기", wants: ["작아도 탄탄한 강소기업"] },
+];
+const TODOS = ["12월까지 큐넷에서 ★ 자격증 시험 일정 확인하기", "1월까지 ★ 자격증 필기 원서 접수하기", "3월까지 고용24에 관심 공고 3개 저장하기"];
+const STEPS = [
+  ["1단계 자격증 지도", "오른쪽 프롬프트 복사 → AI 새 대화에 붙여 넣기", "자격증 표 + ★ 2~3개 + 6개월 할 일 3가지", "★ 자격증 이름을 큐넷에서 검색해 그대로 있는지"],
+  ["2단계 채용 정보 찾기", "같은 대화나 새 대화에 붙여 넣기 (검색되는 Gemini 추천)", "회사 종류 5개 표 + 검색어 5개 + 공고 3개 링크(또는 '찾지 못함')", "공고 링크가 실제로 열리는지, 마감일이 지났는지"],
+  ["3단계 공고 읽고 비교", "예시 공고가 이미 골라져 있어요 → 복사해서 붙여 넣기", "공고 표 + 지원 자격·우대 사항마다 ○△× + 채울 것 2가지", "팩트체크 토글의 프롬프트를 이어서 넣고, AI가 덧붙인 내용이 있는지"],
+  ["4단계 취업 준비 지도", "'할 일 3개 채우기'를 누르고 카드 확인", "직무·계획·자격증·읽은 공고·할 일이 한 장에", "빈칸이 없는지"],
+];
+let cur2 = "";
+function render2() {
+  const box = $("t2Personas"); if (!box) return;
+  box.innerHTML = P2.map((x) => '<button class="cbtn" type="button" data-p2="' + x.id + '" aria-pressed="' + (x.id === cur2) + '"><h3>' + esc(x.name) + '</h3><span class="meta">' +
+    esc(Object.keys(x.certs).map((k) => k + " " + x.certs[k]).join(", ")) + " · " + esc(x.region) + "</span></button>").join("");
+  $("t2Guide").innerHTML = cur2 ? '<p class="note">작업대 1~4단계가 이 학생처럼 채워졌어요. 아래 순서대로 프롬프트를 넣어 보세요.</p>' +
+    '<div class="tablewrap"><table><tr><th>단계</th><th>할 일</th><th>이런 답이 나오면 OK</th><th>확인할 것</th></tr>' +
+    STEPS.map((r) => "<tr>" + r.map((c, i) => "<td>" + (i === 0 ? "<b>" + esc(c) + "</b>" : esc(c)) + "</td>").join("") + "</tr>").join("") + "</table></div>" +
+    '<p><button class="chip" type="button" id="t2Todo">📝 4단계 할 일 3개 채우기</button></p>' : "";
+}
+const setVal = (id, val) => { const el = $(id); if (el) el.value = val; };
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.p2) {
+    const p = P2.find((x) => x.id === b.dataset.p2); cur2 = p.id;
+    st.sid = p.sid; st.plan = p.plan; st.certs = Object.assign({}, p.certs); st.wants = p.wants.slice(); st.adMode = "sample"; st.adIdx = 0; st.exp = Object.assign({}, p.exp);
+    setVal("cJob", p.job); setVal("cBiz", p.biz); setVal("cOther", p.other); setVal("cRegion", p.region);
+    setVal("iPick", p.job); setVal("iBiz", p.biz);
+    JA.rerender(); render2();
+  } else if (b.id === "t2Reset") {
+    try { localStorage.removeItem("jaJikmu"); } catch (err) {}
+    location.hash = "#c2"; location.reload();
+  } else if (b.id === "t2Todo") {
+    ["cTodo1", "cTodo2", "cTodo3"].forEach((id, i) => setVal(id, TODOS[i])); JA.refresh();
+  }
+});
+render2();
 }
 
 /* ===== 🧠 프롬프트 탭: 진단기 ===== */
