@@ -1003,6 +1003,26 @@ body.nbmode .docs-only{display:none!important}
     </table></div>
     <div class="say"><b>X-Y-Z 공식.</b> [Z 내가 한 행동]을 해서 [Y 숫자·전후 비교]만큼 [X 나아진 것]을 이뤘다. 위 예시에도 Z(메뉴를 줄이자고 제안), Y(20분 → 10분 정도), X(대기 시간 감소)가 다 있어요.</div>
     <div class="tip"><b>숫자는 내가 실제로 아는 것만.</b> AI가 "50% 단축", "팀장으로서" 같은 말을 넣으면 지워요. 면접에서 "어떻게 쟀어요?"라고 물으면 대답할 수 없거든요.</div>
+    <div class="followup" style="margin-top:1.4rem">
+      <h4>✍️ 직접 바꿔 보기 <span class="note">AI 없이 내 손으로 먼저 써 봐요</span></h4>
+      <div class="pick"><h4><span class="pn">①</span> 밋밋한 문장 하나 고르기 <span class="note">또는 내 문장을 직접 써요</span></h4>
+        <div class="tabs" id="eFlats"></div>
+        <label class="field">바꿀 문장<input id="eFlat" placeholder="예: 고객 응대를 잘합니다."></label>
+      </div>
+      <div class="pick"><h4><span class="pn">②</span> 내 경험으로 X·Y·Z 채우기 <span class="note">한 칸이 비어도 괜찮아요</span></h4>
+        <div class="inputs">
+          <label class="field">Z 내가 한 행동<input id="eZ" placeholder="예: 메뉴를 4개로 줄이자고 제안했다"></label>
+          <label class="field">Y 숫자·전후 비교<input id="eY" placeholder="예: 20분 → 10분 정도"></label>
+          <label class="field">X 나아진 것<input id="eX" placeholder="예: 손님 대기 시간이 줄었다"></label>
+        </div>
+        <p class="note" id="eXyzPreview"></p>
+      </div>
+      <div class="pick"><h4><span class="pn">③</span> 한 문장으로 이어 쓰기</h4>
+        <label class="field">내가 바꾼 문장<textarea id="eMine" placeholder="예: 축제 날 손님이 20분씩 기다리는 걸 보고 메뉴를 4개로 줄이자고 제안했고, 둘째 날은 대기 시간이 10분 정도로 줄었습니다."></textarea></label>
+      </div>
+      <div class="prompt"><div class="prompt-head">(선택) AI에게 질문만 받기<button class="copy" type="button" data-copy="pe1">복사</button></div><pre id="pe1"></pre></div>
+      <p class="note">AI가 대신 고쳐 쓰지 않고, 빠진 것을 채울 수 있게 <b>질문만</b> 해 줘요. 답은 내가 다시 써요.</p>
+    </div>
   </div>
 </article>
 
@@ -1065,7 +1085,15 @@ body.nbmode .docs-only{display:none!important}
         </div>
         <div class="pick"><h4><span class="pn">②</span> 회사·공고 정보</h4>
           <label class="field">하는 일 · 지원 자격 · 우대 사항<textarea id="eAdInfo" placeholder="2차시 공고가 있으면 자동으로 들어와요. 없으면 공고에서 붙여 넣어요"></textarea></label>
-          <label class="field">인재상 (회사 홈페이지에서 찾으면)<input id="eTalent" placeholder="예: 고객을 먼저 생각하는 사람"></label>
+          <label class="field">인재상 (찾았으면 적고, 못 찾았으면 비워 둬요)<input id="eTalent" placeholder="예: 고객을 먼저 생각하는 사람"></label>
+        </div>
+        <div class="pick"><h4><span class="pn">③</span> 🔗 공고와 내 경험 잇기 <span class="reqbadge">직접</span></h4>
+          <p class="note">위 공고에서 눈에 띄는 <b>키워드 3개</b>를 고르고, 내 경험 카드에서 이어지는 <b>장면 한 줄</b>을 적어요. 예: '고객 응대 경험 우대' ↔ '축제 카페에서 주문 순서를 바꾼 일'</p>
+          <div class="inputs">
+            <label class="field">공고 키워드 1<input id="eK1" placeholder="예: 고객 응대"></label><label class="field">↔ 내 경험 장면 1<input id="eL1" placeholder="예: 축제 카페에서 주문 순서를 바꾼 일"></label>
+            <label class="field">공고 키워드 2<input id="eK2" placeholder="예: 위생 관리"></label><label class="field">↔ 내 경험 장면 2<input id="eL2" placeholder="예: 실습 때 행주 교체 시간을 지킨 일"></label>
+            <label class="field">공고 키워드 3<input id="eK3" placeholder="예: 성실함"></label><label class="field">↔ 내 경험 장면 3<input id="eL3" placeholder="예: 자격증 실기 연습을 매일 한 일"></label>
+          </div>
         </div>
       </div>
       <div class="right">
@@ -1717,7 +1745,7 @@ st.eExp = st.eExp || "";
 st.eQ = st.eQ || "prep";
 st.eCoQ = st.eCoQ === undefined ? -1 : st.eCoQ;
 st.eChar = st.eChar || 500;
-JA.addText(["eExpLine", "eJob", "eQOwn", "eCharOwn", "eCo", "eAdInfo", "eTalent", "eFinal"]);
+JA.addText(["eFlat", "eZ", "eY", "eX", "eMine", "eK1", "eL1", "eK2", "eL2", "eK3", "eL3", "eExpLine", "eJob", "eQOwn", "eCharOwn", "eCo", "eAdInfo", "eTalent", "eFinal"]);
 
 const ad = () => (JA.ad ? JA.ad() : {});
 const adInfoAuto = () => { const a = ad(); return a.w ? "하는 일: " + a.w + "\n지원 자격: " + a.q + "\n우대 사항: " + a.p : (a.text || ""); };
@@ -1747,11 +1775,17 @@ const PE2 = () => {
   return [...head, "내가 고른 경험은 '", F(expName(), "경험 고르기"), "'이야. ", F(v("eExpLine"), "그 경험 한 줄"), "\n이 경험을 상황(언제·어디서·몇 명) → 내가 맡은 일 → 내가 한 행동 → 결과(숫자나 전후 비교) → 배운 점 순서로 인터뷰해 줘.", rules, card];
 };
 const PE3 = () => ["방금 만든 경험 카드로 자기소개서 문항에 답하는 글을 써 줘.\n\n문항: \"", F(question(), "문항 고르기"), "\"\n분량: 공백 포함 ", F(chars() ? chars() + "자" : "", "글자 수"), " 안팎 (넘지 않게)\n\n구성: 첫 문장에 하고 싶은 말(결론) → 상황 → 내가 한 행동 → 결과(X-Y-Z) → 배운 점과 '", F(job(), "지원 직무"), "' 직무의 연결\n- 고등학생다운 쉽고 솔직한 말투로 써 줘. \"최고의\", \"완벽한\" 같은 부풀린 말은 쓰지 마.\n- 경험 카드에 없는 내용은 지어내지 말고 [여기에 ○○ 추가]로 남겨 줘.\n- 내 이름, 학교 이름은 넣지 마.\n- 다 쓰고 나서 내가 확인해야 할 문장(숫자·역할·결과)을 목록으로 보여 줘."];
-const PE4 = () => ["방금 쓴 자기소개서를 '", F(company(), "회사 이름"), "'의 '", F(job(), "지원 직무"), "' 지원용으로 바꿔 줘.\n\n[회사·공고 정보]\n", F(adInfo(), "공고의 하는 일·지원 자격·우대 사항"), "\n인재상: ", F(v("eTalent"), "인재상 (모르면 '확인 필요')"),
-  "\n\n[바꾸는 규칙]\n1. 공고의 '하는 일'과 '우대 사항'이 내 경험과 이어지는 부분을 1~2문장으로 분명하게 연결해 줘.\n2. 회사 정보는 위에 준 것만 써. 모르는 회사 정보는 지어내지 말고 [회사 정보 확인 필요]로 남겨 줘.\n3. 내 경험의 사실(숫자, 역할, 결과)은 바꾸지 마.\n4. 분량은 공백 포함 ", F(chars() ? chars() + "자" : "", "글자 수"), " 안팎으로 맞춰 줘.\n5. 바꾼 문장은 **굵게** 표시하고, 무엇을 왜 바꿨는지 3줄로 설명해 줘."];
+const FLATS = { "경주여자정보고": ["고객 응대를 잘합니다.", "외국어로 안내할 수 있습니다."], "수원농생명과학고": ["위생을 철저히 지킵니다.", "레시피를 꼼꼼히 지킵니다."], "한국한방고": ["원료를 꼼꼼히 확인합니다.", "실험 기록을 정확히 합니다."] };
+const flats = () => (FLATS[JA.school()] || []).concat(["책임감이 강합니다.", "협동심이 좋습니다."]);
+const PE1 = () => ["내가 쓴 자기소개서 문장을 X-Y-Z 공식으로 점검해 줘.\nX-Y-Z 공식: [Z 내가 한 행동]을 해서 [Y 숫자·전후 비교]만큼 [X 나아진 것]을 이뤘다.\n\n원래 문장: ", F(v("eFlat"), "바꿀 문장"), "\n내가 바꾼 문장: ", F(v("eMine"), "내가 바꾼 문장"), "\n\n[규칙]\n- 문장을 대신 고쳐 쓰지 마.\n- X, Y, Z 중 들어간 것과 빠진 것을 표로 보여 줘.\n- 빠진 것을 내가 채울 수 있게 쉬운 질문을 2개만 해 줘. 숫자는 내가 실제로 아는 것만 쓰게 해 줘."];
+const links = () => [1, 2, 3].map((i) => [v("eK" + i), v("eL" + i)]).filter(([k, l]) => k || l);
+const PE4 = () => ["방금 쓴 자기소개서를 '", F(company(), "회사 이름"), "'의 '", F(job(), "지원 직무"), "' 지원용으로 바꿔 줘.\n\n[회사·공고 정보]\n", F(adInfo(), "공고의 하는 일·지원 자격·우대 사항"), v("eTalent") ? "\n인재상: " + v("eTalent") : "",
+  "\n\n[내가 직접 고른 연결]\n", F(links().map(([k, l]) => "- 공고 키워드 '" + (k || "?") + "' ↔ 내 경험 '" + (l || "?") + "'").join("\n"), "공고 키워드 ↔ 내 경험 장면"),
+  "\n\n[바꾸는 규칙]\n1. 내가 고른 연결을 중심으로, 공고의 키워드와 내 경험이 이어지는 부분을 분명하게 써 줘. 연결은 내가 고른 것만 써.\n2. 회사 정보는 위에 준 것만 써. 모르는 회사 정보는 지어내지 말고 [회사 정보 확인 필요]로 남겨 줘.\n3. 내 경험의 사실(숫자, 역할, 결과)은 바꾸지 마.\n4. 분량은 공백 포함 ", F(chars() ? chars() + "자" : "", "글자 수"), " 안팎으로 맞춰 줘.\n5. 바꾼 문장은 **굵게** 표시하고, 무엇을 왜 바꿨는지 3줄로 설명해 줘."];
 const PE5 = () => ["이 자기소개서를 점검해 줘. 글은 고치지 말고 표로만 알려 줘.\n1. 문단마다 X(나아진 것), Y(숫자·전후 비교), Z(내가 한 행동) 중 빠진 것. 빠진 숫자는 지어내지 말고, 나에게 물어볼 질문으로 써 줘.\n2. 내가 실제로 하지 않았을 수 있는 과장된 표현 (예: 팀장으로서, 50% 단축, 최고의).\n3. 면접관이 물어볼 만한 꼬리 질문 3개."];
 
 function renderEssayStatic() {
+  $("eFlats").innerHTML = flats().map((x) => '<button class="tab" type="button" data-eflat="' + esc(x) + '" aria-selected="' + (v("eFlat") === x) + '">' + esc(x) + "</button>").join("");
   $("eExps").innerHTML = EXPS.map((x) => '<button class="tab" type="button" data-eexp="' + esc(x) + '" aria-selected="' + (st.eExp === x) + '">' + esc(x) + "</button>").join("");
   $("eExpLineBox").hidden = st.eExp === "없는 것 같아요";
   const qs = coQs();
@@ -1774,7 +1808,9 @@ function renderEssayPrompts() {
   if (!$("eCo").value) $("eCo").placeholder = ad().company ? ad().company + " (2차시에서 불러옴)" : "예: ○○호텔";
   if (!$("eAdInfo").value) $("eAdInfo").placeholder = adInfoAuto() ? adInfoAuto() + "\n(2차시에서 불러옴)" : "공고에서 붙여 넣어요";
   $("eBox").innerHTML = "🎤 경험: <b>" + esc(st.eExp || "아직 없음") + "</b> · 문항: <b>" + esc(question() ? question().slice(0, 24) + (question().length > 24 ? "…" : "") : "아직 없음") + "</b> · 회사: <b>" + esc(company() || "아직 없음") + "</b>";
-  [["pe2", PE2], ["pe3", PE3], ["pe4", PE4], ["pe5", PE5]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
+  const z = v("eZ"), y = v("eY"), x = v("eX");
+  $("eXyzPreview").innerHTML = (z || y || x) ? "🧩 조립해 보면: <b>" + esc(z || "[Z]") + "</b> → <b>" + esc(y || "[Y]") + "</b> → <b>" + esc(x || "[X]") + "</b><br>이 순서로 ③에 한 문장을 직접 써 봐요." : "세 칸을 채우면 여기에 순서대로 모여요.";
+  [["pe1", PE1], ["pe2", PE2], ["pe3", PE3], ["pe4", PE4], ["pe5", PE5]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
   count();
 }
 JA.staticHooks.push(renderEssayStatic);
@@ -1782,7 +1818,8 @@ JA.promptHooks.push(renderEssayPrompts);
 
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.eexp) { st.eExp = b.dataset.eexp; JA.rerender(); }
+  if (b.dataset.eflat) { $("eFlat").value = b.dataset.eflat; $("eFlat").dispatchEvent(new Event("input", { bubbles: true })); JA.rerender(); }
+  else if (b.dataset.eexp) { st.eExp = b.dataset.eexp; JA.rerender(); }
   else if (b.dataset.ecoq) { const i = +b.dataset.ecoq; st.eCoQ = st.eCoQ === i ? -1 : i; JA.rerender(); }
   else if (b.dataset.eq) { st.eQ = b.dataset.eq; st.eCoQ = -1; JA.rerender(); }
   else if (b.dataset.echar) { st.eChar = b.dataset.echar === "직접" ? "직접" : +b.dataset.echar; st.eCoQ = -1; JA.rerender(); }
