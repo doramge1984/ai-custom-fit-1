@@ -1175,7 +1175,7 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
 </div></section>
 <footer>2026 딜로이트·JA Korea AI Custom-Fit · 1회차 · 선물</footer>
 </main>
-<div class="tbar"><button id="tLock" type="button" title="선생님 모드">🔒</button><form id="tForm" hidden><input id="tPin" type="password" inputmode="numeric" placeholder="선생님 비밀번호" aria-label="선생님 비밀번호"><button type="submit">확인</button></form></div>
+<div class="tbar"><button id="tLock" type="button" title="선생님 모드">🔒</button><div id="tForm" hidden><input id="tPin" type="password" inputmode="numeric" placeholder="선생님 비밀번호" aria-label="선생님 비밀번호"><button type="button" id="tOk">확인</button></div></div>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -2123,10 +2123,12 @@ document.addEventListener("click", (e) => {
   if (b.dataset.reveal) { const q = document.getElementById(b.dataset.reveal); const on = q.classList.toggle("revealed"); b.textContent = on ? "🙈 정답 가리기" : "👩‍🏫 정답 보기 (선생님)"; }
   if (b.id === "tLock") { if (document.body.classList.contains("teacher")) setT(false); else document.getElementById("tForm").hidden = false; }
 });
-document.getElementById("tForm").addEventListener("submit", (e) => {
-  e.preventDefault(); const i = document.getElementById("tPin");
-  if (i.value === "1201") { setT(true); e.target.hidden = true; i.value = ""; } else { i.value = ""; i.placeholder = "다시 입력"; }
-});
+const tryPin = () => {
+  const i = document.getElementById("tPin");
+  if (i.value.trim() === "1201") { setT(true); document.getElementById("tForm").hidden = true; i.value = ""; } else { i.value = ""; i.placeholder = "다시 입력"; }
+};
+document.getElementById("tOk").addEventListener("click", tryPin);
+document.getElementById("tPin").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); tryPin(); } });
 show();
 }
 
