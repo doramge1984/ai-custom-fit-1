@@ -300,6 +300,18 @@ p.warn{margin:0}
 img.shot{display:block;max-width:100%;height:auto;margin:10px 0 6px;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(36,53,81,.08)}
 .introimg{display:block;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(36,53,81,.10)}
 .introimg img{display:block;width:100%;height:auto}
+
+/* 프롬프트의 비밀 */
+.secret{max-width:1080px;margin:1.4rem auto;padding:1.4rem 1.6rem;border-radius:18px;background:#fff;border:2px dashed #e5484d;box-shadow:0 6px 20px rgba(30,40,80,.06)}
+.secret h3{margin:0 0 .6rem;font-size:1.25rem}
+.secret .red{color:#e5484d;font-weight:700}
+.secret-pre{white-space:pre-wrap;background:#f6f7fb;border-radius:12px;padding:1rem 1.1rem;font-size:.95rem;line-height:1.7;margin:.6rem 0 1rem}
+.secret-pre .red{background:#ffe9ea;border-radius:4px;padding:0 .2rem}
+.secret-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:.8rem}
+.secret-grid>div{background:#f6f7fb;border-radius:12px;padding:.8rem 1rem}
+.secret-grid>div:last-child{background:#fff1f1}
+.secret-grid h4{margin:0 0 .3rem}
+@media(max-width:700px){.secret-grid{grid-template-columns:1fr}.secret{margin:1rem .6rem;padding:1rem}}
 </style>
 </head>
 <body>
@@ -551,6 +563,23 @@ img.shot{display:block;max-width:100%;height:auto;margin:10px 0 6px;border:1px s
     <pre id="p6" hidden></pre><div id="jcard" hidden></div>
   </div>
 </article>
+
+<section class="secret">
+  <h3>🔍 방금 쓴 프롬프트의 비밀</h3>
+  <p>3단계에서 "아직 하고 싶은 일을 모르겠어요"를 고르면 이런 프롬프트가 만들어져요. <b class="red">빨간 문장</b>을 찾아봐요.</p>
+  <pre class="secret-pre">너는 특성화고 학생의 진로를 돕는 상담 선생님이야.
+나는 특성화고 2학년이고, 아직 끌리는 분야도 없어.
+<span class="red">나에게 맞는 직무를 찾도록 질문을 한 번에 하나씩, 5개만 해 줘.</span>
+(좋아하는 것, 잘했던 경험, 혼자/함께 일하기, 사람·물건·데이터 중 편한 것, 일하고 싶은 장소)
+내가 답하기 전에는 다음 질문으로 넘어가지 마.
+질문이 끝나면 고졸로 지원할 수 있는 직무 3개를 표로 추천해 줘.</pre>
+  <div class="secret-grid">
+    <div><h4>보통 프롬프트</h4><p>내가 AI에게 묻고, AI가 답해요.<br><span class="note">"나에게 맞는 직무 알려 줘" → 아무에게나 맞는 답</span></p></div>
+    <div><h4>이 프롬프트</h4><p><b>AI가 나에게 묻게</b> 일을 시켜요.<br><span class="note">내 대답을 모은 다음에 추천 → 나에게 맞춘 답</span></p></div>
+  </div>
+  <p>이렇게 AI가 <b>어떻게 일할지</b>를 정해 주는 프롬프트를 <b>메타프롬프트</b>라고 불러요. 특히 AI가 나에게 질문하게 하는 방식은 <b>역질문 프롬프트</b>라고도 해요.</p>
+  <div class="tip">💡 <b>다른 데서도 써 봐요.</b> "○○를 하려고 해. 필요한 걸 나에게 한 번에 하나씩 물어봐 줘." 3차시 자기소개서에서도 이 방법으로 내 경험을 꺼내요.</div>
+</section>
 
 <article class="stepcard collapsed" id="j5">
   <div class="head" role="button" tabindex="0"><span class="num">5</span><h3>후보 확인하기: 공식 사이트 + 작게 해 보기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
