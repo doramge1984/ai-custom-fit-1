@@ -412,6 +412,7 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
 .exgrp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .exgrp>b{font-size:.82rem;color:var(--navy);min-width:8.5em}
 a.chip{text-decoration:none;display:inline-block}
+.followup{background:#f4f7ff;border:2px dashed #7c9cf0;border-radius:18px;padding:14px 16px;margin-top:1.4rem}.followup>h4{margin:0 0 .6rem;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -764,6 +765,20 @@ a.chip{text-decoration:none;display:inline-block}
       <div class="right">
         <div class="prompt"><div class="prompt-head">AI 자격증 지도<button class="copy" type="button" data-copy="pc2">복사</button></div><pre id="pc2"></pre></div>
         <p class="note">복사 → AI에 붙여 넣기 → ★ 2~3개에 동그라미, "확인 필요"에 표시</p>
+      </div>
+    </div>
+    <div class="followup">
+      <h4>➕ 더 묻기: ★ 자격증 하나를 자세히 알아봐요 <span class="note">같은 대화창에 이어서 붙여 넣어요</span></h4>
+      <div class="bench">
+        <div class="left">
+          <div class="pick"><h4>어떤 자격증?</h4>
+            <div class="tabs" id="cFollowPick"></div>
+            <div class="inputs"><label class="field">목록에 없으면 직접 쓰기<input id="cFollow" placeholder="예: 호텔서비스사"></label></div>
+          </div>
+        </div>
+        <div class="right">
+          <div class="prompt"><div class="prompt-head">자격증 자세히 알아보기<button class="copy" type="button" data-copy="pcFollow">복사</button></div><pre id="pcFollow"></pre></div>
+        </div>
       </div>
     </div>
     <div class="tryup" style="margin-top:1.4rem">
@@ -1492,7 +1507,7 @@ st.certs = st.certs || {};
 st.adMode = st.adMode || "sample";
 st.adIdx = st.adIdx || 0;
 st.wants = st.wants || [];
-JA.addText(["cJob", "cBiz", "cMajor", "cOther", "cNeed", "cAdCo", "cAdJob", "cAdText", "cRegion", "cTodo1", "cTodo2", "cTodo3"]);
+JA.addText(["cFollow", "cJob", "cBiz", "cMajor", "cOther", "cNeed", "cAdCo", "cAdJob", "cAdText", "cRegion", "cTodo1", "cTodo2", "cTodo3"]);
 
 const sid = () => (st.sid || "etc");
 const job = () => v("cJob") || JA.pickJob();
@@ -1535,6 +1550,14 @@ const PCF = () => ["너는 특성화고 학생의 취업을 돕는 취업지원 
   "2. 고용24 같은 채용 사이트에서 이 직무 공고를 찾을 때 넣을 검색어 5개를 알려 줘.\n",
   "3. 인터넷 검색을 할 수 있으면, 지금 지원할 수 있는 고졸 채용 공고 3개를 회사 이름, 마감일, 공고 링크와 함께 찾아 줘. 찾지 못하면 지어내지 말고 \"찾지 못함\"이라고 써 줘.\n\n",
   "규칙: 회사 이름과 링크는 실제로 있는 것만 쓰고, 확실하지 않으면 \"확인 필요\"라고 써 줘.\n마지막에 내가 오늘 바로 해 볼 검색 1가지를 알려 줘."];
+const followName = () => v("cFollow") || st.follow || "";
+const PFOLLOW = () => [F(followName(), "자격증 이름"), " 자격증의 시험 과목, 응시 자격과 접수할 때 필요한 서류, 그리고 특성화고 학생 맞춤 공부 방법을 자세히 알려 줘.\n",
+  "나는 ", ...me(), "이고, '", F(job(), "관심 직무"), "' 직무를 준비하고 있어.\n\n",
+  "1. 시험 과목: 필기와 실기를 나눠서 표로 (과목 / 무엇을 보는지 / 시험 방식)\n",
+  "2. 응시 자격과 서류: 고등학생이 응시할 수 있는지, 접수할 때 필요한 것\n",
+  "3. 공부 방법: 학교 수업·실습과 연결해서 8주 계획을 주차별 표로\n",
+  "4. 이 자격증이 내 관심 직무에 어떻게 도움이 되는지 2줄\n\n",
+  "규칙: 시험 일정, 응시료, 합격 기준처럼 바뀔 수 있는 정보는 지어내지 말고 \"공식 사이트 확인 필요\"라고 써 줘.\n마지막에 이 자격증을 확인할 공식 사이트 주소를 하나 알려 줘. (국가자격은 https://www.q-net.or.kr, 컴퓨터활용능력·워드프로세서는 https://license.korcham.net, ITQ·GTQ는 https://license.kpc.or.kr, 그 밖의 민간자격은 https://www.pqi.or.kr)"];
 const PC5 = () => ["방금 표로 정리한 내용 중에서, 공고 원문에는 없는데 네가 덧붙이거나 짐작한 내용이 있으면 모두 알려 줘.\n그리고 마감일, 지원 자격, 근무 조건은 공고 원문 문장을 그대로 다시 보여 줘. 원문에 없으면 \"공고에 없음\"이라고 써 줘."];
 const MAP = () => {
   const a = JA.ad();
@@ -1550,6 +1573,7 @@ const MAP = () => {
 
 function renderCertStatic() {
   const list = CERTS[sid()].concat(Object.keys(st.certs).filter((k) => !CERTS[sid()].includes(k)));
+  $("cFollowPick").innerHTML = list.map((c) => '<button class="tab" type="button" data-follow="' + esc(c) + '" aria-selected="' + (st.follow === c && !v("cFollow")) + '">' + esc(c) + "</button>").join("");
   $("cCertInfo").innerHTML = '<span class="note">🔎 자격증이 뭔지 궁금하면 눌러요</span> ' + list.map((c) => { const q = c.replace(/\s*\(.*\)$/, ""); return '<a class="chip" href="https://search.naver.com/search.naver?query=' + encodeURIComponent(q + " 자격증") + '" target="_blank" rel="noopener">' + esc(q) + " ↗</a>"; }).join(" ");
   $("cCerts").innerHTML = list.map((c) => { const s = st.certs[c]; return '<button class="tab cstate ' + (s === "있음" ? "has" : "") + '" type="button" data-cert="' + esc(c) + '">' + esc(c) + "</button>"; }).join("");
   $("cPlan").innerHTML = PLANS.map((p) => '<button class="tab" type="button" data-plan="' + p + '" aria-selected="' + (st.plan === p) + '">' + p + "</button>").join("");
@@ -1564,7 +1588,7 @@ function renderCertStatic() {
 function renderCertPrompts() {
   if (!$("cJob").value) $("cJob").placeholder = JA.pickJob() ? JA.pickJob() + " (1차시에서 불러옴)" : "1차시 직무 카드에서 불러와요";
   $("cBox").innerHTML = "🪪 직무: <b>" + esc(job() || "아직 없음") + "</b> · 계획: <b>" + esc(st.plan) + "</b> · 자격증: <b>" + esc(haveLine() || "아직 없음") + "</b>";
-  [["pc2", PC2], ["pcF", PCF], ["pc4", PC4], ["pc5", PC5]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
+  [["pc2", PC2], ["pcFollow", PFOLLOW], ["pcF", PCF], ["pc4", PC4], ["pc5", PC5]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
   $("cfJob").innerHTML = "🪪 <b>" + esc(job() || "1단계에서 관심 직무를 먼저 적어요") + "</b>" + (biz() ? " · " + esc(biz()) : "");
   $("pc4Title").firstChild.textContent = st.adMode === "major" ? "희망 학과 알아보기" : "채용 공고 읽기";
   const map = MAP();
@@ -1579,6 +1603,7 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.cert) { const c = b.dataset.cert, s = st.certs[c]; if (!s) st.certs[c] = "있음"; else delete st.certs[c]; JA.rerender(); }
   else if (b.dataset.want) { const w = b.dataset.want; st.wants = st.wants.includes(w) ? st.wants.filter((x) => x !== w) : st.wants.concat(w); JA.rerender(); }
+  else if (b.dataset.follow) { st.follow = b.dataset.follow; $("cFollow").value = ""; JA.rerender(); }
   else if (b.dataset.plan) { st.plan = b.dataset.plan; JA.rerender(); }
   else if (b.dataset.admode) { st.adMode = b.dataset.admode; JA.rerender(); }
   else if (b.dataset.adidx) { st.adIdx = +b.dataset.adidx; JA.rerender(); }
