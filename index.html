@@ -1175,7 +1175,7 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
 </div></section>
 <footer>2026 딜로이트·JA Korea AI Custom-Fit · 1회차 · 선물</footer>
 </main>
-<div class="tbar"><button id="tLock" type="button" title="선생님 모드">🔒</button><div id="tForm" hidden><input id="tPin" type="password" inputmode="numeric" placeholder="선생님 비밀번호" aria-label="선생님 비밀번호"><button type="button" id="tOk">확인</button></div></div>
+<div class="tbar"><button id="tLock" type="button" title="선생님 모드">🔒</button><div id="tForm" hidden><input id="tPin" type="tel" inputmode="numeric" autocomplete="off" style="-webkit-text-security:disc" placeholder="선생님 비밀번호" aria-label="선생님 비밀번호"><button type="button" id="tOk">확인</button></div></div>
 <script>
 {
 const $ = (id) => document.getElementById(id);
@@ -2126,9 +2126,11 @@ document.addEventListener("click", (e) => {
 });
 const tryPin = () => {
   const i = document.getElementById("tPin");
-  if (i.value.trim() === "1201") { setT(true); document.getElementById("tForm").hidden = true; i.value = ""; } else { i.value = ""; i.placeholder = "다시 입력"; }
+  const val = i.value.replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xFEE0)).replace(/\D/g, "");
+  if (val === "1201") { setT(true); document.getElementById("tForm").hidden = true; i.value = ""; } else { i.value = ""; i.placeholder = "다시 입력"; }
 };
 document.getElementById("tOk").addEventListener("click", tryPin);
+document.getElementById("tPin").addEventListener("input", () => { const i = document.getElementById("tPin"); const val = i.value.replace(/[０-９]/g, (d) => String.fromCharCode(d.charCodeAt(0) - 0xFEE0)).replace(/\D/g, ""); if (val === "1201") tryPin(); });
 document.getElementById("tPin").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); tryPin(); } });
 show();
 }
