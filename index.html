@@ -733,18 +733,21 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
   </div></details>
     <div class="bench">
       <div class="left">
-        <div class="pick"><h4><span class="pn">①</span> 내 직무 <span class="note">1차시 4단계에 적은 "내 추천 직무"가 들어와요. 비어 있으면 여기에 적어요</span></h4>
+        <div class="pick"><h4><span class="pn">①</span> 내 학교·학과 <span class="note">1차시에서 골랐으면 이미 선택되어 있어요</span></h4>
+          <div class="tabs" data-schooltabs></div>
+        </div>
+        <div class="pick"><h4><span class="pn">②</span> 내 직무 <span class="note">1차시 4단계에 적은 "내 추천 직무"가 들어와요. 비어 있으면 여기에 적어요</span></h4>
           <div class="inputs">
             <label class="field">관심 직무<input id="cJob" placeholder="1차시 직무 카드에서 불러와요"></label>
             <label class="field">일하고 싶은 곳<input id="cBiz" placeholder="예: 호텔, 식품 공장"></label>
           </div>
           <details class="pjtog"><summary>1차시에서 못 골랐다면? 직무 골라 넣기</summary><div class="exbox"><div class="exgrp"><b>🏨 관광경영과</b><button class="chip" type="button" data-cjobex="객실관리|호텔">객실관리 · 호텔</button> <button class="chip" type="button" data-cjobex="항공객실서비스|항공사">항공객실서비스 · 항공사</button> <button class="chip" type="button" data-cjobex="커피관리|카페·외식 업체">커피관리 · 카페·외식 업체</button> <button class="chip" type="button" data-cjobex="전시기획|전시·행사 대행사">전시기획 · 전시·행사 대행사</button></div><div class="exgrp"><b>🍞 식품생명과학과</b><button class="chip" type="button" data-cjobex="식품품질관리|식품 공장">식품품질관리 · 식품 공장</button> <button class="chip" type="button" data-cjobex="제빵|베이커리·제과 회사">제빵 · 베이커리·제과 회사</button> <button class="chip" type="button" data-cjobex="건강기능식품제조가공|건강기능식품 회사">건강기능식품제조가공 · 건강기능식품 회사</button> <button class="chip" type="button" data-cjobex="농산식품유통|식품 유통 회사">농산식품유통 · 식품 유통 회사</button></div><div class="exgrp"><b>🌿 한방생명과학과</b><button class="chip" type="button" data-cjobex="화장품품질관리|화장품 회사">화장품품질관리 · 화장품 회사</button> <button class="chip" type="button" data-cjobex="의약품생산|의약품 제조 회사">의약품생산 · 의약품 제조 회사</button> <button class="chip" type="button" data-cjobex="바이오의약품품질관리|바이오 회사">바이오의약품품질관리 · 바이오 회사</button> <button class="chip" type="button" data-cjobex="병원행정|병원">병원행정 · 병원</button></div><div class="exgrp"><b>🌏 학과와 상관없이</b><button class="chip" type="button" data-cjobex="영상편집|방송·영상 제작사">영상편집 · 방송·영상 제작사</button> <button class="chip" type="button" data-cjobex="사무행정|중소·중견기업 사무실">사무행정 · 중소·중견기업 사무실</button></div></div></details>
         </div>
-        <div class="pick"><h4><span class="pn">②</span> 졸업 후 계획</h4>
+        <div class="pick"><h4><span class="pn">③</span> 졸업 후 계획</h4>
           <div class="tabs" id="cPlan"></div>
           <div class="inputs" id="cMajorBox" hidden><label class="field">가고 싶은 학과<input id="cMajor" placeholder="예: 호텔경영학과, 식품영양학과"></label></div>
         </div>
-        <div class="pick"><h4><span class="pn">③</span> 내 자격증 <span class="note">누를 때마다 없음 → 있음 → 준비 중</span></h4>
+        <div class="pick"><h4><span class="pn">④</span> 내 자격증 <span class="note">누를 때마다 없음 → 있음 → 준비 중</span></h4>
           <div class="tabs" id="cCerts"></div>
           <div class="inputs"><label class="field">그 밖의 자격증<input id="cOther" placeholder="예: 한국사능력검정 3급 있음, 토익 준비 중"></label></div>
           <p class="note">국가자격은 큐넷, 컴퓨터활용능력은 대한상공회의소 이름 그대로예요. 바리스타는 민간자격이라 발급 기관을 함께 적어요.</p>
@@ -816,7 +819,7 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
           <div class="inputs"><label class="field">회사 이름<input id="cAdCo" placeholder="예: ○○호텔"></label><label class="field">공고 직무<input id="cAdJob" placeholder="예: 객실 프런트"></label></div>
           <label class="field">공고 내용<textarea id="cAdText" placeholder="하는 일, 지원 자격, 우대 사항, 전형 순서, 마감일"></textarea></label>
         </div>
-        <div class="pick" id="cMajorPick" hidden><h4><span class="pn">②</span> 가고 싶은 학과</h4><p class="note">1단계 ②의 '가고 싶은 학과' 칸에 적은 학과가 들어가요.</p></div>
+        <div class="pick" id="cMajorPick" hidden><h4><span class="pn">②</span> 가고 싶은 학과</h4><p class="note">1단계 ③의 '가고 싶은 학과' 칸에 적은 학과가 들어가요.</p></div>
       </div>
       <div class="right">
         <div class="prompt"><div class="prompt-head" id="pc4Title">채용 공고 읽기<button class="copy" type="button" data-copy="pc4">복사</button></div><pre id="pc4"></pre></div>
@@ -898,12 +901,15 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
   <div class="m-body">
     <div class="bench">
       <div class="left">
-        <div class="pick"><h4><span class="pn">①</span> 어떤 경험으로 할까요? <span class="note">하나만</span></h4><div class="tabs" id="eExps"></div></div>
-        <div class="pick" id="eExpLineBox"><h4><span class="pn">②</span> 그 경험을 한 줄로</h4>
+        <div class="pick"><h4><span class="pn">①</span> 내 학교·학과 <span class="note">1차시에서 골랐으면 이미 선택되어 있어요</span></h4>
+          <div class="tabs" data-schooltabs></div>
+        </div>
+        <div class="pick"><h4><span class="pn">②</span> 어떤 경험으로 할까요? <span class="note">하나만</span></h4><div class="tabs" id="eExps"></div></div>
+        <div class="pick" id="eExpLineBox"><h4><span class="pn">③</span> 그 경험을 한 줄로</h4>
           <div class="inputs"><label class="field">언제, 무엇을<input id="eExpLine" placeholder="예: 2학년 1학기 호텔 실습 5일"></label></div>
           <p class="note">짧아도 괜찮아요. 자세한 건 AI가 물어봐요.</p>
         </div>
-        <div class="pick"><h4><span class="pn">③</span> 지원하려는 직무 <span class="note">1·2차시에서 자동으로</span></h4>
+        <div class="pick"><h4><span class="pn">④</span> 지원하려는 직무 <span class="note">1·2차시에서 자동으로</span></h4>
           <div class="inputs"><label class="field">직무<input id="eJob" placeholder="예: 호텔 프런트"></label></div>
         </div>
       </div>
