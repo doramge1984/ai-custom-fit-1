@@ -301,25 +301,73 @@ img.shot{display:block;max-width:100%;height:auto;margin:10px 0 6px;border:1px s
 .introimg{display:block;border-radius:16px;overflow:hidden;box-shadow:0 6px 20px rgba(36,53,81,.10)}
 .introimg img{display:block;width:100%;height:auto}
 
-/* 프롬프트의 비밀 */
-.secret{max-width:1080px;margin:1.4rem auto;padding:1.4rem 1.6rem;border-radius:18px;background:#fff;border:2px dashed #e5484d;box-shadow:0 6px 20px rgba(30,40,80,.06)}
-.secret h3{margin:0 0 .6rem;font-size:1.25rem}
-.secret .red{color:#e5484d}
+/* 프롬프트 다리(1차시) */
+.bridge{max-width:1080px;margin:1.4rem auto;padding:1.1rem 1.4rem;border-radius:18px;background:#fff;border:2px dashed #e5484d;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bridge p{margin:0;flex:1;min-width:240px}
+/* 🧠 프롬프트 탭 */
 .anat{display:flex;flex-direction:column;gap:.45rem;margin:.7rem 0 1rem}
 .anat .row{display:grid;grid-template-columns:1fr 230px;gap:.8rem;align-items:center;border-radius:12px;padding:.65rem .9rem;border-left:6px solid}
 .anat .line{font-size:.98rem;line-height:1.6}
-.anat .sub{font-size:.82rem;opacity:.75}
 .anat .tag{font-size:.82rem;line-height:1.4;color:#4a5068}
 .anat .tag b{display:block;font-size:.92rem;color:#1d2433}
-.anat .c1{background:#eef4ff;border-color:#3b82f6}
-.anat .c2{background:#ecfaf1;border-color:#22a55a}
-.anat .c3{background:#ffeef0;border-color:#e5484d}.anat .c3 .line{color:#d6303a;font-weight:700}
-.anat .c4{background:#fff8e1;border-color:#f2b705}
-.anat .c5{background:#f4effe;border-color:#8b5cf6}
+.anat .cP{background:#eef4ff;border-color:#2f6fe4}
+.anat .cC{background:#fff8e1;border-color:#d99a00}
+.anat .cT{background:#ffeef0;border-color:#e5484d}
+.anat .cF{background:#ecfaf1;border-color:#1e9e55}
+.anat .hot{box-shadow:0 0 0 3px #e5484d inset}.anat .hot .line{color:#d6303a;font-weight:700}
 .formula{text-align:center;font-weight:700;font-size:1.05rem;background:#f6f7fb;border-radius:12px;padding:.7rem;margin:.2rem 0 .9rem}
 .formula span{padding:.1rem .45rem;border-radius:6px}
-.formula .k1{background:#dbe8ff}.formula .k2{background:#d5f3e0}.formula .k3{background:#ffd9dc}.formula .k4{background:#ffefb3}.formula .k5{background:#e6dcfd}
-@media(max-width:700px){.anat .row{grid-template-columns:1fr}.secret{margin:1rem .6rem;padding:1rem}}
+.formula .kP{background:#dbe8ff}.formula .kC{background:#ffefb3}.formula .kT{background:#ffd9dc}.formula .kF{background:#d5f3e0}
+.tbl{width:100%;border-collapse:collapse;margin:.4rem 0 1rem;font-size:.9rem;background:#fff}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.tbl th{background:#f1f3f8}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:.6rem 0 1rem}
+.flow3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin:.6rem 0 1rem}
+.flow3>div:not(.arr){background:#f6f7fb;border-radius:14px;padding:.8rem 1rem}
+.flow3 b{display:block;color:var(--navy)}.flow3 span{font-size:.84rem;color:#4a5068}
+.flow3 .arr{font-size:1.4rem;color:#8a94b0}
+.tree{display:flex;flex-direction:column;align-items:center;gap:10px;margin:.8rem 0 1rem}
+.tree .trunk,.tree .fruit{background:#fff3d6;border-radius:999px;padding:.5rem 1.2rem;font-weight:700;color:#6b4b00}
+.tree .fruit{background:#ffe9ea;color:#a1261f}
+.tree .branches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.tree .br{background:#ecfaf1;border-radius:14px;padding:.7rem .9rem;text-align:center;font-size:.9rem}
+.tree .br b{display:block;color:#1e7a44}.tree .br span{font-size:.8rem;color:#4a5068}
+.pdx{background:#f6f7fb;border-radius:18px;padding:14px 16px}
+.pdx .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.pdx .lbl{font-size:.8rem;color:var(--muted);align-self:center}
+.chip{font-family:inherit;font-size:.82rem;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;color:#34496b}
+.chip:hover{border-color:var(--terra);color:var(--terra)}
+.pdx textarea{width:100%;min-height:120px;resize:vertical;font-family:inherit;font-size:.95rem;line-height:1.6;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.prow{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
+.pcount{font-size:.8rem;color:var(--muted)}.pcount.over{color:#c5221f;font-weight:700}
+.pbtn{margin-left:auto;font-family:inherit;font-weight:700;font-size:.92rem;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;background:linear-gradient(135deg,#1967d2,#7c3aed);color:#fff;box-shadow:0 6px 16px rgba(91,75,224,.28)}
+.pnote{font-size:.78rem;color:#7a5b00;background:#fff7dc;border-radius:8px;padding:6px 10px;margin:8px 0 0}
+.pdxout{background:#fff;border-radius:16px;padding:14px 16px;margin-top:12px;scroll-margin-top:140px}
+.perr{color:#a1261f;margin:0}
+.phist{margin-top:10px;font-size:.86rem;color:#34496b}
+.up{color:#1e9e55;font-weight:800}
+.dash{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.dash .total{text-align:center;min-width:120px}
+.dash .n{font-size:2.6rem;font-weight:900;line-height:1;color:var(--navy)}
+.dash .n small{font-size:1rem;color:var(--muted);font-weight:700}
+.dash .badge{margin-top:6px;display:inline-block;font-weight:800;padding:4px 12px;border-radius:999px;background:linear-gradient(135deg,#fff3c4,#ffd86b);color:#6b4b00}
+.bars{display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:84px 1fr 44px;gap:8px;align-items:center;font-size:.86rem;font-weight:700}
+.bar .tr{height:12px;border-radius:99px;background:#eef0f5;overflow:hidden}
+.bar .fl{height:100%;border-radius:99px;width:0;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.bar .v{text-align:right}
+.bar.P .fl{background:#2f6fe4}.bar.C .fl{background:#d99a00}.bar.T .fl{background:#e5484d}.bar.F .fl{background:#1e9e55}
+.md h2{font-size:1.12rem;margin:.2rem 0 .6rem;color:var(--navy)}
+.md h3{font-size:1rem;margin:1.1rem 0 .4rem;color:var(--navy)}
+.md p{margin:.35rem 0}.md ul{margin:.3rem 0;padding-left:1.2rem}.md li{margin:.2rem 0}
+.md blockquote{margin:.5rem 0;padding:.5rem .9rem;border-left:4px solid #f2b705;background:#fffaf0;border-radius:6px}
+.md table{border-collapse:collapse;width:100%;margin:.4rem 0;font-size:.9rem}
+.md th,.md td{border:1px solid var(--line);padding:6px 8px;text-align:center}.md th{background:#f1f3f8}
+.md pre{white-space:pre-wrap;background:#1f2640;color:#eef1ff;border-radius:12px;padding:14px 16px;margin:0;font-family:inherit;font-size:.92rem;line-height:1.7}
+.md .codebtns{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.md .btn{font-family:inherit;font-weight:700;font-size:.8rem;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;background:#eef2ff;color:var(--navy)}
+.k-P{color:#2f6fe4;font-weight:700}.k-C{color:#a77600;font-weight:700}.k-T{color:#e5484d;font-weight:700}.k-F{color:#1e9e55;font-weight:700}
+@media(max-width:760px){.anat .row{grid-template-columns:1fr}.twocol,.flow3,.tree .branches,.dash{grid-template-columns:1fr}.flow3 .arr{text-align:center;transform:rotate(90deg)}}
 </style>
 </head>
 <body>
@@ -330,6 +378,7 @@ img.shot{display:block;max-width:100%;height:auto;margin:10px 0 6px;border:1px s
     <a class="gtab" data-go="jikmu" href="#jikmu">1차시<span class="sub">직무 찾기</span></a>
     <a class="gtab" data-go="cert" href="#cert">2차시<span class="sub">자격증·취업정보</span></a>
     <a class="gtab" data-go="essay" href="#essay">3차시<span class="sub">자기소개서</span></a>
+    <a class="gtab" data-go="prompt" href="#prompt">🧠 프롬프트<span class="sub">비밀 · 진단기</span></a>
     <a class="gtab" data-go="gift" href="#gift">🎁 선물<span class="sub">가져가기</span></a>
   </nav>
 </header>
@@ -572,19 +621,9 @@ img.shot{display:block;max-width:100%;height:auto;margin:10px 0 6px;border:1px s
   </div>
 </article>
 
-<section class="secret">
-  <h3>🔍 방금 쓴 프롬프트의 비밀</h3>
-  <p>3단계에서 "아직 하고 싶은 일을 모르겠어요"를 고르면 이런 프롬프트가 만들어져요. 줄마다 하는 일이 달라요.</p>
-  <div class="anat">
-    <div class="row c1"><div class="line">너는 특성화고 학생의 진로를 돕는 상담 선생님이야.</div><div class="tag"><b>🟦 역할</b>AI가 누구처럼 말할지 정해요</div></div>
-    <div class="row c2"><div class="line">나는 특성화고 2학년이고, 아직 끌리는 분야도 없어.</div><div class="tag"><b>🟩 내 상황</b>AI가 나를 알아야 나에게 맞춰요</div></div>
-    <div class="row c3"><div class="line">나에게 맞는 직무를 찾도록 질문을 한 번에 하나씩, 5개만 해 줘.<br><span class="sub">(좋아하는 것, 잘했던 경험, 혼자/함께 일하기, 사람·물건·데이터 중 편한 것, 일하고 싶은 장소)</span></div><div class="tag"><b>🟥 할 일 (역질문)</b>AI가 나에게 묻게 해요</div></div>
-    <div class="row c4"><div class="line">내가 답하기 전에는 다음 질문으로 넘어가지 마.</div><div class="tag"><b>🟨 규칙</b>AI가 혼자 앞서가지 않게 해요</div></div>
-    <div class="row c5"><div class="line">질문이 끝나면 고졸로 지원할 수 있는 직무 3개를 표로 추천해 줘.</div><div class="tag"><b>🟪 결과 모양</b>어떤 모양으로 받을지 정해요</div></div>
-  </div>
-  <p class="formula">좋은 프롬프트 = <span class="k1">역할</span> + <span class="k2">내 상황</span> + <span class="k3">할 일</span> + <span class="k4">규칙</span> + <span class="k5">결과 모양</span></p>
-  <p>그중 <b class="red">🟥 할 일</b>과 <b>🟨 규칙</b>처럼 <b>AI가 어떻게 일할지</b>를 정해 주는 프롬프트를 <b>메타프롬프트</b>라고 불러요. 보통은 내가 AI에게 묻지만, 여기서는 <b>AI가 나에게 묻게</b> 했어요. 그래서 내 대답을 모은 뒤에 <b>나에게 맞춘</b> 직무가 나왔어요. 이렇게 AI가 나에게 질문하게 하는 방식은 <b>역질문 프롬프트</b>라고도 해요.</p>
-  <div class="tip">💡 <b>다른 데서도 써 봐요.</b> "○○를 하려고 해. 필요한 걸 나에게 한 번에 하나씩 물어봐 줘." 3차시 자기소개서에서도 이 방법으로 내 경험을 꺼내요.</div>
+<section class="bridge">
+  <p>🔍 <b>방금 쓴 프롬프트의 비밀</b><br>AI가 왜 나한테 먼저 질문을 했을까요? 프롬프트를 해부하고, 내 프롬프트도 진단해 봐요.</p>
+  <a class="linkbtn" href="#pr1">🧠 프롬프트 탭에서 알아보기 →</a>
 </section>
 
 <article class="stepcard collapsed" id="j5">
@@ -914,6 +953,135 @@ img.shot{display:block;max-width:100%;height:auto;margin:10px 0 6px;border:1px s
 <div class="mission"><h2>3차시 완료! 📝</h2><p>AI 기자가 꺼내 준 내 경험으로, 지원할 회사에 맞춘 자기소개서 1문항이 생겼어요.</p><div class="items"><div>🎤 AI 인터뷰로<br>경험 카드</div><div>🏢 공고에 맞춘<br>회사 맞춤 자소서</div><div>✏️ 내 말로 고치고<br>글자 수 확인</div></div><p style="margin-top:18px"><a class="nextbtn" href="#gift">다음: 🎁 선물 받기 →</a></p></div>
 </div></section>
 <footer>2026 딜로이트·JA Korea AI Custom-Fit · 1회차 · 3차시 자기소개서<br>X-Y-Z 공식: Laszlo Bock(전 구글 인사 총괄), "My Personal Formula for a Winning Resume"(2014)</footer>
+</main>
+<main class="view" data-view="prompt" id="v-prompt" hidden>
+<section class="hero center"><div class="wrap">
+  <span class="stamp">🧠 PROMPT · 프롬프트 공부방</span>
+  <h1>AI에게 <span class="hl">잘 부탁하는 법</span></h1>
+  <p class="sub">오늘 1·2·3차시에서 쓴 프롬프트에는 비밀이 숨어 있어요. 하나씩 열어 보면서 내 프롬프트도 진단해 봐요.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+<span class="eyebrow">📚 5가지 프롬프트</span><h2 class="sec">눌러서 열어 봐요</h2>
+
+<!-- 1. 일반 프롬프트 -->
+<article class="stepcard collapsed" id="pr1">
+  <div class="head" role="button" tabindex="0"><span class="num">1</span><h3>일반 프롬프트: 좋은 프롬프트의 4요소 (PCTF)</h3><span class="chev">▼</span></div>
+  <div class="m-body">
+    <p>1차시 3단계에서 "아직 하고 싶은 일을 모르겠어요"를 고르면 이런 프롬프트가 만들어져요. 줄마다 하는 일이 달라요.</p>
+    <div class="anat">
+      <div class="row cP"><div class="line">너는 특성화고 학생의 진로를 돕는 상담 선생님이야.</div><div class="tag"><b>🔵 P 역할</b>AI가 누구처럼 말할지 정해요</div></div>
+      <div class="row cC"><div class="line">나는 특성화고 2학년이고, 아직 끌리는 분야도 없어.</div><div class="tag"><b>🟡 C 배경</b>AI가 나를 알아야 나에게 맞춰요</div></div>
+      <div class="row cT"><div class="line">나에게 맞는 직무를 찾도록 질문을 한 번에 하나씩, 5개만 해 줘.<br>내가 답하기 전에는 다음 질문으로 넘어가지 마.</div><div class="tag"><b>🔴 T 작업</b>무엇을, 어떤 규칙으로 할지 정해요</div></div>
+      <div class="row cF"><div class="line">질문이 끝나면 고졸로 지원할 수 있는 직무 3개를 표로 추천해 줘.</div><div class="tag"><b>🟢 F 형식</b>어떤 모양으로 받을지 정해요</div></div>
+    </div>
+    <p class="formula">좋은 프롬프트 = <span class="kP">역할 P</span> + <span class="kC">배경 C</span> + <span class="kT">작업 T</span> + <span class="kF">형식 F</span></p>
+    <table class="tbl">
+      <tr><th>요소</th><th>스스로 물어봐요</th><th>이렇게 써요</th></tr>
+      <tr><td>🔵 P 역할</td><td>AI에게 누구 역할을 맡길까?</td><td>"너는 10년 차 호텔 지배인이야."</td></tr>
+      <tr><td>🟡 C 배경</td><td>나는 누구고, 왜, 어떤 상황이야?</td><td>"나는 관광경영과 2학년이고, 다음 달 면접이 있어."</td></tr>
+      <tr><td>🔴 T 작업</td><td>무엇을, 얼마만큼 해 달라고 할까?</td><td>"예상 질문 5개를 뽑아 줘."</td></tr>
+      <tr><td>🟢 F 형식</td><td>어떤 모양으로 받을까?</td><td>"표로, 질문마다 답변 팁을 한 줄씩."</td></tr>
+    </table>
+    <div class="tip">👉 4요소를 알았으면 다음 <b>2. 프롬프트 진단기</b>에서 내 프롬프트가 몇 점인지 확인해 봐요.</div>
+  </div>
+</article>
+
+<!-- 2. 프롬프트 진단기 -->
+<article class="stepcard collapsed" id="pr2">
+  <div class="head" role="button" tabindex="0"><span class="num">2</span><h3>🩺 프롬프트 진단기: 내 프롬프트는 몇 점?</h3><span class="chev">▼</span></div>
+  <div class="m-body">
+    <p>오늘 쓴 프롬프트나 내가 직접 쓴 프롬프트를 넣어 봐요. 코치 선생님이 <b>실행하지 않고 진단만</b> 해 줘요. 점수보다 중요한 건 <b>한 가지씩 고쳐서 다시 해 보는 것</b>이에요.</p>
+    <div class="pdx">
+      <div class="chips"><span class="lbl">예시로 해 보기</span>
+        <button type="button" class="chip" data-pex="0">🌱 한 줄 프롬프트</button>
+        <button type="button" class="chip" data-pex="1">🥈 조금 갖춘 프롬프트</button>
+        <button type="button" class="chip" data-pex="2">👑 잘 갖춘 프롬프트</button>
+        <button type="button" class="chip" data-pex="mine">📥 내 1차시 프롬프트 불러오기</button>
+      </div>
+      <textarea id="pdxIn" placeholder="진단할 프롬프트를 붙여 넣어요. (Ctrl + Enter로 바로 진단)" maxlength="2400"></textarea>
+      <div class="prow"><span class="pcount" id="pdxCount">0 / 2000자</span><button type="button" class="chip" id="pdxClear">지우기</button><button type="button" class="pbtn" id="pdxGo">🩺 진단받기</button></div>
+      <p class="pnote">🔒 입력한 프롬프트는 이 화면 안에서만 진단하고, 어디로도 보내지 않아요. 진단기는 정해진 규칙으로 점수를 매겨서 가끔 틀릴 수 있어요. 최종 판단은 내가 해요.</p>
+      <div id="pdxOut" class="pdxout" hidden></div>
+      <div class="phist" id="pdxHist" hidden></div>
+    </div>
+  </div>
+</article>
+
+<!-- 3. 메타프롬프트 -->
+<article class="stepcard collapsed" id="pr3">
+  <div class="head" role="button" tabindex="0"><span class="num">3</span><h3>메타프롬프트: AI가 <u>어떻게 일할지</u> 정해 주기</h3><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="say">🤔 1차시 3단계에서 AI가 <b>왜 나한테 먼저 질문</b>을 했을까요? 프롬프트에 비밀이 있었어요.</div>
+    <div class="anat">
+      <div class="row cP"><div class="line">너는 특성화고 학생의 진로를 돕는 상담 선생님이야.</div><div class="tag"><b>🔵 P 역할</b></div></div>
+      <div class="row cC"><div class="line">나는 특성화고 2학년이고, 아직 끌리는 분야도 없어.</div><div class="tag"><b>🟡 C 배경</b></div></div>
+      <div class="row cT hot"><div class="line">나에게 맞는 직무를 찾도록 질문을 한 번에 하나씩, 5개만 해 줘.<br>내가 답하기 전에는 다음 질문으로 넘어가지 마.</div><div class="tag"><b>⭐ 여기가 비밀!</b>AI가 일하는 방법을 정했어요</div></div>
+      <div class="row cF"><div class="line">질문이 끝나면 고졸로 지원할 수 있는 직무 3개를 표로 추천해 줘.</div><div class="tag"><b>🟢 F 형식</b></div></div>
+    </div>
+    <p>보통은 <b>내가 묻고 AI가 답해요.</b> 그런데 빨간 문장은 AI에게 <b>"먼저 나에게 물어보고, 내가 답할 때까지 기다려"</b>라고 <b>일하는 순서와 방법</b>을 정해 줬어요. 그래서 AI가 내 대답을 모은 뒤에 <b>나에게 맞춘</b> 직무를 추천했어요.</p>
+    <p>이렇게 AI가 <b>어떻게 일할지</b>를 정해 주는 프롬프트를 <b>메타프롬프트</b>라고 불러요. AI에게 <b>좋은 프롬프트를 대신 만들어 달라고</b> 하는 것도 메타프롬프트예요.</p>
+    <div class="twocol">
+      <div class="prompt"><div class="prompt-head">① 일하는 방법 정해 주기 (역질문)<button class="copy" type="button" data-copy="prMeta1">복사</button></div><pre id="prMeta1">너는 고졸 취업을 돕는 진로 선생님이야.
+나는 특성화고 2학년이고, 내 장점을 잘 모르겠어.
+내 장점을 찾도록 질문을 한 번에 하나씩, 5개만 해 줘.
+내가 답하기 전에는 다음 질문으로 넘어가지 마.
+질문이 끝나면 내 장점 3가지를 근거와 함께 표로 정리해 줘.</pre></div>
+      <div class="prompt"><div class="prompt-head">② 프롬프트를 만들어 주는 프롬프트<button class="copy" type="button" data-copy="prMeta2">복사</button></div><pre id="prMeta2">나는 특성화고 2학년이고, AI로 [하고 싶은 일]을 하고 싶어.
+이 일을 AI에게 맡길 좋은 프롬프트를 만들어 줘.
+역할, 배경, 작업, 형식(PCTF)이 모두 들어가게 써 줘.
+내 상황을 잘 모르면 프롬프트를 쓰기 전에 나에게 먼저 3개만 물어봐 줘.</pre></div>
+    </div>
+    <div class="tip">💡 <b>3차시 자기소개서</b>에서도 AI가 나를 인터뷰하게 해서 내 경험을 꺼내요. 같은 메타프롬프트 방법이에요.</div>
+  </div>
+</article>
+
+<!-- 4. 리버스 프롬프트 -->
+<article class="stepcard collapsed" id="pr4">
+  <div class="head" role="button" tabindex="0"><span class="num">4</span><h3>리버스 프롬프트: 좋은 결과물에서 프롬프트 거꾸로 찾기</h3><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="say">🔄 맛있는 음식을 먹고 "이건 어떤 레시피로 만들었을까?" 하고 거꾸로 생각해 본 적 있죠? 프롬프트도 똑같이 할 수 있어요.</div>
+    <div class="flow3"><div>📄 <b>마음에 드는 결과물</b><span>친구의 직무 카드, 잘 쓴 자기소개서, 멋진 포스터</span></div><div class="arr">→</div><div>🤖 <b>AI에게 거꾸로 묻기</b><span>"이걸 만들려면 어떤 프롬프트를 써야 해?"</span></div><div class="arr">→</div><div>🧩 <b>내 프롬프트로 바꾸기</b><span>[대괄호]만 내 이야기로 바꿔 다시 써요</span></div></div>
+    <p>이렇게 <b>결과물을 먼저 보여 주고, 그 결과물을 만든 프롬프트를 거꾸로 알아내는 방법</b>을 <b>리버스 프롬프트</b>라고 해요. 좋은 예시를 따라 하고 싶을 때 쓰면 좋아요.</p>
+    <div class="prompt"><div class="prompt-head">리버스 프롬프트 예시<button class="copy" type="button" data-copy="prRev">복사</button></div><pre id="prRev">아래는 내가 마음에 드는 결과물이야.
+---
+[여기에 결과물을 붙여 넣기: 예) 친구의 직무 후보 카드, 잘 쓴 자기소개서 문단]
+---
+이 결과물을 AI가 만들었다면 어떤 프롬프트를 썼을지 거꾸로 추리해 줘.
+역할, 배경, 작업, 형식(PCTF)으로 나눠서 프롬프트를 써 주고,
+내가 내 이야기로 바꿔 써야 하는 부분은 [대괄호]로 표시해 줘.</pre></div>
+    <div class="tip">💡 1차시 4단계의 <b>예시 직무 후보 카드</b>를 붙여 넣고 해 봐요. 카드를 만든 프롬프트가 거꾸로 나와요. 나온 프롬프트는 <b>2. 진단기</b>로 점수를 확인해 봐요.</div>
+  </div>
+</article>
+
+<!-- 5. ToT 프롬프트 -->
+<article class="stepcard collapsed" id="pr5">
+  <div class="head" role="button" tabindex="0"><span class="num">5</span><h3>ToT 프롬프트: 여러 갈래로 생각하고 가장 좋은 길 고르기</h3><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="say">🌳 ToT는 <b>Tree of Thoughts(생각의 나무)</b>의 줄임말이에요. 한 가지 답만 바로 내는 대신, <b>생각을 여러 갈래로 펼치고, 갈래마다 따져 본 뒤, 가장 좋은 길을 골라요.</b></div>
+    <div class="tree">
+      <div class="trunk">🤔 나에게 맞는 직무는?</div>
+      <div class="branches">
+        <div class="br"><b>🌿 갈래 1</b>직무 후보 A<br><span>좋은 점 · 걱정되는 점 · 점수</span></div>
+        <div class="br"><b>🌿 갈래 2</b>직무 후보 B<br><span>좋은 점 · 걱정되는 점 · 점수</span></div>
+        <div class="br"><b>🌿 갈래 3</b>직무 후보 C<br><span>좋은 점 · 걱정되는 점 · 점수</span></div>
+      </div>
+      <div class="fruit">🍎 가장 맞는 길 1개 + 그 이유</div>
+    </div>
+    <p>1차시에서 직무 후보가 3개 나왔는데 하나를 못 고르겠을 때 쓰면 좋아요. AI가 서둘러 하나만 고르지 않고, <b>여러 길을 같은 기준으로 비교</b>하게 돼요.</p>
+    <div class="prompt"><div class="prompt-head">ToT 프롬프트 예시<button class="copy" type="button" data-copy="prTot">복사</button></div><pre id="prTot">너는 특성화고 학생의 진로를 돕는 상담 선생님이야.
+나는 [학과] 2학년이고, 직무 후보 3개 중에서 고민하고 있어: [후보 1], [후보 2], [후보 3]
+세 명의 전문가가 각자 다른 후보를 맡아서 생각을 펼친다고 상상해 줘.
+1단계: 전문가마다 자기 후보가 나에게 맞는 이유와 걱정되는 점을 2줄씩 말해 줘.
+2단계: 서로의 생각을 보고, 약한 근거가 있으면 지적해 줘.
+3단계: 내 흥미, 내 경험, 고졸 채용 가능성 3가지 기준으로 후보마다 1~5점을 매겨 표로 보여 줘.
+마지막에 가장 맞는 후보 1개와 이유를 3줄로 정리하고, 내가 직접 확인해 볼 것 1가지를 알려 줘.
+확실하지 않은 내용은 지어내지 말고 "확인 필요"라고 써 줘.</pre></div>
+    <div class="tip">💡 AI의 점수도 <b>후보</b>일 뿐이에요. 1차시 5단계처럼 큐넷·고용24에서 직접 확인하고, 마지막 선택은 내가 해요.</div>
+  </div>
+</article>
+
+</div></section>
 </main>
 <main class="view" data-view="gift" id="v-gift">
 <section class="hero center"><div class="wrap">
@@ -1543,8 +1711,287 @@ document.addEventListener("click", (e) => {
 render();
 }
 
+/* ===== 🧠 프롬프트 탭: 진단기 ===== */
+(function () {
+const MAX = 2000;
+const g = (id) => document.getElementById(id);
+/* ---------- 안전한 마크다운 렌더링 ---------- */
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function inline(s) {
+  s = esc(s);
+  s = s.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*(?!\s)(.+?)\*/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  s = s.replace(/\[(🔵 ?P|🟡 ?C|🔴 ?T|🟢 ?F)\]/g, (m, k) => `<span class="k-${k.slice(-1)}">[${k}]</span>`);
+  return s;
+}
+function md(src) {
+  const lines = src.replace(/\r/g, "").split("\n");
+  let out = [], i = 0, codeN = 0;
+  while (i < lines.length) {
+    const l = lines[i];
+    if (/^```/.test(l.trim())) {
+      const buf = []; i++;
+      while (i < lines.length && !/^```/.test(lines[i].trim())) buf.push(lines[i++]);
+      i++;
+      const id = "code" + Date.now() + codeN++;
+      out.push(`<div class="code"><pre id="${id}">${esc(buf.join("\n"))}</pre><div class="codebtns"><button type="button" class="btn ghost sm" data-copy="${id}">📋 복사</button><button type="button" class="btn ghost sm" data-retry="${id}">🔁 이 프롬프트를 칸에 넣기</button></div></div>`);
+      continue;
+    }
+    if (/^\s*\|/.test(l)) {
+      const rows = [];
+      while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(lines[i++]);
+      const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      const body = rows.filter((r) => !/^[\s|:\-]+$/.test(r));
+      const [head, ...rest] = body;
+      out.push("<table><thead><tr>" + cells(head).map((c) => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>" +
+        rest.map((r) => "<tr>" + cells(r).map((c) => `<td>${inline(c)}</td>`).join("") + "</tr>").join("") + "</tbody></table>");
+      continue;
+    }
+    if (/^\s*[-*] /.test(l)) {
+      const buf = [];
+      while (i < lines.length && /^\s*[-*] /.test(lines[i])) buf.push(lines[i++].replace(/^\s*[-*] /, ""));
+      out.push("<ul>" + buf.map((x) => `<li>${inline(x)}</li>`).join("") + "</ul>");
+      continue;
+    }
+    if (/^>/.test(l)) {
+      const buf = [];
+      while (i < lines.length && /^>/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ""));
+      out.push(`<blockquote>${buf.map(inline).join("<br>")}</blockquote>`);
+      continue;
+    }
+    const h = l.match(/^(#{1,4})\s+(.*)/);
+    if (h) { const n = Math.min(Math.max(h[1].length, 2), 3); out.push(`<h${n}>${inline(h[2])}</h${n}>`); i++; continue; }
+    if (/^\s*(-{3,}|\*{3,})\s*$/.test(l)) { out.push("<hr>"); i++; continue; }
+    if (l.trim()) out.push(`<p>${inline(l)}</p>`);
+    i++;
+  }
+  return out.join("");
+}
+
+/* ---------- 점수·배지 뽑기 ---------- */
+function parseScores(t) {
+  const res = {};
+  const tl = t.split("\n").filter((l) => /^\s*\|/.test(l));
+  const scoreRow = tl.find((l) => (l.match(/\d{1,3}\s*점/g) || []).length >= 4);
+  if (scoreRow) {
+    const n = scoreRow.match(/\d{1,3}(?=\s*점)/g).map(Number);
+    ["P", "C", "T", "F"].forEach((k, i) => (res[k] = Math.min(100, n[i])));
+  }
+  const tot = t.match(/종합\s*판정[^0-9]*(\d{1,3})\s*점/);
+  if (tot) res.total = Math.min(100, +tot[1]);
+  else if (res.P != null) res.total = Math.round((res.P + res.C + res.T + res.F) / 4);
+  const b = t.match(/(👑\s*마스터|🥇\s*전문가|🥈\s*탐험가|🥉\s*견습생|🌱\s*새싹)/);
+  if (b) res.badge = b[1];
+  else if (res.total != null) res.badge = badgeOf(res.total);
+  return res;
+}
+const badgeOf = (s) => s >= 95 ? "👑 마스터" : s >= 85 ? "🥇 전문가" : s >= 70 ? "🥈 탐험가" : s >= 50 ? "🥉 견습생" : "🌱 새싹";
+
+function dash(sc) {
+  if (sc.P == null) return "";
+  const L = { P: "🔵 역할", C: "🟡 배경", T: "🔴 작업", F: "🟢 형식" };
+  return `<div class="dash"><div class="total"><div class="n">${sc.total}<small>점</small></div><div class="badge">${esc(sc.badge || "")}</div></div><div class="bars">` +
+    ["P", "C", "T", "F"].map((k) => `<div class="bar ${k}"><span>${L[k]}</span><div class="tr"><div class="fl" data-w="${sc[k]}"></div></div><span class="v">${sc[k]}</span></div>`).join("") + "</div></div>";
+}
+
+/* ---------- 규칙 기반 진단 엔진 (PCTF) ---------- */
+const R5 = (n) => Math.max(0, Math.min(100, Math.round(n / 5) * 5));
+function sentences(p) {
+  return p.replace(/\r/g, "").split(/\n+/)
+    .flatMap((line) => line.split(/(?<=[.!?。])\s+/))
+    .flatMap((x) => x.split(/(?<=(?:줘|요|야|어|다))[.!]?\s+(?=(?:너는|넌|당신은|나는|저는|난|내가|제가|우리|그리고|그다음|그 다음|결과|표로|답은|단,|마지막|그러면|또|이때|질문|각각|하루에|이걸|이것을))/))
+    .map((s) => s.trim()).filter(Boolean);
+}
+const RX = {
+  P: /^(너는|넌|당신은|네가|니가)|역할을\s*(맡|해)|(이|가)\s*되어|처럼\s*(행동|말|대답|답)|(으)?로서\b/,
+  Pjob: /(선생님|교사|코치|전문가|상담|컨설턴트|멘토|강사|작가|기자|편집자|개발자|프로그래머|디자이너|마케터|요리사|셰프|의사|변호사|면접관|인사\s*담당|평가자|튜터|교수|연구원|분석가|기획자|심사위원|PD|에디터)/,
+  Pexp: /(\d+\s*년|베테랑|경력|오랫동안|오래|전문적|최고의|숙련|현직|출신)/,
+  C: /^(나는|저는|난|내가|제가|우리는|우리|저희)|학년|학생|초보|처음|때문|위해|하려고|싶어|필요|목적|상황|대상|수준|과제|수업|발표|시험|면접|대회|프로젝트|동아리|준비/,
+  Cwho: /(학년|학생|고등|중학|초등|대학|초보|처음|직장|교사|선생님인|수준|나이|살)/,
+  Cwhy: /(때문|위해|하려고|싶어|싶은|싶다|필요|목적|도움|고민)/,
+  Cwhen: /(다음\s*주|이번|내일|오늘|수업|과제|대회|시험|면접|발표|동아리|프로젝트|에서)/,
+  T: /(해\s*줘|해\s*주세요|해\s*줄래|해\s*봐|알려|만들어|정리해|추천|설명|써\s*줘|써\s*주세요|찾아|비교|분석|요약|짜\s*줘|물어봐|질문(을|해)|바꿔|고쳐|평가|골라|뽑아|계획|제안|작성|번역|도와|줘\b|주세요|해줘)/,
+  Tscope: /(\d+\s*(개|가지|명|단계|문장|줄|분|일|주|번|쪽|장)|만\s*(해|알려|추천|골라|써)|이내|까지|중에서|하나씩|한\s*번에|범위|각각|모두)/,
+  Fstruct: /((?<![가-힣])표\s*(로|를|형식|하나|형태)|별\s*표|목록|리스트|개조식|번호|단계별|순서대로|카드|마크다운|제목|소제목|문단|체크리스트|타임라인|요일별|코드\s*블록|JSON|html)/i,
+  Fqty: /(\d+\s*(개|가지|줄|문장|자|단어|단계|쪽|장|문단)(?![가-힣]*년)|이내|이하|짧게|간단히|자세히|한\s*줄|두\s*줄|세\s*줄|분량)/,
+  Rule: /(하지\s*마|지\s*마|말고|넘어가지|금지|반드시|꼭\s*지켜|절대)/,
+  Ftone: /(말투|어조|존댓말|반말|친근|쉽게|쉬운\s*말|이해할\s*수\s*있게|공손|재미있게|격식|톤)/
+};
+const quoteOf = (arr) => arr.length ? arr.slice(0, 2).map((s) => `"${s}"`).join(" / ") : "(없음)";
+
+function analyze(p) {
+  const ss = sentences(p);
+  const P = ss.filter((s) => RX.P.test(s));
+  const rest = ss.filter((s) => !P.includes(s));
+  const T = rest.filter((s) => RX.T.test(s) || RX.Rule.test(s));
+  const C = rest.filter((s) => !RX.Rule.test(s) && RX.C.test(s) && !(T.includes(s) && !/^(나는|저는|난|내가|제가|우리)/.test(s) && !RX.Cwhy.test(s)));
+  const F = rest.filter((s) => RX.Fstruct.test(s) || RX.Ftone.test(s) || RX.Fqty.test(s));
+  const all = p;
+
+  let sP = 10;
+  if (P.length) { const t = P.join(" "); sP = 55 + (RX.Pjob.test(t) ? 20 : 0) + (RX.Pexp.test(t) ? 15 : 0) + (t.length > 28 ? 10 : 0); }
+  let sC = 10;
+  if (C.length) { const t = C.join(" "); sC = 45 + (RX.Cwho.test(t) ? 20 : 0) + (RX.Cwhy.test(t) ? 20 : 0) + (RX.Cwhen.test(t) ? 15 : 0); }
+  let sT = 15;
+  if (T.length) { const t = T.join(" "); sT = 55 + (RX.Tscope.test(all) ? 20 : 0) + (t.replace(/\s/g, "").length > 14 ? 15 : 0) + (T.length > 1 ? 10 : 0); }
+  else if (RX.T.test(all)) sT = 50;
+  let sF = 10;
+  const ft = rest.join(" "); const cats = [RX.Fstruct, RX.Fqty, RX.Ftone].filter((r) => r.test(ft)).length;
+  if (cats) sF = [10, 65, 85, 95][cats];
+  const sc = { P: R5(Math.min(sP, 100)), C: R5(Math.min(sC, 100)), T: R5(Math.min(sT, 100)), F: R5(Math.min(sF, 100)) };
+  sc.total = Math.round((sc.P + sc.C + sc.T + sc.F) / 4);
+  return { ss, q: { P, C, T, F }, sc };
+}
+
+const NAME = { P: "🔵 역할(P)", C: "🟡 배경(C)", T: "🔴 작업(T)", F: "🟢 형식(F)" };
+const PRAISE = {
+  P: (q) => `AI에게 ${q} 역할을 맡긴 게 정말 좋았어요! 역할을 정해 주면 AI가 그 사람처럼 생각하고 말해서 답의 수준이 확 올라가요.`,
+  C: (q) => `${q}처럼 내 상황을 알려 준 점이 훌륭해요! AI가 나를 알아야 아무에게나 맞는 답이 아니라 나에게 맞는 답을 줄 수 있거든요.`,
+  T: (q) => `${q}처럼 해야 할 일을 분명한 동사로 지시했어요! 무엇을 해 달라는지 확실해서 AI가 헤매지 않을 거예요.`,
+  F: (q) => `${q}처럼 결과의 모양까지 정해 준 점이 멋져요! 이렇게 하면 원하는 모양으로 바로 받아서 쓸 수 있어요.`
+};
+const FIX = {
+  P: (ex) => `AI에게 맡길 역할이 ${ex ? "조금 흐릿해요" : "아직 없어요"}. 맨 앞에 "너는 ${expertFor(window.__p)}이야."처럼 어떤 전문가인지, 경력은 얼마나 되는지 넣어 보세요. 역할 한 줄만 바꿔도 답이 훨씬 전문적으로 바뀌어요.`,
+  C: (ex) => `내가 누구이고 왜 필요한지가 ${ex ? "조금 부족해요" : "빠져 있어요"}. "나는 고등학교 2학년이고, ○○ 때문에 필요해."처럼 나의 수준과 목적을 한 문장 넣어 보세요. AI가 내 눈높이에 맞춰 답해 줄 거예요.`,
+  T: (ex) => `AI가 무엇을 해야 하는지가 ${ex ? "조금 넓어요" : "분명하지 않아요"}. "○○를 3가지 찾아 줘"처럼 동사와 범위를 같이 써 보세요. 해야 할 일이 좁고 분명할수록 답도 정확해져요.`,
+  F: (ex) => `결과를 어떤 모양으로 받을지가 ${ex ? "조금 부족해요" : "정해지지 않았어요"}. "표로 정리하고, 3개만, 한 줄씩 써 줘."처럼 구조와 분량을 정해 보세요. 읽기 쉽고 바로 쓸 수 있는 답이 나와요.`
+};
+const yaOf = (w) => { const c = w.charCodeAt(w.length - 1); return c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? "이야" : "야"; };
+function expertFor(p) {
+  const m = [
+    [/발표|스피치|말하기/, "고등학생의 발표를 10년 동안 지도한 스피치 코치"],
+    [/진로|직무|직업|취업|적성|자격증|채용/, "특성화고 학생을 10년 동안 상담한 진로 상담 선생님"],
+    [/자기소개서|자소서|면접|이력서/, "고졸 채용 서류와 면접을 10년 동안 지도한 취업 코치"],
+    [/게임|코딩|프로그램|앱|웹|파이썬|코드/, "학생에게 코딩을 10년 동안 가르친 개발자 선생님"],
+    [/수학|과학|화학|분자|물리|생물|실험/, "고등학생에게 과학을 10년 동안 가르친 선생님"],
+    [/글|작문|에세이|독후감|소설|시를|일기/, "학생 글쓰기를 10년 동안 지도한 글쓰기 선생님"],
+    [/영어|일본어|중국어|외국어|번역/, "고등학생에게 외국어를 10년 동안 가르친 선생님"],
+    [/요리|레시피|음식|메뉴|식품/, "경력 10년의 요리사"],
+    [/디자인|포스터|로고|그림|색/, "경력 10년의 시각 디자이너"],
+    [/여행|관광|호텔|일정/, "경력 10년의 여행 기획 전문가"],
+    [/공부|시험|계획|학습/, "학생 공부 습관을 10년 동안 코칭한 학습 코치"]
+  ].find(([r]) => r.test(p || ""));
+  return m ? m[1] : "이 분야를 10년 동안 가르친 전문가 선생님";
+}
+function mask(s) {
+  return s.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[이메일]")
+    .replace(/0\d{1,2}[-\s.]?\d{3,4}[-\s.]?\d{4}/g, "[연락처]")
+    .replace(/[가-힣]{2,10}(고등학교|중학교|초등학교|여자고등학교|정보고|과학고|공업고|상업고|여고|여중)/g, "우리 학교")
+    .replace(/(우리 학교|학교|반)\s*([가-힣]{2,4})(입니다|이고|이야|이에요|예요)(?=[\s,.]|$)/g, "$1 [이름]$3")
+    .replace(/(내 이름은|제 이름은|나는|저는)\s*([가-힣]{2,4})(이고|이야|입니다|이에요|예요|야)(?=[\s,.]|$)/g, (m, a, n, b) => /학생|학년|선생님|교사/.test(n) ? m : `${a} [이름]${b}`);
+}
+function rewrite(a, p) {
+  const { q, sc, ss } = a;
+  const out = [];
+  const role = q.P[0];
+  if (!role) { const e = expertFor(p); out.push(`너는 ${e}${yaOf(e)}.`); }
+  else if (sc.P < 85 && !RX.Pexp.test(role)) out.push(role.replace(/\s*(이야|야|입니다|이에요|예요|이다|다)\s*[.!]?$/, "") + (RX.Pjob.test(role) ? "" : " 전문가") + "이고, 이 일을 10년 동안 해 왔어.");
+  else out.push(role);
+  const body = ss.filter((s) => s !== role);
+  const ctxIdx = body.findIndex((s) => q.C.includes(s));
+  const addC = !q.C.length ? "나는 고등학교 2학년이고, [내가 이걸 하려는 이유] 때문에 도움이 필요해."
+    : sc.C < 75 ? (RX.Cwhy.test(q.C.join(" ")) ? "나는 고등학교 2학년 수준이라서 쉽게 이해하고 싶어." : "[내가 이걸 하려는 이유] 때문에 꼭 필요해.") : "";
+  if (addC && ctxIdx < 0) out.push(addC);
+  body.forEach((s, k) => { out.push(s); if (addC && k === ctxIdx) out.push(addC); });
+  if (!q.T.length) out.push("[무엇을] 3가지 찾아 줘.");
+  else if (sc.T < 75 && !RX.Tscope.test(p)) out.push("그중에서 가장 중요한 것 3가지만 골라 줘.");
+  if (sc.F < 85) {
+    const ft = body.join(" "), add = [];
+    if (!RX.Fstruct.test(ft)) add.push("표로 정리해 줘");
+    if (!RX.Fqty.test(ft)) add.push("각각 한두 줄로 짧게 써 줘");
+    if (!RX.Ftone.test(ft)) add.push("고등학생이 이해할 수 있는 쉬운 말로 써 줘");
+    if (add.length) out.push("결과는 " + add.map((x, k) => k < add.length - 1 ? x.replace(/ 줘$/, "").replace(/해$/, "하고").replace(/써$/, "쓰고") : x).join(", ") + ".");
+  }
+  return out.map(mask).filter((l) => l.replace(/\[(연락처|이메일|이름)\]|우리 학교|[\s.,]/g, "").length > 0).join("\n");
+}
+
+function localReport(p) {
+  const t = p.trim();
+  const a = analyze(t);
+  window.__p = t;
+  const anyEl = a.q.P.length || a.q.T.length || RX.Fstruct.test(t) || RX.Fqty.test(t);
+  if (t.length < 4 || (!anyEl && (/[?？]\s*$/.test(t) || t.length < 10))) return null;
+  const { sc, q } = a;
+  const order = ["P", "C", "T", "F"];
+  const best = order.slice().sort((x, y) => sc[y] - sc[x])[0];
+  const low = order.slice().sort((x, y) => sc[x] - sc[y])[0];
+  const bestQ = q[best][0] ? `"${q[best][0].length > 40 ? q[best][0].slice(0, 40) + "…" : q[best][0]}"` : "프롬프트 전체";
+  const praise = sc[best] < 60
+    ? "AI에게 하고 싶은 일을 맡기려고 직접 프롬프트를 써 본 것부터 아주 좋은 출발이에요! 이제 요소를 하나씩 더해 가면 점수가 쑥쑥 올라갈 거예요."
+    : PRAISE[best](bestQ);
+  const fix = sc[low] >= 90 ? "모든 요소가 이미 아주 잘 갖춰져 있어요! 마지막으로 AI가 혼자 앞서가지 않도록 \"내가 답하기 전에는 넘어가지 마\" 같은 규칙을 더해 보는 것도 좋아요." : FIX[low](q[low].length > 0 || (low === "F" && sc.F > 10));
+  return `## 📊 프롬프트 진단 리포트
+
+### 🔍 원문 분석
+학생이 작성한 프롬프트 원문을 PCTF 요소별로 분해한 결과입니다.
+- [🔵 P]: ${mask(quoteOf(q.P))}
+- [🟡 C]: ${mask(quoteOf(q.C))}
+- [🔴 T]: ${mask(quoteOf(q.T))}
+- [🟢 F]: ${mask(quoteOf(q.F))}
+
+### 🏅 요소별 점수 대시보드
+| 🔵 역할(P) | 🟡 배경(C) | 🔴 작업(T) | 🟢 형식(F) |
+|---|---|---|---|
+| [ ${sc.P}점 ] | [ ${sc.C}점 ] | [ ${sc.T}점 ] | [ ${sc.F}점 ] |
+
+### 🌟 종합 판정: [ ${sc.total}점 / 100점 ]
+> 🏆 *이번 실습 획득 배지:* ${badgeOf(sc.total)}
+
+### 💡 선생님의 원포인트 레슨
+- 👍 **칭찬**: ${praise}
+- 🔧 **보완**: ${sc[low] >= 90 ? "지금은 네 요소가 모두 90점 이상이에요." : "지금은 **" + NAME[low] + "**를 보강하면 점수가 가장 많이 올라요."} ${fix}
+
+### ✨ 이렇게 고치면 100점! (수정 예시)
+\`\`\`
+${rewrite(a, t)}
+\`\`\`${/\[[^\]]+\]/.test(rewrite(a, t)) ? "\n[대괄호] 부분은 내 이야기로 바꿔 써요." : ""}`;
+}
+
+const EX = [
+  "나한테 맞는 직업 추천해줘",
+  "나는 고등학교 2학년이야. 사람들 앞에서 발표하는 게 떨려서 연습하고 싶어. 발표 연습 방법을 알려 줘.",
+  "너는 고등학생의 발표를 10년 동안 지도한 스피치 코치야.\n나는 고등학교 2학년이고, 다음 주 수업에서 3분 동안 진로 발표를 해야 하는데 사람들 앞에 서면 목소리가 떨려.\n발표 전 일주일 동안 할 수 있는 연습 방법을 알려 줘.\n하루에 15분 이내로 할 수 있는 것만, 요일별 표로 정리하고, 각 연습에 왜 도움이 되는지 한 줄씩 덧붙여 줘."
+];
+const inp = g("pdxIn"), out = g("pdxOut"), hist = g("pdxHist");
+if (!inp) return;
+const cnt = () => { const n = inp.value.length, c = g("pdxCount"); c.textContent = n + " / " + MAX + "자"; c.classList.toggle("over", n > MAX); };
+inp.addEventListener("input", cnt);
+const H = [];
+function run() {
+  const p = inp.value.trim();
+  out.hidden = false;
+  if (!p) { out.innerHTML = '<p class="perr">프롬프트를 먼저 써 주세요!</p>'; return; }
+  if (p.length > MAX) { out.innerHTML = '<p class="perr">' + MAX + '자 안으로 줄여 주세요.</p>'; return; }
+  const rep = localReport(p);
+  if (!rep) { out.innerHTML = '<p class="perr">분석할 프롬프트를 입력해 주세요! AI에게 무언가를 해 달라고 부탁하는 문장을 써 봐요.</p>'; return; }
+  const sc = parseScores(rep);
+  out.innerHTML = dash(sc) + '<div class="md">' + md(rep) + '</div>';
+  setTimeout(() => out.querySelectorAll(".fl").forEach((f) => (f.style.width = f.dataset.w + "%")), 60);
+  const prev = H[0];
+  H.unshift(sc.total);
+  hist.hidden = false;
+  hist.innerHTML = "📌 내 점수 기록: " + H.slice(0, 8).map((s, k) => "<b>" + s + "점</b>").join(" ← ") + (prev != null && sc.total > prev ? ' <span class="up">▲' + (sc.total - prev) + ' 올랐어요!</span>' : "");
+  out.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+g("pdxGo").addEventListener("click", run);
+inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run(); });
+g("pdxClear").addEventListener("click", () => { inp.value = ""; cnt(); inp.focus(); });
+document.querySelectorAll("[data-pex]").forEach((b) => b.addEventListener("click", () => {
+  if (b.dataset.pex === "mine") {
+    const pre = document.getElementById("p3");
+    const t = pre ? (pre.dataset.plain || pre.textContent).trim() : "";
+    inp.value = t;
+    if (!t) { out.hidden = false; out.innerHTML = '<p class="perr">1차시 3단계에서 먼저 프롬프트를 만들어 봐요.</p>'; }
+  } else inp.value = EX[+b.dataset.pex];
+  cnt(); inp.focus();
+}));
+out.addEventListener("click", (e) => {
+  const r = e.target.closest("[data-retry]");
+  if (r) { e.stopPropagation(); inp.value = document.getElementById(r.dataset.retry).textContent; cnt(); inp.scrollIntoView({ behavior: "smooth", block: "center" }); inp.focus(); }
+});
+})();
+
 {
-const VIEWS = ["home", "jikmu", "cert", "essay", "gift"];
+const VIEWS = ["home", "jikmu", "cert", "essay", "prompt", "gift"];
 const show = () => {
   const h = location.hash.slice(1);
   let view = VIEWS.includes(h) ? h : null, target = null;
