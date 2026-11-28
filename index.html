@@ -402,6 +402,9 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
 .introimg.gapb{margin-bottom:3.2rem}
 .introimg.gapt{margin-top:3.2rem}
 .introimg.gapt3{margin-top:4.8rem}
+.pickjob{background:linear-gradient(135deg,#fff7e0,#ffeef0);border:2px solid #f2b705;border-radius:18px;padding:16px 20px;margin:1.6rem 0 2.4rem}
+.pickjob h3{margin:0 0 .4rem;color:var(--navy)}
+.pickjob p{margin:.3rem 0}
 </style>
 </head>
 <body>
@@ -614,14 +617,17 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
             <li>카드의 <b>NCS 직무 이름</b>이 2단계 직무 지도에 <b>글자 그대로</b> 있는지 봐요. AI가 비슷하게 바꿔 쓰기도 해요.</li>
           </ol>
         </div>
-        <div class="pick"><h4><span class="pn">③</span> 가장 끌리는 직무 1개 <span class="badge opt">선택</span> <span class="note">적어 두면 2·3차시에 자동으로 이어져요. 아직 모르면 비워도 돼요</span></h4>
-          <div class="inputs"><label class="field">가장 끌리는 직무<input id="iPick" placeholder="후보 3개 중 하나 (⭐ 붙은 것 등)"></label><label class="field">회사 종류<input id="iBiz" placeholder="예: 호텔, 식품 공장"></label></div>
-        </div>
       </div>
       <div class="right">
         <div class="prompt"><div class="prompt-head">대화로 직무 후보 카드 만들기<button class="copy" type="button" data-copy="p7">복사</button></div><pre id="p7"></pre></div>
         <p class="note">AI 상담을 한 그 대화창에 붙여 넣어요.</p>
       </div>
+    </div>
+    <div class="pickjob">
+      <h3>🪪 내 추천 직무 1개 적기 <span class="badge must">꼭 적어요</span></h3>
+      <p>카드 3장 중에서 <b>가장 끌리는 직무 1개</b>를 골라 적어요. ⭐가 붙은 직무가 있으면 그걸 적으면 돼요. 여기 적은 직무가 <b>2차시(자격증·채용 정보)와 3차시(자기소개서)로 자동으로 이어져요.</b></p>
+      <div class="inputs"><label class="field">내 추천 직무<input id="iPick" placeholder="예: 영상편집 / 객실관리 / 식품품질관리"></label><label class="field">일하고 싶은 회사 종류<input id="iBiz" placeholder="예: 호텔, 식품 공장, 방송·영상 제작사"></label></div>
+      <p class="note">아직 하나를 못 고르겠으면 지금 가장 궁금한 직무를 적어도 괜찮아요. 2차시에서 바꿀 수 있어요.</p>
     </div>
     <h3>패들렛에 공유하기</h3>
     <ol>
@@ -720,7 +726,7 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
   </div></details>
     <div class="bench">
       <div class="left">
-        <div class="pick"><h4><span class="pn">①</span> 내 직무 <span class="note">1차시 직무가 자동으로 들어와요</span></h4>
+        <div class="pick"><h4><span class="pn">①</span> 내 직무 <span class="note">1차시 4단계에 적은 "내 추천 직무"가 들어와요. 비어 있으면 여기에 적어요</span></h4>
           <div class="inputs">
             <label class="field">관심 직무<input id="cJob" placeholder="1차시 직무 카드에서 불러와요"></label>
             <label class="field">일하고 싶은 곳<input id="cBiz" placeholder="예: 호텔, 식품 공장"></label>
