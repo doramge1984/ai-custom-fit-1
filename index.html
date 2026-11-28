@@ -428,6 +428,10 @@ a.chip{text-decoration:none;display:inline-block}
 .notebook h3{margin:0 0 .4rem;color:var(--navy)}
 .notebook ol{margin:.4rem 0;padding-left:1.3rem}
 .notebook.nbtip{padding:12px 16px;margin:0 0 1.6rem;line-height:1.6}
+
+body:not(.nbmode) .nb-only{display:none!important}
+body.nbmode .docs-only{display:none!important}
+.nbbanner{margin:1.2rem auto 0;border:2px dashed #e0a100}
 </style>
 </head>
 <body>
@@ -437,6 +441,7 @@ a.chip{text-decoration:none;display:inline-block}
     <a class="gtab" data-go="home" href="#home">🏠 홈<span class="sub">오늘의 흐름</span></a>
     <a class="gtab" data-go="jikmu" href="#jikmu">1차시<span class="sub">직무 찾기</span></a>
     <a class="gtab" data-go="cert" href="#cert">2차시<span class="sub">자격증·취업정보</span></a>
+    <a class="gtab teacher-only" data-go="cert1" href="#cert1">2차시-1<span class="sub">노트북 버전 (실험)</span></a>
     <a class="gtab" data-go="essay" href="#essay">3차시<span class="sub">자기소개서</span></a>
     <a class="gtab" data-go="prompt" href="#prompt">🧠 프롬프트<span class="sub">비밀 · 진단기</span></a>
     <a class="gtab" data-go="gift" href="#gift">🎁 선물<span class="sub">가져가기</span></a>
@@ -724,6 +729,7 @@ a.chip{text-decoration:none;display:inline-block}
 <main class="view" data-view="cert" id="v-cert">
 <header class="modbar"><div class="wrap"><div class="ttl">2차시 · AI로 자격증·취업정보 탐색</div><nav><a href="#c2">1</a><a href="#cfind">2</a><a href="#c4">3</a></nav></div></header>
 
+<div class="wrap nb-only"><div class="notebook nbbanner">🧪 <b>2차시-1 · 노트북 버전 (실험용)</b> — 내용과 프롬프트는 2차시와 같아요. 다른 점은 하나예요. <b>1차시에 만든 노트북을 열고, 그 안에서 새 대화</b>로 해요. 노트북 안에서 한 대화는 저절로 노트북에 쌓여서 Docs로 내보낼 필요가 없어요.</div></div>
 <section class="hero"><div class="wrap">
   <span class="stamp">2차시 · CERTIFICATES &amp; JOB POSTS</span>
   <h1>자격증은 개수가 아니라 <span class="hl">방향</span>이에요</h1>
@@ -775,7 +781,8 @@ a.chip{text-decoration:none;display:inline-block}
       <div class="cogrid small" id="t2Personas"></div>
       <div id="t2Guide"></div>
     </div>
-    <div class="notebook nbtip">📒 <b>이번 시간에도 중요한 답은 노트북에 모아요.</b> 1단계 자격증 지도, 2단계 채용 정보, 3단계 공고 비교 답을 각각 <b>⋯ → Docs로 내보내기</b> 한 뒤, '닉네임 · 취업 준비' 노트북에서 <b>소스 추가</b>로 넣어요. 문서 제목은 '닉네임 · 2차시 자격증 지도'처럼 무엇인지 알 수 있게 바꿔요.</div>
+    <div class="notebook nbtip nb-only">📒 <b>노트북 안에서 시작해요.</b> Gemini 왼쪽 <b>노트북</b>에서 1차시에 만든 노트북(예: '내 취업 노트북')을 열어요. 소스에 <b>1차시 직무 상담 대화</b>가 들어 있는지 확인하고, 그 노트북 안에서 <b>새 대화</b>로 1~3단계를 해요. 따로 저장하지 않아도 대화가 노트북에 남아요.</div>
+    <div class="notebook nbtip docs-only">📒 <b>이번 시간에도 중요한 답은 노트북에 모아요.</b> 1단계 자격증 지도, 2단계 채용 정보, 3단계 공고 비교 답을 각각 <b>⋯ → Docs로 내보내기</b> 한 뒤, '닉네임 · 취업 준비' 노트북에서 <b>소스 추가</b>로 넣어요. 문서 제목은 '닉네임 · 2차시 자격증 지도'처럼 무엇인지 알 수 있게 바꿔요.</div>
     <div class="tip gapb2">👀 <b>AI와 어떤 대화가 오가는지 먼저 봐요.</b> 자격증 지도를 받고, ★ 자격증 하나를 더 물어본 예시예요.
       <p style="margin:.5rem 0 0"><a class="linkbtn" href="https://share.gemini.google/UdkcLdklFxRz" target="_blank" rel="noopener">💬 예시 대화 보기 ↗</a></p></div>
     <details class="tipbox" style="margin-bottom:1rem"><summary>📚 자격증 기초 3가지 (먼저 읽어 봐요)</summary><div class="inner">
@@ -891,6 +898,7 @@ a.chip{text-decoration:none;display:inline-block}
       </ul>
     </div>
     <div class="followup" style="margin-top:1.4rem">
+      <div class="docs-only">
       <h4>📄 마무리: AI 답을 구글 문서로 저장해요 <span class="note">찾은 회사·검색어·공고를 나중에 다시 보려고요</span></h4>
       <ol>
         <li>AI 답 맨 아래의 <b>⋯ (더보기)</b>를 눌러요.</li>
@@ -900,6 +908,15 @@ a.chip{text-decoration:none;display:inline-block}
         <li>'닉네임 · 취업 준비' <b>노트북</b>에서 <b>소스 추가</b>로 이 문서를 넣어요. 3차시 자기소개서에서 써요.</li>
       </ol>
       <img class="shot" src="img/gemini_docs_export.jpg" alt="Gemini 답변 아래 ⋯ 더보기 메뉴에서 Docs로 내보내기를 고르는 화면" loading="lazy">
+      </div>
+      <div class="nb-only">
+        <h4>📒 마무리: 노트북에 대화가 남았는지 확인해요</h4>
+        <ol>
+          <li>왼쪽 <b>노트북</b>에서 내 노트북을 열어요.</li>
+          <li>대화 목록에 방금 한 <b>자격증·채용 정보 대화</b>가 있는지 봐요. 있으면 끝! 3차시에 그대로 써요.</li>
+        </ol>
+        <p class="note">패들렛에 나누고 싶을 때만 답 아래 <b>⋯ → Docs로 내보내기</b>로 구글 문서를 만들고, 아래처럼 공유해요.</p>
+      </div>
       <h4 style="margin-top:1.2rem">🔗 친구들과 나누기 (패들렛)</h4>
       <ol start="6">
         <li>구글 문서 오른쪽 위 <b>공유</b>를 눌러요.</li>
@@ -915,7 +932,8 @@ a.chip{text-decoration:none;display:inline-block}
 <article class="stepcard collapsed" id="c4">
   <div class="head" role="button" tabindex="0"><span class="num">3</span><h3>작업대: 채용 공고 읽고 내 준비와 비교하기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
-    <div class="notebook nbtip">📒 <b>더 정확하게 하려면:</b> 공고를 PDF나 링크로 <b>노트북의 소스</b>에 넣고 물어봐요. AI가 공고 원문을 보고 답해서 지어낼 위험이 줄어요. 비교 결과도 <b>⋯ → Docs로 내보내기</b> 해서 노트북에 넣어 두면 3차시 회사 맞춤 자기소개서에 바로 써요.</div>
+    <div class="notebook nbtip nb-only">📒 <b>더 정확하게 하려면:</b> 공고를 PDF나 링크로 <b>노트북의 소스</b>에 넣고, 같은 노트북 안에서 물어봐요. AI가 공고 원문을 보고 답해서 지어낼 위험이 줄어요. 비교 결과도 노트북에 그대로 남아 3차시 회사 맞춤 자기소개서에 바로 써요.</div>
+    <div class="notebook nbtip docs-only">📒 <b>더 정확하게 하려면:</b> 공고를 PDF나 링크로 <b>노트북의 소스</b>에 넣고 물어봐요. AI가 공고 원문을 보고 답해서 지어낼 위험이 줄어요. 비교 결과도 <b>⋯ → Docs로 내보내기</b> 해서 노트북에 넣어 두면 3차시 회사 맞춤 자기소개서에 바로 써요.</div>
     <div class="bench">
       <div class="left">
         <div class="pick"><h4><span class="pn">①</span> 어떤 공고로 할까요?</h4><div class="cogrid small one" id="cAdModes"></div></div>
@@ -2196,9 +2214,13 @@ const show = () => {
   const h = location.hash.slice(1);
   let view = VIEWS.includes(h) ? h : null, target = null;
   if (!view && h) { target = document.getElementById(h); const v = target && target.closest(".view"); if (v) view = v.dataset.view; }
+  let nb = h === "cert1";
+  if (nb) view = "cert";
+  if (!nb && view === "cert" && target && document.body.classList.contains("nbmode")) nb = true;
+  document.body.classList.toggle("nbmode", nb);
   view = view || "home";
   document.querySelectorAll(".view").forEach((v) => { v.hidden = v.dataset.view !== view; });
-  document.querySelectorAll(".gtab[data-go]").forEach((t) => t.classList.toggle("active", t.dataset.go === view));
+  document.querySelectorAll(".gtab[data-go]").forEach((t) => t.classList.toggle("active", t.dataset.go === (nb ? "cert1" : view)));
   if (target && target.classList.contains("stepcard")) { target.classList.remove("collapsed"); setTimeout(() => target.scrollIntoView({ behavior: "auto", block: "start" }), 0); }
   else window.scrollTo(0, 0);
 };
