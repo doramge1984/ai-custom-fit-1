@@ -413,6 +413,17 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
 .exgrp>b{font-size:.82rem;color:var(--navy);min-width:8.5em}
 a.chip{text-decoration:none;display:inline-block}
 .followup{background:#f4f7ff;border:2px dashed #7c9cf0;border-radius:18px;padding:14px 16px;margin-top:1.4rem}.followup>h4{margin:0 0 .6rem;color:var(--navy)}
+.halu{background:#fff;border:2px solid #f2b705;border-radius:20px;padding:18px 22px;margin:0 0 3.2rem;box-shadow:0 6px 20px rgba(36,53,81,.05)}
+.halu h3{margin:0 0 .8rem;color:var(--navy)}
+.halu h4{margin:1rem 0 .4rem;color:var(--navy)}
+.halugrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.halugrid.three{grid-template-columns:repeat(3,1fr)}
+.halugrid>div{background:#fff8e1;border-radius:14px;padding:10px 14px}
+.halugrid>div h4{margin:0 0 .3rem}
+.halugrid>div p{margin:0}
+.halugrid span{font-size:.86rem;color:#4a5068}
+@media(max-width:760px){.halugrid,.halugrid.three{grid-template-columns:1fr}}
+.halulist{margin:.2rem 0;padding-left:1.2rem}.halulist li{margin:.25rem 0}
 </style>
 </head>
 <body>
@@ -719,6 +730,26 @@ a.chip{text-decoration:none;display:inline-block}
   <p class="lead"><b>작업대</b>에서는 왼쪽에서 고르면 오른쪽 프롬프트의 <span class="filled">빨간 글씨</span>가 바뀌고 잠깐 반짝여요. 노란 <span class="fill">[칸]</span>은 아직 비어 있는 곳이에요.</p>
   <div class="cur-co" id="cBox"></div>
 
+<section class="halu" id="chalu">
+  <h3>📌 시작 전에: AI가 그럴듯하게 틀리는 것, <b>할루시네이션</b></h3>
+  <div class="halugrid">
+    <div><h4>무엇이냐면</h4><p>AI가 사실이 아닌 내용을 <b>자신 있게, 진짜처럼</b> 말하는 것이에요.</p></div>
+    <div><h4>왜 생기냐면</h4><p>AI는 "다음에 올 그럴듯한 말"을 이어 붙여 답을 만들어요. 그래서 <b>이름이 비슷한 것을 섞거나</b>, 없는 이름을 만들어 내기도 해요.</p></div>
+  </div>
+  <h4>이번 수업을 준비하면서 실제로 나온 예</h4>
+  <ul class="halulist">
+    <li><b>식품가공기능사</b>를 물었는데 AI가 <b>식육처리기능사</b> 내용을 섞어 답했어요. 출처를 눌러 보니 다른 자격증 페이지였어요.</li>
+    <li>직무 이름을 NCS에 없는 <b>"전시기기획"</b>으로 바꿔 썼어요. (직무 지도에는 "전시기획")</li>
+    <li>자격증의 <b>종류</b>(국가기술·국가전문·민간)를 다르게 적었어요.</li>
+  </ul>
+  <h4>잡아내는 법 3가지</h4>
+  <div class="halugrid three">
+    <div>🔗 <b>출처 열기</b><br><span>AI 답 옆 출처를 눌러 페이지 제목이 내가 물은 것과 같은지</span></div>
+    <div>🔍 <b>공식 사이트 검색</b><br><span>큐넷 등에서 이름을 글자 그대로 검색</span></div>
+    <div>📄 <b>원문 직접 읽기</b><br><span>숫자·날짜·응시 조건은 AI 말 말고 원문에서</span></div>
+  </div>
+</section>
+
 <article class="stepcard" id="c2">
   <div class="head" role="button" tabindex="0"><span class="num">1</span><h3>작업대: AI로 내 직무의 자격증 지도 만들기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
@@ -778,7 +809,6 @@ a.chip{text-decoration:none;display:inline-block}
         </div>
         <div class="right">
           <div class="prompt"><div class="prompt-head">자격증 자세히 알아보기<button class="copy" type="button" data-copy="pcFollow">복사</button></div><pre id="pcFollow"></pre></div>
-          <div class="warn" style="margin-top:.6rem">⚠️ <b>이런 일이 실제로 있었어요.</b> 식품가공기능사를 물었는데 AI가 <b>식육처리기능사</b> 내용을 섞어 답했어요. 답 옆의 <b>출처(큐넷 등)</b>를 눌러 페이지 제목이 내가 물은 자격증인지 꼭 봐요.</div>
         </div>
       </div>
     </div>
