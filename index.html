@@ -368,6 +368,26 @@ img.shot{display:block;max-width:100%;height:auto;margin:10px 0 6px;border:1px s
 .md .btn{font-family:inherit;font-weight:700;font-size:.8rem;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;background:#eef2ff;color:var(--navy)}
 .k-P{color:#2f6fe4;font-weight:700}.k-C{color:#a77600;font-weight:700}.k-T{color:#e5484d;font-weight:700}.k-F{color:#1e9e55;font-weight:700}
 @media(max-width:760px){.anat .row{grid-template-columns:1fr}.twocol,.flow3,.tree .branches,.dash{grid-template-columns:1fr}.flow3 .arr{text-align:center;transform:rotate(90deg)}}
+
+/* 선물 탭 팁 */
+kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;background:#fff;border:1px solid #cfd5e3;border-bottom-width:3px;border-radius:6px;padding:1px 7px;color:#243551;white-space:nowrap}
+.capwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start;margin:.6rem 0}
+.capimg{width:100%;border-radius:14px;margin:0}
+.capcards{display:flex;flex-direction:column;gap:10px}
+.capcard{background:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 4px 14px rgba(30,40,80,.06)}
+.capcard ol{margin:.4rem 0 0;padding-left:1.2rem;font-size:.92rem}
+.capcard .pill{font-size:.72rem;background:#e8f0fe;color:#1967d2;border-radius:999px;padding:2px 8px;margin-left:4px}
+.tiplist{display:flex;flex-direction:column;gap:10px;margin-top:1rem}
+.tipbox{background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 4px 14px rgba(30,40,80,.05)}
+.tipbox>summary{font-size:1.02rem}
+.tipbox .cnt{font-size:.78rem;color:var(--muted);font-weight:500;margin-left:4px}
+.keytbl td{vertical-align:top}.keytbl .kcell{white-space:nowrap}
+.toolgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.toolcard{display:flex;align-items:center;gap:10px;background:#f6f7fb;border-radius:12px;padding:10px 12px;text-decoration:none;color:inherit;border:1px solid transparent}
+.toolcard:hover{border-color:var(--terra)}
+.toolcard .ti{font-size:1.3rem}.toolcard b{display:block;font-size:.9rem;color:var(--navy)}.toolcard small{color:var(--muted);font-size:.76rem}
+.toolcard .go{margin-left:auto;color:var(--terra)}
+@media(max-width:760px){.capwrap,.toolgrid{grid-template-columns:1fr}.keytbl .kcell{white-space:normal}}
 </style>
 </head>
 <body>
@@ -1088,6 +1108,33 @@ img.shot{display:block;max-width:100%;height:auto;margin:10px 0 6px;border:1px s
   <span class="stamp">🎁 GIFT · 오늘 가져가는 것</span>
   <h1>오늘 만든 것, <span class="hl">한 번에 가져가요</span></h1>
   <p class="sub">세 차시 동안 만든 결과물과, 내가 고른 값이 채워진 프롬프트를 모았어요. 복사해서 구글 문서나 메모장에 붙여 두면 졸업 전까지 다시 쓸 수 있어요.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">🧰 TIPS · 알아두면 편한 것</span><h2 class="sec">📸 화면 캡처하는 방법</h2>
+  <p class="lead">직무 카드, AI 답변, 진단 결과를 그림으로 남기거나 패들렛에 올릴 때 써요.</p>
+  <div class="capwrap">
+    <img class="shot capimg" src="img/capture_keys.jpg" alt="캡처 단축키: 윈도우 + Shift + S 와 Prt Sc 키 위치" loading="lazy">
+    <div class="capcards">
+      <div class="capcard"><b><kbd>윈도우</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> <span class="pill">추천</span></b>
+        <ol><li>세 키를 함께 누르면 화면이 살짝 어두워져요.</li><li>마우스로 <b>원하는 부분만</b> 끌어서 네모를 그려요.</li><li>그대로 패들렛이나 채팅창에 <kbd>Ctrl</kbd> + <kbd>V</kbd>로 붙여 넣어요.</li></ol></div>
+      <div class="capcard"><b><kbd>Prt Sc</kbd> (Print Screen)</b>
+        <ol><li>키보드 오른쪽 위의 <b>Prt Sc</b> 키를 눌러요.</li><li><b>화면 전체</b>가 복사돼요. (컴퓨터 설정에 따라 캡처 도구가 열리기도 해요.)</li><li><kbd>Ctrl</kbd> + <kbd>V</kbd>로 붙여 넣어요.</li></ol></div>
+    </div>
+  </div>
+  <p class="note">💡 맥북은 <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd>로 원하는 부분을 캡처해요. 스크롤이 긴 페이지를 통째로 캡처하려면 아래 확장 프로그램 <b>GoFullPage</b>를 써요.</p>
+
+  <div class="tiplist">
+    <details class="tipbox"><summary>⌨️ 알아두면 편한 크롬 단축키 <span class="cnt">10개</span></summary><div class="inner">
+      <table class="tbl keytbl"><tr><th>단축키</th><th>기능</th><th>활용 팁</th></tr><tr><td class="kcell"><kbd>Ctrl</kbd> + <kbd>J</kbd></td><td><b>받은 파일 빨리 찾기</b></td><td>다운로드 목록이 바로 열려요 — 폴더 뒤질 필요 없이 방금 받은 첨부파일·양식을 찾아요.</td></tr><tr><td class="kcell"><kbd>Ctrl</kbd> + <kbd>H</kbd></td><td><b>방문 기록(History) 열기</b></td><td>이전에 방문했던 사이트를 빠르게 찾을 때 유용해요.</td></tr><tr><td class="kcell"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd></td><td><b>닫은 탭 다시 열기</b></td><td>실수로 창을 닫았을 때 당황 금지! 여러 번 누르면 순차적으로 되살아나요.</td></tr><tr><td class="kcell"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>B</kbd></td><td><b>북마크바 표시/숨기기</b></td><td>화면을 넓게 써야 할 때 숨기는 ‘화면 다이어트’ 필수 기능.</td></tr><tr><td class="kcell"><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd></td><td><b>서식 없이 붙여넣기</b></td><td>웹사이트의 글꼴·색상을 무시하고 텍스트만 깔끔하게 붙여넣어요.</td></tr><tr><td class="kcell"><kbd>Shift</kbd> + <kbd>Enter</kbd></td><td><b>프롬프트 창 내 줄바꿈</b></td><td>전송하지 않고 다음 줄로 넘어갈 때 사용해요.</td></tr><tr><td class="kcell"><kbd>Ctrl</kbd> + <kbd>L</kbd></td><td><b>주소창으로 바로 이동</b></td><td>마우스 없이 커서를 주소창으로 옮겨 바로 입력해요.</td></tr><tr><td class="kcell"><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td><b>페이지 안에서 찾기</b></td><td>긴 페이지에서 원하는 단어를 바로 찾아 이동해요.</td></tr><tr><td class="kcell"><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td><b>웹페이지를 PDF로 저장·인쇄</b></td><td>인쇄창에서 대상을 ‘PDF로 저장’ 선택 → 공문·증빙·신청완료 화면을 그대로 보관해요.</td></tr><tr><td class="kcell"><kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>Ctrl</kbd> + <kbd>-</kbd></td><td><b>글자 크게 / 작게</b></td><td>화면 글자가 작을 때 크기 조절 (Ctrl + 0 = 원래대로).</td></tr></table>
+    </div></details>
+    <details class="tipbox"><summary>🧩 크롬 확장 프로그램 <span class="cnt">8개</span></summary><div class="inner"><div class="toolgrid"><a class="toolcard" href="https://chromewebstore.google.com/detail/rhwp-hwp-%EB%AC%B8%EC%84%9C-%EB%B7%B0%EC%96%B4-%EC%97%90%EB%94%94%ED%84%B0/pgakpjflombjmehnebnbpnalhegaanag" target="_blank" rel="noopener"><span class="ti">📄</span><span><b>rhwp — 크롬에서 한글(HWP) 문서 바로 보기·편집</b><small>chromewebstore.google.com</small></span><span class="go">↗</span></a><a class="toolcard" href="https://chromewebstore.google.com/detail/gofullpage-full-page-scre/fdpohaocaechififmbbbbbknoalclacl" target="_blank" rel="noopener"><span class="ti">📸</span><span><b>GoFullPage — 스크롤 포함 전체 화면 캡처</b><small>chromewebstore.google.com</small></span><span class="go">↗</span></a><a class="toolcard" href="https://chromewebstore.google.com/search/OneTab" target="_blank" rel="noopener"><span class="ti">🗂️</span><span><b>OneTab — 열린 탭을 목록 하나로 (PC 속도 회복)</b><small>chromewebstore.google.com</small></span><span class="go">↗</span></a><a class="toolcard" href="https://chromewebstore.google.com/search/AdGuard" target="_blank" rel="noopener"><span class="ti">🛡️</span><span><b>AdGuard 광고차단기</b><small>chromewebstore.google.com</small></span><span class="go">↗</span></a><a class="toolcard" href="https://chromewebstore.google.com/search/QR%20Code%20Generator" target="_blank" rel="noopener"><span class="ti">🔳</span><span><b>QR 코드 제너레이터</b><small>chromewebstore.google.com</small></span><span class="go">↗</span></a><a class="toolcard" href="https://chromewebstore.google.com/search/Allow%20Copy" target="_blank" rel="noopener"><span class="ti">📋</span><span><b>복사 허용 (Allow Copy+)</b><small>chromewebstore.google.com</small></span><span class="go">↗</span></a><a class="toolcard" href="https://chromewebstore.google.com/search/Joois" target="_blank" rel="noopener"><span class="ti">🔗</span><span><b>Joois QuickShortener — 단축주소 만들기</b><small>chromewebstore.google.com</small></span><span class="go">↗</span></a><a class="toolcard" href="https://chromewebstore.google.com/search/Bitly" target="_blank" rel="noopener"><span class="ti">🔗</span><span><b>Bitly — 단축주소·QR 만들기</b><small>chromewebstore.google.com</small></span><span class="go">↗</span></a></div></div></details>
+    <details class="tipbox"><summary>🌐 알아두면 좋은 유용한 사이트 <span class="cnt">7개</span></summary><div class="inner"><div class="toolgrid"><a class="toolcard" href="https://donue.co.kr/service/signature" target="_blank" rel="noopener"><span class="ti">✍️</span><span><b>무료 전자서명·도장 만들기</b><small>donue.co.kr/service/signature</small></span><span class="go">↗</span></a><a class="toolcard" href="https://workspace.google.com/labs-sign-up/join" target="_blank" rel="noopener"><span class="ti">🧪</span><span><b>구글 실험실 (Workspace Labs)</b><small>workspace.google.com/labs-sign-up/join</small></span><span class="go">↗</span></a><a class="toolcard" href="https://www.ilovepdf.com/ko" target="_blank" rel="noopener"><span class="ti">📄</span><span><b>아이러브PDF — PDF 합치기·분할·압축·변환</b><small>ilovepdf.com/ko</small></span><span class="go">↗</span></a><a class="toolcard" href="https://dashboard.blaze.today/" target="_blank" rel="noopener"><span class="ti">⚡</span><span><b>Blaze (Text Blaze) — 자주 쓰는 문장·답변을 단축어로</b><small>dashboard.blaze.today</small></span><span class="go">↗</span></a><a class="toolcard" href="https://myaccount.google.com/security" target="_blank" rel="noopener"><span class="ti">🔐</span><span><b>구글 계정 보안 · 로그인된 기기 관리</b><small>myaccount.google.com/security</small></span><span class="go">↗</span></a><a class="toolcard" href="https://translate.google.com/?op=docs" target="_blank" rel="noopener"><span class="ti">🌏</span><span><b>구글 번역 — 파일 통째로 번역 (PDF·워드·한글)</b><small>translate.google.com</small></span><span class="go">↗</span></a><a class="toolcard" href="https://www.remove.bg/ko" target="_blank" rel="noopener"><span class="ti">✂️</span><span><b>Remove.bg — 사진 배경 지우기</b><small>remove.bg</small></span><span class="go">↗</span></a></div></div></details>
+    <details class="tipbox"><summary>📱 유튜브 광고 없이 보기 — 브레이브(Brave) 앱</summary><div class="inner">
+      <p style="margin:0">브레이브는 광고를 기본으로 막아주는 웹브라우저예요. 이 앱에서 유튜브를 보면 중간 광고 없이 볼 수 있어요. (무료 · 폰에 설치한 뒤 앱 안에서 유튜브 주소로 접속)</p>
+      <div class="toolgrid"><a class="toolcard" href="https://play.google.com/store/apps/details?id=com.brave.browser" target="_blank" rel="noopener"><span class="ti">🤖</span><span><b>안드로이드 — Brave 설치</b><small>play.google.com</small></span><span class="go">↗</span></a><a class="toolcard" href="https://apps.apple.com/app/id1052879175" target="_blank" rel="noopener"><span class="ti">🍎</span><span><b>아이폰(iOS) — Brave 설치</b><small>apps.apple.com</small></span><span class="go">↗</span></a></div>
+    </div></details>
+  </div>
 </div></section>
 
 <section class="block"><div class="wrap">
