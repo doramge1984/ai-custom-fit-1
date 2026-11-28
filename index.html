@@ -407,6 +407,7 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
 .pickjob p{margin:.3rem 0}
 .reqbadge{display:inline-block;background:#e5484d;color:#fff;font-size:.8rem;font-weight:800;border-radius:999px;padding:3px 12px;margin-left:6px;vertical-align:middle}
 .exrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:.6rem 0}
+.pjtog{margin-top:.6rem}.pjtog .exrow{margin-top:.5rem}
 </style>
 </head>
 <body>
@@ -734,7 +735,7 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
             <label class="field">관심 직무<input id="cJob" placeholder="1차시 직무 카드에서 불러와요"></label>
             <label class="field">일하고 싶은 곳<input id="cBiz" placeholder="예: 호텔, 식품 공장"></label>
           </div>
-          <p><button class="chip" type="button" id="cExample">예시로 하기</button> <span class="note" id="cExNote"></span></p>
+          <details class="pjtog"><summary>1차시에서 못 골랐다면? 직무 골라 넣기</summary><div class="exrow"><button class="chip" type="button" data-cjobex="객실관리|호텔">객실관리 · 호텔</button> <button class="chip" type="button" data-cjobex="접객서비스|호텔·리조트">접객서비스 · 호텔·리조트</button> <button class="chip" type="button" data-cjobex="식품품질관리|식품 공장">식품품질관리 · 식품 공장</button> <button class="chip" type="button" data-cjobex="제빵|베이커리·제과 회사">제빵 · 베이커리·제과 회사</button> <button class="chip" type="button" data-cjobex="화장품품질관리|화장품 회사">화장품품질관리 · 화장품 회사</button> <button class="chip" type="button" data-cjobex="영상편집|방송·영상 제작사">영상편집 · 방송·영상 제작사</button> <button class="chip" type="button" data-cjobex="사무행정|중소·중견기업 사무실">사무행정 · 중소·중견기업 사무실</button></div></details>
         </div>
         <div class="pick"><h4><span class="pn">②</span> 졸업 후 계획</h4>
           <div class="tabs" id="cPlan"></div>
@@ -1539,8 +1540,6 @@ function renderCertStatic() {
   $("cPasteBox").hidden = st.adMode !== "paste";
   $("cSamples").innerHTML = samples().map((s, i) => '<button class="cbtn" type="button" data-adidx="' + i + '" aria-pressed="' + (st.adIdx === i) + '"><h3>' + esc(s.name) + '</h3><span class="meta">' + esc(s.job) + " · " + esc(s.ad.w) + "</span></button>").join("");
   $("cWants").innerHTML = WANTS.map((w) => '<button class="tab" type="button" data-want="' + w + '" aria-selected="' + st.wants.includes(w) + '">' + w + "</button>").join("");
-  const e = EX[sid()];
-  $("cExNote").textContent = "→ " + e.job + " / " + e.biz;
 }
 function renderCertPrompts() {
   if (!$("cJob").value) $("cJob").placeholder = JA.pickJob() ? JA.pickJob() + " (1차시에서 불러옴)" : "1차시 직무 카드에서 불러와요";
@@ -1564,6 +1563,7 @@ document.addEventListener("click", (e) => {
   else if (b.dataset.admode) { st.adMode = b.dataset.admode; JA.rerender(); }
   else if (b.dataset.adidx) { st.adIdx = +b.dataset.adidx; JA.rerender(); }
   else if (b.dataset.sid) { st.adIdx = 0; JA.rerender(); }
+  else if (b.dataset.cjobex) { const [j, z] = b.dataset.cjobex.split("|"); $("cJob").value = j; $("cBiz").value = z; JA.refresh(); }
   else if (b.id === "cExample") { const x = EX[sid()]; $("cJob").value = x.job; $("cBiz").value = x.biz; JA.refresh(); }
 });
 JA.rerender();
