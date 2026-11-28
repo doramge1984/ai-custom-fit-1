@@ -1128,25 +1128,7 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
 </div></section>
 
 <section class="block"><div class="wrap">
-  <span class="eyebrow">📦 MY RESULTS</span><h2 class="sec">① 내 결과물 모아보기</h2>
-  <p class="lead">빈 칸이 있으면 그 차시로 돌아가 채워요. 이 컴퓨터의 브라우저에만 저장되니, 꼭 복사해서 내 문서에 붙여 두세요.</p>
-  <div class="giftgrid">
-    <div class="jcard" id="gJob"></div>
-    <div class="jcard" id="gMap"></div>
-    <div class="jcard wide" id="gEssay"></div>
-  </div>
-  <div class="prompt"><div class="prompt-head">결과물 전체 (글자)<button class="copy" type="button" data-copy="gAll">전체 복사</button></div><pre id="gAll"></pre></div>
-</div></section>
-
-<section class="block"><div class="wrap">
-  <span class="eyebrow">🧰 PROMPT KIT</span><h2 class="sec">② 나만의 프롬프트 꾸러미</h2>
-  <p class="lead">오늘 쓴 프롬프트가 내가 고른 값으로 채워져 있어요. 다른 회사에 지원할 때는 회사 이름과 공고만 바꿔서 다시 써요.</p>
-  <div class="kit" id="gKit"></div>
-  <div class="prompt"><div class="prompt-head">프롬프트 전체<button class="copy" type="button" data-copy="gKitAll">전체 복사</button></div><pre id="gKitAll" class="clip"></pre></div>
-</div></section>
-
-<section class="block"><div class="wrap">
-  <span class="eyebrow">🔗 SITES</span><h2 class="sec">③ 자주 쓰는 공식 사이트</h2>
+  <span class="eyebrow">🔗 SITES</span><h2 class="sec">① 자주 쓰는 공식 사이트</h2>
   <div class="cogrid">
     <a class="cbtn" href="https://www.q-net.or.kr" target="_blank" rel="noopener"><h3>큐넷 Q-Net ↗</h3><span class="meta">국가기술자격 이름, 응시자격 자가진단, 시험 일정</span></a>
     <a class="cbtn" href="https://www.work24.go.kr" target="_blank" rel="noopener"><h3>고용24 ↗</h3><span class="meta">채용정보, 직업정보, 학과정보</span></a>
@@ -1157,11 +1139,11 @@ kbd{display:inline-block;font-family:inherit;font-size:.82em;font-weight:700;bac
 </div></section>
 
 <section class="block"><div class="wrap">
-  <span class="eyebrow">🚀 NEXT MISSIONS</span><h2 class="sec">④ 혼자 해 볼 다음 미션 3개</h2>
+  <span class="eyebrow">🚀 NEXT MISSIONS</span><h2 class="sec">② 혼자 해 볼 다음 미션 3개</h2>
   <div class="habits">
     <div class="habit"><b>📰 공고 1개 저장</b><span>고용24에서 내 직무 공고를 하나 찾아 즐겨찾기해요.</span></div>
     <div class="habit"><b>📅 시험 일정 확인</b><span>큐넷에서 내 자격증의 다음 시험 접수일을 달력에 적어요.</span></div>
-    <div class="habit"><b>✍️ 1문항 더</b><span>꾸러미의 문항 초안 프롬프트로 다른 문항을 하나 더 써 봐요.</span></div>
+    <div class="habit"><b>✍️ 1문항 더</b><span>3차시 문항 초안 프롬프트로 다른 문항을 하나 더 써 봐요.</span></div>
   </div>
 </div></section>
 
@@ -1679,6 +1661,7 @@ const card = (el, title, text) => {
   $(el).innerHTML = "<h4>" + title + "</h4>" + rows.map(([k, val]) => '<div class="row"><span>' + esc(k) + "</span><b>" + (val ? esc(val) : '<i class="fill">비어 있음</i>') + "</b></div>").join("");
 };
 function renderGift() {
+  if (!$("gJob")) return;
   card("gJob", "🪪 나의 직무 카드", plain("p6"));
   card("gMap", "🧭 나의 취업 준비 지도", plain("pc6"));
   const q = JA.essayQ ? JA.essayQ() : "", t = JA.essayText ? JA.essayText() : "";
