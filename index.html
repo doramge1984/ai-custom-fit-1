@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Custom-Fit 1회차 웹교안</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light}
+/* 딜로이트·JA AI Custom-Fit 웹교안 · 공통 스타일 (gemini-academy 스타일 기반) */
+:root{
+  --cream:#ffffff;--cream-2:#f1f3f4;--paper:#ffffff;
+  --navy:#243551;--navy-2:#34496b;--teal:#1e8e3e;--terra:#1967d2;--gold:#4a90e8;
+  --ink:#2f2a24;--muted:#7a7064;--line:#e8eaed;--warn:#c5221f;--warn-soft:#fce8e6;
+  --purple:#7c3aed;
+}
+*{box-sizing:border-box}
+html{font-size:19px;scroll-behavior:smooth}
+body{margin:0;font-family:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.72;word-break:keep-all}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:3px;z-index:9999;pointer-events:none;background:linear-gradient(90deg,#3186ff 0%,#3186ff 24%,#2b8ee7 33%,#1fa1ad 41%,#12b572 50%,#91c52b 58%,#ffae0e 66%,#ff6c2e 75%,#c85774 84%,#4380ee 93%,#3186ff 100%)}
+a{color:var(--terra)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+b{color:var(--navy)}
+
+/* 모듈 상단 바 */
+.modbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff}
+.modbar .wrap{display:flex;align-items:center;gap:12px;min-height:58px}
+.modbar .ttl{font-weight:600;font-size:.95rem;display:flex;align-items:center;gap:8px}
+.modbar .ttl::before{content:"";width:9px;height:9px;border-radius:50%;background:#34a853;box-shadow:0 0 0 3px rgba(52,168,83,.25)}
+.modbar nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.modbar nav a{min-width:34px;height:32px;padding:0 8px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:#4a90e8;color:#fff;text-decoration:none;font-weight:600;font-size:.82rem;box-shadow:0 0 12px rgba(74,144,232,.6)}
+.modbar nav a:hover{background:#6aa6f0}
+
+/* 히어로 */
+.hero{position:relative;overflow:hidden;padding:56px 0 44px;border-bottom:1px solid var(--line)}
+.hero::before{content:"";position:absolute;inset:-40px 0 -10px;z-index:0;pointer-events:none;background:radial-gradient(620px 360px at 22% 30%,rgba(233,242,255,.95) 0%,rgba(233,242,255,0) 70%),radial-gradient(560px 340px at 68% 22%,rgba(238,226,248,.85) 0%,rgba(238,226,248,0) 70%)}
+.hero>*{position:relative;z-index:1}
+.stamp{display:inline-flex;align-items:center;gap:8px;color:#5f6368;padding:6px 14px;border-radius:999px;font-weight:600;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.8);border:1px solid var(--line)}
+.hero h1{font-size:clamp(1.8rem,3.2vw,2.7rem);line-height:1.18;margin:18px 0 12px;color:var(--navy);font-weight:600;letter-spacing:-.03em}
+.hl{background:linear-gradient(100deg,#4a90e8,#4aa8f5 40%,#ac87eb 72%,#ee4d5d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{font-size:1.05rem;color:var(--navy-2);max-width:760px;margin:0 0 20px}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pill{background:#fff;border-radius:999px;padding:8px 16px;font-size:.85rem;font-weight:600;box-shadow:0 2px 10px rgba(36,53,81,.08)}
+.pill b{color:var(--terra)}
+
+/* 섹션 머리 */
+section.block{padding:40px 0 20px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#80868b;margin-bottom:6px}
+h2.sec{font-size:1.45rem;margin:0 0 6px;color:var(--navy);font-weight:600}
+.lead{color:var(--muted);margin:0 0 20px}
+
+/* 한눈에 보기 카드 */
+.ovgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:stretch}
+.ov{background:#fff;border-radius:18px;padding:18px 14px;text-align:center;box-shadow:0 8px 24px rgba(36,53,81,.08);text-decoration:none;color:inherit;display:block}
+.ov .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;align-items:center;justify-content:center;font-size:.78rem;font-weight:600}
+.ov .ic{font-size:1.7rem;margin:6px 0 2px}
+.ov h4{margin:4px 0;color:var(--navy);font-size:.95rem}
+.ov p{margin:0;color:var(--muted);font-size:.8rem}
+
+/* 단계 카드 (접고 펼치기) */
+.stepcard{background:#fff;border-radius:22px;padding:0 26px;margin-bottom:26px;box-shadow:0 6px 20px rgba(36,53,81,.05),0 0 22px rgba(25,103,210,.14);scroll-margin-top:76px}
+.stepcard:hover{box-shadow:0 10px 28px rgba(36,53,81,.10),0 0 36px rgba(25,103,210,.30)}
+.stepcard .head{display:flex;align-items:center;gap:14px;padding:20px 0;cursor:pointer;user-select:none}
+.stepcard .num{flex:none;min-width:44px;height:44px;padding:0 6px;border-radius:14px;background:linear-gradient(135deg,#4a90e8,#4aa8f5);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.95rem;box-shadow:0 5px 14px rgba(25,103,210,.35)}
+.stepcard .head h3{margin:0;color:var(--navy);font-size:1.12rem;font-weight:600;flex:1;line-height:1.4}
+.stepcard .head:hover h3{color:var(--terra)}
+.donebtn{flex:none;border:1px solid var(--line);background:var(--cream-2);color:var(--muted);border-radius:999px;padding:5px 13px;font-size:.76rem;font-weight:600;cursor:pointer;font-family:inherit}
+.donebtn:hover{border-color:var(--teal);color:var(--teal)}
+.stepcard.done .donebtn{background:var(--teal);color:#fff;border-color:var(--teal)}
+.stepcard.done .num{background:var(--teal);box-shadow:none}
+.stepcard.done .head h3{color:var(--muted)}
+.chev{flex:none;color:var(--terra);font-size:.9rem;transition:transform .2s}
+.stepcard.collapsed .chev{transform:rotate(-90deg)}
+.stepcard .m-body{padding:0 0 24px;display:grid;gap:14px}
+.stepcard.collapsed .m-body{display:none}
+.m-body p,.m-body ol,.m-body ul{margin:0}
+.m-body ol,.m-body ul{padding-left:22px}
+.m-body li{margin-bottom:6px}
+.m-body h3{margin:6px 0 0;font-size:1rem;color:var(--navy)}
+
+/* 배지 */
+.badge{flex:none;font-size:.72rem;font-weight:600;border-radius:999px;padding:3px 11px;white-space:nowrap}
+.must{background:#e8f0fe;color:var(--terra)}
+.opt{background:var(--cream-2);color:var(--muted)}
+.demo{background:#fef7e0;color:#b06000}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.85rem;color:var(--muted);margin-top:14px}
+
+/* 프롬프트 상자 */
+.prompt{background:linear-gradient(135deg,#e9f2ff,#e6f8ef);border:2px dashed #4a90e8;border-radius:18px;overflow:hidden}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px 0 16px;font-weight:600;color:var(--navy);font-size:.92rem}
+.copy{border:0;background:var(--navy);color:#fff;border-radius:9px;padding:7px 14px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit;box-shadow:0 4px 12px rgba(36,53,81,.18)}
+.copy:hover{background:var(--navy-2)}
+.copy.done{background:var(--teal)}
+.prompt pre{margin:0;padding:10px 16px 16px;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:.9rem;line-height:1.7;color:var(--ink)}
+.filled{color:var(--warn);font-weight:700}
+.fill{color:#b06000;background:#fef7e0;border-radius:4px;padding:0 3px;font-weight:600}
+
+/* 안내 상자 */
+.tip{background:#fef7e0;border-left:4px solid #f9ab00;border-radius:0 12px 12px 0;padding:12px 16px;font-size:.92rem}
+.note{color:var(--muted);font-size:.86rem}
+.say{background:#f8f9fa;border-left:4px solid #4a90e8;border-radius:0 12px 12px 0;padding:12px 16px;font-size:.92rem;color:var(--navy-2)}
+.fast{background:#e6f4ea;border-radius:14px;padding:12px 16px;font-size:.92rem;color:#137333;margin-bottom:20px}
+ul.check{list-style:none;padding-left:0}
+ul.check li{padding-left:28px;position:relative}
+ul.check li::before{content:"☐";position:absolute;left:4px;color:var(--terra)}
+.linkbtn{display:inline-block;background:linear-gradient(100deg,#4a90e8,#ac87eb 70%,#ee4d5d);color:#fff;text-decoration:none;font-weight:600;border-radius:14px;padding:11px 20px;box-shadow:0 8px 18px rgba(74,144,232,.3)}
+code{background:var(--cream-2);border-radius:5px;padding:1px 6px}
+
+/* 표 */
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f8f9fa;color:var(--navy)}
+
+/* 접는 상자 */
+details:not(.test)>summary{cursor:pointer;font-weight:600;color:var(--terra);list-style:none}
+details:not(.test)>summary::-webkit-details-marker{display:none}
+details:not(.test)>summary::before{content:"＋ "}
+details[open]:not(.test)>summary::before{content:"− "}
+details .inner{display:grid;gap:12px;padding-top:12px}
+
+/* 학교 탭 · 회사 카드 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-family:inherit;font-size:.85rem;font-weight:600;color:var(--navy-2);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--terra);border-color:var(--terra);color:#fff}
+.cbtn{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:4px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:#fff}
+.cbtn:hover{border-color:#4a90e8}
+.cbtn[aria-pressed="true"]{border-color:var(--terra);background:#e8f0fe}
+.cbtn h3{margin:0;font-size:.95rem;color:var(--navy)}
+.cbtn .meta{font-size:.8rem;color:var(--muted)}
+.cogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.cur-co{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#e8f0fe;border-radius:14px;padding:12px 16px;margin-bottom:24px;font-size:.92rem}
+.cur-co select{font-family:inherit;font-size:.88rem;border:1px solid var(--line);border-radius:10px;padding:6px 10px;max-width:100%}
+
+/* 입력 칸 · 칩 */
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.field{display:grid;gap:4px;font-size:.85rem;font-weight:600;color:var(--navy-2)}
+.field input{font-family:inherit;font-size:.92rem;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
+.chip{border:1px solid #4a90e8;background:#fff;color:var(--terra);border-radius:999px;padding:7px 14px;font-family:inherit;font-weight:600;font-size:.85rem;cursor:pointer}
+.studio{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+
+/* 미션 완료 */
+.mission{margin:40px 0 20px;border-radius:24px;padding:40px 28px;text-align:center;color:#fff;background:linear-gradient(120deg,#2f7de8,#3a97ea 40%,#a37fe0 72%,#e45a6e);box-shadow:0 16px 40px rgba(74,144,232,.3)}
+.mission h2{margin:0 0 10px;font-size:1.6rem;color:#fff}
+.mission p{margin:0 auto 18px;max-width:640px;opacity:.95}
+.mission .items{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.mission .items div{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:14px 18px;font-weight:600;font-size:.9rem;min-width:150px}
+.mission b{color:#fff}
+footer{padding:30px 0 50px;text-align:center;color:var(--muted);font-size:.82rem}
+
+/* 선생님 테스트 모드 */
+.testswitch{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem;font-weight:600;color:var(--purple);margin-top:14px}
+.test,.test-note{display:none}
+body.testmode .test,body.testmode .test-note{display:block}
+details.test{border:1.5px dashed var(--purple);background:rgba(124,58,237,.05);border-radius:14px;padding:10px 14px}
+details.test>summary{cursor:pointer;color:var(--purple);font-weight:600}
+details.test .who{font-weight:400;color:var(--muted);font-size:.82rem}
+details.test .prompt{border-color:var(--purple);background:#fff}
+
+@media (max-width:640px){
+  html{font-size:17px}
+  .stepcard{padding:0 16px}
+  .stepcard .head{flex-wrap:wrap;gap:10px}
+  .modbar nav a{min-width:30px;height:28px}
+}
+/* 1회차 새 웹교안 추가 스타일 */
+[hidden]{display:none!important}
+.topbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:8px 22px;background:rgba(255,255,255,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.brand{font-weight:600;font-size:.98rem;color:var(--navy);display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--terra);box-shadow:0 0 0 4px rgba(25,103,210,.18)}
+.gtabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.gtab{font-weight:600;font-size:.86rem;padding:7px 14px;border-radius:999px;color:var(--navy-2);text-decoration:none;line-height:1.3;border:1px solid transparent}
+.gtab:hover{border-color:var(--terra);color:var(--terra)}
+.gtab .sub{display:block;font-size:.66rem;color:var(--muted)}
+.gtab.active{background:#e8f0fe;color:var(--terra)}
+.modbar{top:var(--tb,64px);z-index:40}
+.stepcard{scroll-margin-top:130px}
+.hero.center{text-align:center}.hero.center p.sub{margin:0 auto 22px}.hero.center .pills{justify-content:center}
+.field select,.field textarea{font-family:inherit;font-size:.92rem;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff}
+.field textarea{min-height:110px;resize:vertical;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus,.tab:focus-visible,.cbtn:focus-visible,.copy:focus-visible,.gtab:focus-visible{outline:3px solid rgba(74,144,232,.45);outline-offset:2px}
+a.cbtn{text-decoration:none;color:inherit}
+.tab[aria-selected="true"]::before{content:"✔ "}
+.jcard{align-content:start;border-radius:20px;padding:20px 22px;background:linear-gradient(135deg,#e9f2ff,#f3ecfc);box-shadow:0 8px 24px rgba(36,53,81,.08);display:grid;gap:6px}
+.jcard h4{margin:0 0 6px;color:var(--navy);font-size:1.05rem}
+.jcard .row{display:grid;grid-template-columns:9em 1fr;gap:10px;font-size:.92rem;border-bottom:1px dashed rgba(36,53,81,.15);padding:4px 0}
+.jcard .row span{color:var(--muted)}
+.nextbtn{display:inline-block;background:#fff;color:var(--terra);font-weight:700;border-radius:14px;padding:11px 20px;text-decoration:none}
+/* 홈 */
+.sess{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.scard{position:relative;border-radius:20px;padding:24px 22px 20px 28px;background:linear-gradient(157deg,#fff 0%,#f8f9fa 55%,#eef1f4 100%);box-shadow:0 12px 30px rgba(36,53,81,.12),inset 0 0 0 1px rgba(33,123,254,.3);display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;transition:.25s}
+.scard:hover{transform:translateY(-3px);box-shadow:0 22px 48px rgba(36,53,81,.18),inset 0 0 0 1px rgba(33,123,254,.7)}
+.scard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;border-radius:20px 0 0 20px;background:linear-gradient(180deg,var(--terra),#ac87eb)}
+.scard .no{font-size:.74rem;font-weight:700;letter-spacing:.12em;color:#4a90e8}
+.scard .big{font-size:2.4rem;font-weight:700;line-height:1;color:var(--terra)}
+.scard h3{margin:0;font-size:1.18rem;color:var(--navy);font-weight:600}
+.scard p{margin:0;font-size:.88rem;color:var(--navy-2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.72rem;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid rgba(33,123,254,.4);color:var(--navy-2);background:#fff}
+.scard .go{margin-top:auto;background:#174ea6;color:#fff;border-radius:12px;padding:10px;text-align:center;font-weight:600;font-size:.9rem}
+.flowchips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fchip{display:flex;align-items:center;gap:12px;border:1px solid #c6dafc;border-left:4px solid var(--terra);border-radius:14px;padding:12px 16px;background:#fff;text-decoration:none;color:inherit}
+.fchip .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem}
+.fchip b{display:block;color:var(--navy)}
+.fchip span{font-size:.8rem;color:var(--muted)}
+.startgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.startbox{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 8px 24px rgba(36,53,81,.08);display:grid;gap:10px;align-content:start}
+.startbox h3{margin:0;color:var(--navy);font-size:1.02rem}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.habits{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.habit{background:#fff;border-radius:16px;padding:16px;box-shadow:0 6px 20px rgba(36,53,81,.08)}
+.habit b{display:block;font-size:1rem}
+.habit span{font-size:.85rem;color:var(--muted)}
+@media (max-width:760px){.topbar{position:static}.modbar{top:0}.gtabs{margin-left:0}.gtab .sub{display:none}.jcard .row{grid-template-columns:1fr;gap:0}.stepcard{scroll-margin-top:70px}}
+.cstate.has{background:#e6f4ea;border-color:#1e8e3e;color:#137333}
+.cstate.prep{background:#fef7e0;border-color:#f9ab00;color:#b06000}
+.cstate.has::before{content:"✔ "}.cstate.prep::before{content:"⏳ "}
+.quiz{background:#f8f9fa;border-radius:16px;padding:14px 18px;display:grid;gap:10px}
+.quiz h3{margin:0;font-size:1rem;color:var(--navy)}
+.quiz .ans{display:none;color:var(--terra);font-weight:700}
+.quiz .q{color:var(--muted);font-weight:700}
+.quiz.revealed .ans{display:inline}.quiz.revealed p.ans{display:block}.quiz.revealed .q{display:none}
+.teacher-only{display:none}
+body.teacher .teacher-only{display:block}
+.tbar{position:fixed;right:14px;bottom:14px;z-index:70;display:flex;gap:6px;align-items:center}
+#tLock{border:1px solid var(--line);background:#fff;border-radius:999px;width:36px;height:36px;cursor:pointer;opacity:.45;font-size:.9rem}
+#tLock:hover{opacity:1}
+body.teacher #tLock{opacity:1;background:#fef7e0}
+#tForm{display:flex;gap:6px}#tForm[hidden]{display:none}
+#tForm input{font-family:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;width:150px}
+#tForm button{border:0;background:var(--navy);color:#fff;border-radius:10px;padding:6px 12px;font-family:inherit;cursor:pointer}
+/* 작업대: 왼쪽 고르기 · 오른쪽 프롬프트 */
+.bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:22px;align-items:start}
+.bench .left{display:grid;gap:14px}
+.bench .right{position:sticky;top:calc(var(--tb,64px) + 72px);display:grid;gap:8px;max-height:calc(100vh - var(--tb,64px) - 90px);overflow:auto}
+.pick{background:#f8f9fa;border-radius:16px;padding:14px 16px;display:grid;gap:10px}
+.pick h4{margin:0;font-size:.98rem;color:var(--navy);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.pick .pn{color:var(--terra);font-weight:700}
+.pick .note{font-weight:400}
+.cogrid.small{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+.cogrid.small .cbtn{padding:10px 12px}
+.cogrid.small .cbtn h3{font-size:.9rem}
+.cogrid.small .cbtn .meta{font-size:.74rem}
+.cogrid.one{grid-template-columns:1fr}
+.right .prompt pre{font-size:.88rem}
+.prompt.flash{animation:flash .7s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(74,144,232,.0)}30%{box-shadow:0 0 0 6px rgba(74,144,232,.35);background:#fffbe6}100%{box-shadow:0 0 0 0 rgba(74,144,232,0)}}
+@media (prefers-reduced-motion:reduce){.prompt.flash{animation:none}}
+@media (max-width:900px){.bench{grid-template-columns:1fr}.bench .right{position:static;max-height:none}}
+.lookcard{background:linear-gradient(135deg,#e9f2ff,#f3ecfc);border-radius:18px;padding:18px 20px;display:grid;gap:12px}
+.lookcard h4{margin:0;color:var(--navy);font-size:1.08rem;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.lookcard h4 .note{font-weight:400}
+.jobs{display:grid;gap:8px}
+.job{background:#fff;border-radius:12px;padding:10px 14px;display:grid;gap:2px}
+.job b{color:var(--navy)}.job span{font-size:.86rem;color:var(--navy-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:#fff;border-radius:999px;padding:5px 12px;font-size:.84rem;color:var(--navy-2)}
+.field textarea.big{min-height:220px}
+.counter{background:#f8f9fa;border-radius:14px;padding:12px 16px;display:grid;gap:8px}
+.cnums{display:flex;flex-wrap:wrap;gap:18px;font-size:.92rem}.cnums b{color:var(--terra);font-size:1.15rem}
+.cbar{height:10px;border-radius:999px;background:#e8eaed;overflow:hidden}.cbar i{display:block;height:100%;background:linear-gradient(90deg,#4a90e8,#1e8e3e);transition:width .2s}
+.giftgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:16px}
+.jcard.wide{grid-column:1/-1}
+.jcard .essay{white-space:pre-wrap;margin:0;font-size:.92rem;background:#fff;border-radius:12px;padding:12px 14px}
+.kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-bottom:14px}
+.kitrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 4px 14px rgba(36,53,81,.07);font-weight:600;font-size:.9rem;color:var(--navy)}
+pre.clip{max-height:260px;overflow:auto}
+.ncsgrp{background:#fff;border-radius:12px;padding:10px 14px;display:grid;gap:6px}
+.ncsgrp b{color:var(--navy)}
+.ncsgrp .chips span{background:#f1f3f4}
+.job{display:flex!important;align-items:center;justify-content:space-between;gap:10px}
+.job>div{display:grid;gap:2px}.job span{font-size:.86rem;color:var(--navy-2)}
+.pin{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;width:34px;height:34px;cursor:pointer;opacity:.45;font-size:.85rem;filter:grayscale(1)}
+.pin:hover{opacity:1}.pin.on{opacity:1;filter:none;background:#fef7e0;border-color:#f9ab00}
+.pinchip{display:inline-flex;align-items:center;gap:4px;padding-right:4px!important}
+.pinchip .pin{width:26px;height:26px;font-size:.72rem}
+.pinwrap{background:#fef7e0;border-radius:16px;padding:12px 16px;display:grid;gap:8px}
+.pinwrap h4{margin:0;color:var(--navy);font-size:.98rem;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.pinwrap .note{font-weight:400}
+.pinbox{display:flex;flex-wrap:wrap;gap:8px}
+.pinned{background:#fff;border:1px solid #f9ab00;border-radius:999px;padding:5px 6px 5px 12px;font-weight:600;font-size:.88rem;color:var(--navy);display:inline-flex;align-items:center;gap:4px}
+.pinned button{border:0;background:#f1f3f4;border-radius:50%;width:22px;height:22px;cursor:pointer;color:var(--muted)}
+.expbox{display:grid;gap:6px}
+.exchips{display:flex;flex-wrap:wrap;gap:6px}
+.exchip{border:1px dashed #4a90e8;background:#fff;color:var(--terra);border-radius:999px;padding:4px 11px;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+.exchip:hover{background:#e8f0fe}
+#expInputs{grid-template-columns:1fr}
+.tryup{background:linear-gradient(135deg,#e6f4ea,#e9f2ff);border-radius:18px;padding:16px 20px;display:grid;gap:10px}
+.tryup h4{margin:0;color:var(--navy);font-size:1.08rem}
+.tryup p{margin:0}
+.tpanel{border:1.5px dashed var(--purple);background:rgba(124,58,237,.05);border-radius:16px;padding:14px 16px;gap:10px}
+body.teacher .tpanel{display:grid}
+.tpanel h4{margin:0;color:var(--purple);display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}.tpanel h4 .note{font-weight:400}
+.tpanel .cbtn[aria-pressed="true"]{border-color:var(--purple);background:#f3ecfc}
+.tans{display:grid;grid-template-columns:9em 1fr auto;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:8px 12px;margin-top:6px}
+.tans span{font-weight:700;color:var(--purple);font-size:.86rem}
+.tans pre{margin:0;white-space:pre-wrap;font-family:inherit;font-size:.9rem}
+@media (max-width:640px){.tans{grid-template-columns:1fr}}
+.warn{background:#fce8e6;border-left:4px solid #c5221f;border-radius:0 12px 12px 0;padding:10px 14px;font-size:.9rem;color:#5c1a17;margin:0}
+p.warn{margin:0}
+img.shot{display:block;max-width:100%;height:auto;margin:10px 0 6px;border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 14px rgba(36,53,81,.08)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="dot"></span>딜로이트·JA AI Custom-Fit · 1회차</a>
+  <nav class="gtabs">
+    <a class="gtab" data-go="home" href="#home">🏠 홈<span class="sub">오늘의 흐름</span></a>
+    <a class="gtab" data-go="jikmu" href="#jikmu">1차시<span class="sub">직무 찾기</span></a>
+    <a class="gtab" data-go="cert" href="#cert">2차시<span class="sub">자격증·취업정보</span></a>
+    <a class="gtab" data-go="essay" href="#essay">3차시<span class="sub">자기소개서</span></a>
+    <a class="gtab" data-go="gift" href="#gift">🎁 선물<span class="sub">가져가기</span></a>
+  </nav>
+</header>
+<main class="view" data-view="home" id="v-home">
+<section class="hero center"><div class="wrap">
+  <span class="stamp">🎓 DELOITTE · JA KOREA · AI CUSTOM-FIT · 1회차</span>
+  <h1>AI로 찾고, 확인하고, 쓰는<br><span class="hl">나의 취업 준비</span></h1>
+  <p class="sub">AI가 나에게 묻고, 나는 답하고, 공식 사이트에서 확인해요. 직무 찾기부터 회사 맞춤 자기소개서까지, 버튼만 고르면 프롬프트가 완성돼요.</p>
+  <div class="pills"><span class="pill">대상 · <b>특성화고 2학년</b></span><span class="pill">방식 · <b>Zoom 실시간 3차시</b></span><span class="pill">도구 · <b>ChatGPT 또는 Gemini</b></span></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">📊 WHAT YOU ASKED · 사전 설문 46명</span>
+  <h2 class="sec">여러분이 배우고 싶다고 한 것</h2>
+  <p class="lead">오늘 수업은 여러분의 설문 답으로 만들었어요. 카드를 누르면 그 차시로 가요.</p>
+  <div class="sess">
+    <a class="scard" href="#jikmu"><span class="no">✦ 1차시</span><div class="big">22명</div><h3>AI로 나에게 맞는 직무 찾기</h3><p>배우고 싶은 것 <b>1위</b>. 희망 분야를 '아직 모름'이라고 한 친구도 20명이었어요.</p><div class="tags"><span class="tag">직무 지도</span><span class="tag">AI 직무 상담</span><span class="tag">직무 카드</span></div><span class="go">1차시 시작 →</span></a>
+    <a class="scard" href="#cert"><span class="no">✦ 2차시</span><div class="big">20명</div><h3>AI로 자격증·취업정보 탐색</h3><p>배우고 싶은 것 <b>2위</b>. 자격증을 준비 중인 친구는 32명인데, 기업·직무를 찾아본 친구는 9명이었어요.</p><div class="tags"><span class="tag">자격증 지도</span><span class="tag">채용 공고 읽기</span><span class="tag">팩트체크</span></div><span class="go">2차시 시작 →</span></a>
+    <a class="scard" href="#essay"><span class="no">✦ 3차시</span><div class="big">13명</div><h3>AI로 자기소개서 쓰기</h3><p>가장 어려운 점 <b>1위</b> '경험을 글로 표현하기'. 2위는 '지원하는 기업에 맞춰 쓰기'(10명)였어요.</p><div class="tags"><span class="tag">AI 경험 인터뷰</span><span class="tag">회사 맞춤</span><span class="tag">글자 수</span></div><span class="go">3차시 시작 →</span></a>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">🗺 FLOW · 오늘의 흐름</span>
+  <h2 class="sec">앞에서 만든 것이 다음 차시로 이어져요</h2>
+  <p class="lead">앞 차시를 다 못 끝내도 괜찮아요. 차시마다 '직접 입력'과 '예시로 하기'가 있어요.</p>
+  <div class="flowchips">
+    <a class="fchip" href="#jikmu"><span class="n">1</span><div><b>직무 카드</b><span>끌리는 분야 → AI 상담 → 확인</span></div></a>
+    <a class="fchip" href="#cert"><span class="n">2</span><div><b>취업 준비 지도</b><span>자격증 지도 + 채용 공고 읽기</span></div></a>
+    <a class="fchip" href="#essay"><span class="n">3</span><div><b>회사 맞춤 자소서</b><span>경험 인터뷰 → 초안 → 회사 맞춤</span></div></a>
+    <a class="fchip" href="#gift"><span class="n">🎁</span><div><b>선물</b><span>결과물 모음 + 프롬프트 꾸러미</span></div></a>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">✅ BEFORE YOU START · 시작 전에</span>
+  <h2 class="sec">두 가지만 준비해요</h2>
+  <div class="startgrid">
+    <div class="startbox"><h3>① 내 학교·학과 고르기</h3><p class="note">고르면 모든 차시의 직무 지도·예시·프롬프트가 우리 학과에 맞게 바뀌어요.</p><div class="tabs" data-schooltabs></div></div>
+    <div class="startbox"><h3>② AI 열어 두기</h3><p class="note">새 탭에서 열고 로그인해 두세요. 둘 중 편한 것 하나면 돼요.</p><div class="links"><a class="linkbtn" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT 열기 ↗</a><a class="linkbtn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 열기 ↗</a></div></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">💡 HABITS · AI 활용 습관</span>
+  <h2 class="sec">오늘 익힐 다섯 가지 습관</h2>
+  <div class="habits">
+    <div class="habit"><b>① 잘 묻기</b><span>누구인지, 무엇을, 어떤 형식으로</span></div>
+    <div class="habit"><b>② 나에게 묻게 하기</b><span>"써 줘" 대신 "물어봐 줘"</span></div>
+    <div class="habit"><b>③ 의심하기</b><span>"확인 필요"는 공식 사이트에서</span></div>
+    <div class="habit"><b>④ 고치기</b><span>내가 안 한 일은 지워요</span></div>
+    <div class="habit"><b>⑤ 설명하기</b><span>AI를 어떻게 썼는지 말해요</span></div>
+  </div>
+</div></section>
+<footer>2026 딜로이트·JA Korea AI Custom-Fit · 1회차<br>설문: 사전 설문 응답 46명 (경주여자정보고 관광경영과 21 · 수원농생명과학고 식품생명과학과 20 · 한국한방고 5)</footer>
+</main>
+<main class="view" data-view="jikmu" id="v-jikmu">
+<header class="modbar"><div class="wrap"><div class="ttl">1차시 · AI로 나에게 맞는 직무 찾기</div><nav><a href="#j1">1</a><a href="#j2">2</a><a href="#j3">3</a><a href="#j4">4</a><a href="#j5">5</a><a href="#j6">6</a></nav></div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="stamp">1차시 · FIND MY JOB</span>
+  <h1>버튼만 고르면 완성되는 <span class="hl">나의 직무 찾기</span></h1>
+  <p class="sub">AI가 정답을 정해 주는 게 아니에요. AI가 나에게 묻고, 후보를 내놓으면, 내가 공식 사이트에서 확인해서 고르는 거예요. 왼쪽에서 고르면 오른쪽 프롬프트가 바로 바뀌어요.</p>
+  <div class="pills"><span class="pill">도구 · <b>ChatGPT 또는 Gemini</b></span><span class="pill">결과물 · <b>나의 직무 카드</b></span><span class="pill">시간 · <b>약 30분</b></span></div>
+  <div class="legend"><span class="badge must">꼭 해요</span><span class="badge opt">시간 나면</span> 시간이 모자라면 <b>꼭 해요</b>만 따라와요.</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">🗺 OVERVIEW</span><h2 class="sec">한눈에 보기</h2>
+  <p class="lead">직무가 뭔지 알고 → 작업대에서 버튼을 골라 AI 상담을 받고 → 그 대화를 직무 카드 웹페이지로 만들어 공유하고 → 후보를 확인해요.</p>
+  <div class="ovgrid">
+    <a class="ov" href="#j1"><span class="n">1</span><div class="ic">🧩</div><h4>직무란?</h4><p>직업 = 업종 + 직무</p></a>
+    <a class="ov" href="#j2"><span class="n">2</span><div class="ic">👀</div><h4>직무 지도 살펴보기</h4><p>세부 직무 알아보기</p></a>
+    <a class="ov" href="#j3"><span class="n">3</span><div class="ic">💬</div><h4>AI 직무 상담</h4><p>작업대에서 고르고 복사</p></a>
+    <a class="ov" href="#j4"><span class="n">4</span><div class="ic">🪪</div><h4>직무 카드</h4><p>대화를 웹페이지로 + 공유</p></a>
+    <a class="ov" href="#j5"><span class="n">5</span><div class="ic">🔍</div><h4>후보 확인하기</h4><p>공식 사이트 · 작게 해 보기</p></a>
+    <a class="ov" href="#j6"><span class="n">6</span><div class="ic">🎤</div><h4>현직자 인터뷰</h4><p>시간 나면</p></a>
+  </div><h4>카드 공유</h4><p>패들렛 · 캔버스</p></a>
+  </div>
+</div></section>
+
+<section class="block" id="hands"><div class="wrap">
+  <span class="eyebrow">🛠 HANDS-ON</span><h2 class="sec">따라 하기</h2>
+  <p class="lead"><b>작업대</b>에서는 왼쪽 버튼을 누르면 오른쪽 프롬프트의 <span class="filled">빨간 글씨</span>가 바뀌고 잠깐 반짝여요. 노란 <span class="fill">[칸]</span>은 아직 안 고른 곳이에요.</p>
+  <div class="cur-co" id="curBox"></div>
+
+<article class="stepcard" id="j1">
+  <div class="head" role="button" tabindex="0"><span class="num">1</span><h3>직무가 뭐예요? 직업 = 업종 + 직무</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="tablewrap"><table>
+      <tr><th>구분</th><th>뜻</th><th>학교로 바꾸면</th></tr>
+      <tr><td><b>회사(업종)</b></td><td>어떤 종류의 회사인가</td><td>○○고등학교 (교육)</td></tr>
+      <tr><td><b>직업</b></td><td>어떤 업종에서 어떤 일을 하는 것</td><td>선생님</td></tr>
+      <tr><td><b>직무</b></td><td>입사 후 회사에서 내가 맡는 일</td><td>수업, 담임, 행정 업무</td></tr>
+    </table></div>
+    <div class="say"><b>같은 회사, 다른 직무.</b> 호텔 안에도 객실관리, 접객서비스, 연회관리는 서로 다른 일이에요.<br><b>같은 직무, 다른 회사.</b> 인사 담당자는 유통 회사에도, 인터넷 회사에도 있어요. 하지만 뽑는 사람과 하는 일이 회사마다 달라요.</div>
+    <div class="say"><b>직무는 또 쪼개져요.</b> 예를 들어 '인사' 직무 안에는 사람을 뽑고 평가하는 일(인적자원관리)과, 교육하고 키우는 일(인적자원개발)이 있어요. 직무 이름만 보고 고르지 말고 <b>하루에 실제로 하는 일</b>을 봐요.</div>
+    <div class="quiz" id="quiz1">
+      <h3>퀴즈: 이 사람의 직무는? <span class="note">하루 일과를 읽고 채팅창에 직무 이름을 적어 보세요</span></h3>
+      <div class="tablewrap"><table>
+        <tr><th>하루 일과</th><th>직무</th><th>일하는 곳</th></tr>
+        <tr><td>① 손님이 머무는 방의 예약·배정·정비 상태를 챙겨요</td><td><span class="ans">객실관리</span><span class="q">?</span></td><td>호텔</td></tr>
+        <tr><td>② 만든 식품이 기준에 맞는지 검사하고 기록해요</td><td><span class="ans">식품품질관리</span><span class="q">?</span></td><td>식품 공장</td></tr>
+        <tr><td>③ 만든 화장품이 기준에 맞는지 검사해요</td><td><span class="ans">화장품품질관리</span><span class="q">?</span></td><td>화장품 회사</td></tr>
+      </table></div>
+      <p class="ans">💡 ②와 ③은 둘 다 <b>품질관리</b>인데 일하는 곳이 달라요. <b>같은 직무, 다른 업종</b>이에요. 그래서 직업 = 업종 + 직무예요.</p>
+      <p class="teacher-only"><button class="chip" type="button" data-reveal="quiz1">👩‍🏫 정답 보기 (선생님)</button></p>
+    </div>
+  </div>
+</article>
+
+<article class="stepcard" id="j2">
+  <div class="head" role="button" tabindex="0"><span class="num">2</span><h3>우리 학과 직무 지도 살펴보기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <p>분야를 누르면 그 안에 어떤 <b>세부 직무</b>가 있는지 보여요. 끌리는 분야는 다음 작업대에서 고르고, 마음에 드는 직무가 확실하면 <b>📌</b>를 눌러 담아 두세요.</p>
+    <div class="bench look">
+      <div class="left">
+        <div class="pick"><h4>우리 학과 분야</h4><div class="tabs" id="lookSchools"></div><div class="cogrid small" id="lookOwn"></div><p class="note">👀 여기서 누르는 학교·분야는 살펴보기용이에요. 프롬프트에는 들어가지 않아요. 프롬프트는 3단계 작업대에서 골라요.</p></div>
+        <div class="pick"><h4>다른 분야도 궁금하면 <span class="note">NCS 대분류 24개</span></h4><div class="tabs" id="lookBig"></div></div>
+      </div>
+      <div class="right"><div class="lookcard" id="lookDetail"></div></div>
+    </div>
+    <div class="pinwrap"><h4>📌 내가 관심 있는 직무 <span class="note">3단계에서 '직무를 정했어요'를 고르면 버튼으로 바로 넣을 수 있어요</span></h4><div class="pinbox" id="pinBox"></div></div>
+    <div class="tablewrap"><table>
+      <tr><th>알아 두면 좋은 것</th><th>내용</th></tr>
+      <tr><td><b>분류가 두 가지예요</b></td><td>사람인·잡코리아·고용24 같은 채용 사이트는 사이트마다 자기 분류로 공고를 나눠요. 공공기관 공고의 직무기술서에는 NCS 분류가 적혀 있어요. 공고를 <b>찾을 때</b>는 사이트 분류, 공공기관 공고를 <b>읽을 때</b>는 NCS를 봐요.</td></tr>
+      <tr><td><b>한 자리 = 직무 여러 개</b></td><td>한 사람이 직무 하나만 맡기도 하지만, 여러 직무를 함께 맡기도 해요. 예를 들어 어느 공공기관의 '영양사' 채용에는 NCS 세분류 <b>지역사회위생관리 · 외식운영관리 · 사무행정</b>이 함께 적혀 있었어요.</td></tr>
+    </table></div>
+    <div class="say"><b>친구와 이야기해 봐요.</b> "이 중에 하루 일과가 제일 궁금한 직무는?" 채팅창에 직무 이름 하나를 적어요.</div>
+  </div>
+</article>
+
+<article class="stepcard" id="j3">
+  <div class="head" role="button" tabindex="0"><span class="num">3</span><h3>작업대: AI 직무 상담 받기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="say">🧭 <b>오늘 AI는 정답을 주는 게 아니라 후보를 찾아 주는 거예요.</b> 후보를 어떻게 확인하는지는 5단계에서 알려 줄게요.</div>
+    <div class="teacher-only tpanel">
+      <h4>🧪 선생님 테스트: 가상 학생 고르기 <span class="note">선생님 모드에서만 보여요. 사전 설문(46명) 응답 경향으로 만든 가상 학생이에요</span></h4>
+      <p><button class="chip" type="button" id="tReset">🧹 테스트 값 모두 지우기 (새로 시작)</button></p>
+      <div class="cogrid small" id="tPersonas"></div>
+      <div id="tAnswers"></div>
+    </div>
+    <div class="bench">
+      <div class="left">
+        <div class="pick"><h4><span class="pn">①</span> 내 학교·학과</h4>
+          <div class="tabs" data-schooltabs></div>
+          <div class="inputs" id="customSchool" hidden><label class="field">학교 이름<input id="iSchool" placeholder="예: ○○고"></label><label class="field">학과 이름<input id="iMajor" placeholder="예: 경영과"></label></div>
+        </div>
+        <div class="pick"><h4><span class="pn">②</span> 지금 내 마음과 가장 가까운 것은?</h4>
+          <div class="cogrid small one" id="modeGrid"></div>
+        </div>
+        <div class="pick" id="fieldPick"><h4><span class="pn">③</span> <span id="fieldTitle">끌리는 분야 (있으면 2개까지, 없으면 건너뛰어도 돼요)</span> <span class="note">"재미있겠다" 싶은 칸이 있으면 눌러요</span></h4>
+          <div class="cogrid small" id="fieldGrid"></div>
+          <p class="note" id="mapSrc"></p>
+          <details><summary>우리 학과 칸에 없는 분야가 궁금하면</summary><div class="inner"><div class="tabs" id="bigGrid"></div></div></details>
+        </div>
+        <div class="pick" id="jobPick" hidden><h4><span class="pn">③</span> 관심 있는 직무</h4>
+          <div id="pinPick"></div>
+          <div class="inputs" id="jobBox"><label class="field">관심 있는 직무 (여러 개면 쉼표로, 3개까지)<input id="iJob" placeholder="예: 커피관리 / 또는 제과, 제빵"></label></div>
+        </div>
+        <div class="pick"><h4><span class="pn">④</span> 내 경험 <span class="badge opt">선택</span> <span class="note">있는 것만 누르고, 예시를 눌러 채워도 돼요</span></h4>
+          <div class="tabs" id="expTabs"></div>
+          <div class="inputs" id="expInputs"></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="prompt"><div class="prompt-head"><span id="pTitle">AI 직무 상담</span><button class="copy" type="button" data-copy="p3">복사</button></div><pre id="p3"></pre></div>
+        <p class="note">복사 → ChatGPT나 Gemini에 붙여 넣기 → AI의 질문에 말하듯 답하기</p>
+      </div>
+    </div>
+    <div class="tip"><b>모르면 "모르겠어"라고 답해도 돼요.</b> 추천이 마음에 안 들면 "다른 직무 3개 더"라고 해도 돼요.</div>
+    <ul class="check">
+      <li>표의 <b>'내 대답 중 근거'</b> 칸을 읽어요. 근거가 약한 추천은 지워도 돼요.</li>
+      <li>마음에 드는 직무가 있으면 AI에게 말해 둬요. 예: "나는 ○○가 제일 끌려." (없으면 그냥 넘어가도 돼요)</li>
+      <li>대화창은 닫지 말아요. 4단계에서 <b>같은 대화창</b>에 이어서 카드를 만들어요.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="stepcard collapsed" id="j4">
+  <div class="head" role="button" tabindex="0"><span class="num">4</span><h3>나의 직무 후보 카드 만들기: 대화를 웹페이지로</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="bench">
+      <div class="left">
+        <div class="pick"><h4><span class="pn">①</span> 닉네임 <span class="note">실명 말고</span></h4>
+          <div class="inputs"><label class="field">닉네임<input id="iNick" placeholder="예: 커피요정"></label></div>
+        </div>
+        <div class="pick"><h4><span class="pn">②</span> 만드는 순서</h4>
+          <ol class="steps-mini">
+            <li>AI 상담을 한 <b>같은 대화창</b>으로 가요. (새 대화창에서는 AI가 내 이야기를 몰라요)</li>
+            <li>Gemini는 도구에서 <b>Canvas</b>를, ChatGPT는 <b>캔버스</b>를 켜요.</li>
+            <li>오른쪽 프롬프트를 복사해 붙여 넣어요.</li>
+            <li>카드가 나오면 <b>내가 안 한 말</b>이 들어갔는지 읽어 보고, 있으면 "○○는 내가 안 한 말이야. 빼 줘"라고 해요.</li>
+          </ol>
+        </div>
+        <div class="pick"><h4><span class="pn">③</span> 가장 끌리는 직무 1개 <span class="badge opt">선택</span> <span class="note">적어 두면 2·3차시에 자동으로 이어져요. 아직 모르면 비워도 돼요</span></h4>
+          <div class="inputs"><label class="field">가장 끌리는 직무<input id="iPick" placeholder="후보 3개 중 하나 (⭐ 붙은 것 등)"></label><label class="field">회사 종류<input id="iBiz" placeholder="예: 호텔, 식품 공장"></label></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="prompt"><div class="prompt-head">대화로 직무 후보 카드 만들기<button class="copy" type="button" data-copy="p7">복사</button></div><pre id="p7"></pre></div>
+        <p class="note">AI 상담을 한 그 대화창에 붙여 넣어요.</p>
+      </div>
+    </div>
+    <h3>패들렛에 공유하기</h3>
+    <ol>
+      <li>Gemini 캔버스: 오른쪽 위 <b>공유</b> → 링크 복사 (ChatGPT를 쓴 친구는 카드 화면을 <b>캡처</b>해요)</li>
+      <li>선생님이 채팅창에 올려 준 <b>패들렛</b>에 '닉네임 · 학과' 제목으로 링크나 캡처를 올려요.</li>
+      <li>친구 카드 2개를 열어 보고, 궁금한 점을 댓글로 하나씩 남겨요.</li>
+    </ol>
+    <div class="tip"><b>올리기 전에 확인!</b> 캔버스 링크는 링크를 아는 누구나 볼 수 있어요. 실명, 학교 이름, 연락처가 없는지 봐요.</div>
+    <details><summary>더 해 보기: 내 카드를 구글 사이트로 내보내기 (Gemini 캔버스)</summary><div class="inner">
+      <ol>
+        <li>Gemini 캔버스 화면 오른쪽 위 <b>내보내기</b>를 눌러요.</li>
+        <li>목록에서 <b>Google Sites</b>를 골라요. (옆의 '코드 다운로드'는 HTML 파일로 저장하는 거예요)<img class="shot" src="img/sites_s1.jpg" alt="캔버스 내보내기 메뉴에서 Google Sites 선택" loading="lazy"></li>
+        <li>위쪽에 <b>"Google Sites로 만든 새 사이트가 생성되었습니다"</b> 알림이 뜨면 <b>Google Sites로 만든 사이트 열기</b>를 눌러요.<img class="shot" src="img/sites_s2.jpg" alt="새 사이트 생성 알림과 사이트 열기 버튼" loading="lazy"></li>
+        <li>열린 Google Sites 화면에서 카드가 잘 들어왔는지 확인하고, 오른쪽 위 <b>게시</b>를 눌러요.</li>
+        <li><b>웹에 게시</b> 창에서 <b>웹 주소</b>를 영어로 정해요. 실명 말고 닉네임처럼 지어요. (예: coffee-fairy → sites.google.com/view/coffee-fairy) 오른쪽에 ✔가 뜨면 쓸 수 있는 주소예요.<img class="shot" src="img/sites_s3.jpg" alt="웹에 게시 창: 웹 주소, 검색 설정, 게시 버튼" loading="lazy"></li>
+        <li>가운데 '전문적인 도메인' 광고는 그냥 넘어가요.</li>
+        <li><b>검색 설정</b>의 <b>"공개 검색엔진에 내 사이트가 표시되지 않도록 요청"</b>에 체크해요. 친구들만 링크로 보면 되니까요.</li>
+        <li>아래 <b>게시</b>를 눌러요.</li>
+        <li>공개 범위 확인: 오른쪽 위 <b>👤+ (공유)</b> 아이콘 → <b>일반 액세스</b>에서 두 줄을 봐요.
+          <ul>
+            <li><b>초안: 제한됨</b> → 고치는 화면은 나만 볼 수 있어요. 그대로 둬요.</li>
+            <li><b>게시된 사이트: 공개</b> → 친구들이 링크로 볼 수 있어요. 그대로 두고 <b>완료</b>를 눌러요.</li>
+          </ul><img class="shot" src="img/sites_s4.jpg" alt="공유 창: 초안 제한됨, 게시된 사이트 공개, 완료" loading="lazy">
+        </li>
+        <li>오른쪽 위 <b>🔗 (링크)</b> 아이콘 → <b>게시된 사이트 링크</b> 창에서 <b>링크 복사</b> → 패들렛 내 게시물 댓글에 붙여 넣어요.<img class="shot" src="img/sites_s5.jpg" alt="게시된 사이트 링크 창의 링크 복사 버튼" loading="lazy"></li>
+      </ol>
+      <p class="note">⚠️ 게시된 사이트가 <b>공개</b>라서, 주소를 아는 누구나 볼 수 있어요. 나중에 내리고 싶으면 같은 공유 창의 '게시된 사이트' 메뉴(공개 ▾)에서 선생님과 함께 정리해요. '내 사이트를 볼 수 있는 사용자'가 <b>모든 사용자</b>로 되어 있어서, 게시하면 주소를 아는 누구나 볼 수 있어요. 게시 전에 실명·학교 이름·연락처가 없는지 꼭 봐요. 사이트는 내 구글 드라이브에 저장돼요. ChatGPT 캔버스에는 이 메뉴가 없을 수 있어요.</p>
+    </div></details>
+    <pre id="p6" hidden></pre><div id="jcard" hidden></div>
+  </div>
+</article>
+
+<article class="stepcard collapsed" id="j5">
+  <div class="head" role="button" tabindex="0"><span class="num">5</span><h3>후보 확인하기: 공식 사이트 + 작게 해 보기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="tryup">
+      <h4>🧭 AI가 준 건 <b>정답이 아니라 후보</b>예요</h4>
+      <p>AI는 내가 한 말만 보고 추천해요. 그 일이 진짜 나에게 맞는지는 <b>작게 해 보면서</b> 알게 돼요. 열정은 찾는 게 아니라, 해 보면서 키우는 거예요.</p>
+      <div class="tablewrap"><table>
+        <tr><th>작게 해 보는 방법</th><th>예</th></tr>
+        <tr><td><b>👂 물어보기</b></td><td>그 일을 하는 선배, 실습처 선생님, 알바 사장님께 "하루가 어때요? 언제 힘들어요?" 묻기</td></tr>
+        <tr><td><b>👀 보기</b></td><td>그 직무의 하루 일과 영상 보기, 회사·현장 견학</td></tr>
+        <tr><td><b>✋ 해 보기</b></td><td>현장실습, 아르바이트, 자격증 기초 공부, 관련 동아리</td></tr>
+      </table></div>
+      <p class="note">카드에 적힌 '직접 확인해 볼 방법'을 실제로 해 보는 게 다음 단계예요. 먼저 아래 공식 사이트에서 확인해요.</p>
+    </div>
+    <div class="prompt"><div class="prompt-head">확인할 것 뽑기<button class="copy" type="button" data-copy="p5">복사</button></div><pre id="p5"></pre></div>
+    <p>AI가 뽑아 준 목록을 들고 아래 사이트에서 확인해요.</p>
+    <div class="cogrid">
+      <a class="cbtn" href="https://www.q-net.or.kr" target="_blank" rel="noopener"><h3>큐넷 Q-Net ↗</h3><span class="meta">국가기술자격 이름, 응시 자격, 시험 일정</span></a>
+      <a class="cbtn" href="https://www.work24.go.kr" target="_blank" rel="noopener"><h3>고용24 ↗</h3><span class="meta">직업정보, 학과정보, 실제 채용 공고</span></a>
+      <a class="cbtn" href="https://www.ncs.go.kr" target="_blank" rel="noopener"><h3>NCS 국가직무능력표준 ↗</h3><span class="meta">직무 이름과 하는 일, 필요한 능력</span></a>
+      <a class="cbtn" href="https://www.career.go.kr" target="_blank" rel="noopener"><h3>커리어넷 ↗</h3><span class="meta">직업 정보와 진로 검사</span></a>
+    </div>
+    <ul class="check">
+      <li>카드의 <b>NCS 직무 이름</b>이 2단계 직무 지도에 글자 그대로 있나요? (AI가 비슷하게 바꿔 쓰기도 해요)</li>
+      <li>자격증 <b>이름</b>이 큐넷에 그대로 있나요? 국가자격인지 민간자격인지도 봐요.</li>
+      <li>그 자격증, <b>고등학생도 응시</b>할 수 있나요?</li>
+      <li>고용24에서 이 직무의 <b>실제 채용 공고</b>를 1개 찾았나요? AI 설명과 다른 점은?</li>
+    </ul>
+    <div class="inputs">
+      <label class="field">확인한 자격증<input id="iCert" placeholder="예: 바리스타 2급(민간) / 제과기능사"></label>
+      <label class="field">확인 결과<select id="iChecked"><option value="확인함">확인함</option><option value="일부 확인 필요">일부 확인 필요</option><option value="확인 필요">아직 확인 못 함</option></select></label>
+    </div>
+  </div>
+</article>
+
+<article class="stepcard collapsed" id="j6">
+  <div class="head" role="button" tabindex="0"><span class="num">6</span><h3>작업대: AI 현직자에게 인터뷰하기</h3><span class="badge opt">시간 나면</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="bench">
+      <div class="left">
+        <div class="pick"><h4><span class="pn">①</span> 궁금한 질문 3개 고르기</h4><div class="cogrid small one" id="qGrid"></div></div>
+      </div>
+      <div class="right">
+        <div class="prompt"><div class="prompt-head">가상 현직자 인터뷰<button class="copy" type="button" data-copy="p4">복사</button></div><pre id="p4"></pre></div>
+        <p class="note">직무와 회사 종류는 4단계에서 적어 둔 칸이 들어가요.</p>
+      </div>
+    </div>
+    <div class="tip"><b>이건 연습용 가상 인터뷰예요.</b> 진짜 선배의 말이 아니에요. 숫자나 조건은 꼭 확인해요.</div>
+  </div>
+</article>
+
+<div class="mission"><h2>직무 찾기 완료! 🪪</h2><p>AI가 묻고, 내가 답하고, 공식 사이트에서 확인해서 고른 나의 직무가 생겼어요.</p><div class="items"><div>🗺 끌리는 분야<br>2개 고르기</div><div>💬 AI 상담으로<br>직무 후보 3개</div><div>🔍 확인해서<br>직무 카드 1장</div></div><p style="margin-top:18px"><a class="nextbtn" href="#cert">다음: 자격증·취업정보 탐색 →</a></p></div>
+</div></section>
+<footer>2026 딜로이트·JA Korea AI Custom-Fit · 1회차 · 1차시 직무 찾기<br>직무 이름: NCS 세분류(고용노동부 고시 제2026-19호)</footer>
+</main>
+<main class="view" data-view="cert" id="v-cert">
+<header class="modbar"><div class="wrap"><div class="ttl">2차시 · AI로 자격증·취업정보 탐색</div><nav><a href="#c1">1</a><a href="#c2">2</a><a href="#c3">3</a><a href="#c4">4</a><a href="#c5">5</a><a href="#c6">6</a></nav></div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="stamp">2차시 · CERTIFICATES &amp; JOB POSTS</span>
+  <h1>자격증은 개수가 아니라 <span class="hl">방향</span>이에요</h1>
+  <p class="sub">내 직무에 정말 필요한 자격증을 AI로 정리하고, 큐넷에서 확인하고, 실제 채용 공고를 AI와 함께 읽어서 내 준비와 비교해요.</p>
+  <div class="pills"><span class="pill">도구 · <b>ChatGPT 또는 Gemini · 큐넷 · 고용24</b></span><span class="pill">결과물 · <b>나의 취업 준비 지도</b></span><span class="pill">습관 · <b>③ 의심하기</b></span></div>
+  <div class="legend"><span class="badge must">꼭 해요</span><span class="badge opt">시간 나면</span> 시간이 모자라면 <b>꼭 해요</b>만 따라와요.</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">🗺 OVERVIEW</span><h2 class="sec">한눈에 보기</h2>
+  <p class="lead">우리 반 46명 중 32명이 자격증을 준비하고 있어요. 그런데 기업·직무를 찾아본 친구는 9명이었어요. 오늘은 자격증을 '내 직무'와 '실제 공고'에 맞춰 봐요.</p>
+  <div class="ovgrid">
+    <a class="ov" href="#c1"><span class="n">1</span><div class="ic">🪜</div><h4>자격증 알기</h4><p>종류와 사다리</p></a>
+    <a class="ov" href="#c2"><span class="n">2</span><div class="ic">🗺</div><h4>AI 자격증 지도</h4><p>작업대에서 고르고 복사</p></a>
+    <a class="ov" href="#c3"><span class="n">3</span><div class="ic">🔍</div><h4>큐넷 확인</h4><p>이름·응시 자격</p></a>
+    <a class="ov" href="#c4"><span class="n">4</span><div class="ic">📰</div><h4>채용 공고 읽기</h4><p>내 준비와 비교</p></a>
+    <a class="ov" href="#c5"><span class="n">5</span><div class="ic">🧐</div><h4>공고 팩트체크</h4><p>원문과 대조</p></a>
+    <a class="ov" href="#c6"><span class="n">6</span><div class="ic">🧭</div><h4>취업 준비 지도</h4><p>다음 할 일 3개</p></a>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">🛠 HANDS-ON</span><h2 class="sec">따라 하기</h2>
+  <p class="lead"><b>작업대</b>에서는 왼쪽에서 고르면 오른쪽 프롬프트의 <span class="filled">빨간 글씨</span>가 바뀌고 잠깐 반짝여요. 노란 <span class="fill">[칸]</span>은 아직 비어 있는 곳이에요.</p>
+  <div class="cur-co" id="cBox"></div>
+
+<article class="stepcard" id="c1">
+  <div class="head" role="button" tabindex="0"><span class="num">1</span><h3>자격증, 무엇부터 알아야 할까?</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="tablewrap"><table>
+      <tr><th>종류</th><th>누가 만들었나</th><th>예</th></tr>
+      <tr><td><b>국가기술자격</b></td><td>나라가 만든, 산업 현장의 기술·기능·서비스 자격</td><td>제과기능사, 조주기능사, 컴퓨터활용능력 2급</td></tr>
+      <tr><td><b>국가전문자격</b></td><td>정부 부처가 법으로 따로 만든 자격</td><td>맞춤형화장품조제관리사 (식품의약품안전처, 화장품법)</td></tr>
+      <tr><td><b>민간자격</b></td><td>민간 기관이 만든 자격. 그중 일부는 국가공인</td><td>바리스타 등. 같은 이름이라도 <b>발급 기관</b>이 여러 곳일 수 있어요</td></tr>
+    </table></div>
+    <div class="say"><b>자격증 사다리.</b> 기능사는 나이·학력·경력과 관계없이 누구나 응시할 수 있어요. 산업기사부터는 관련 학력이나 실무 경력 같은 응시 조건이 붙어요. 그래서 고등학생 때는 <b>내 직무의 첫 칸 1~2개</b>를 제대로 따는 게 중요해요.</div>
+    <div class="tip"><b>개수보다 방향.</b> 회사가 보는 건 "몇 개"가 아니라 "이 직무와 이어지는가"예요. 공고의 '필수'와 '우대' 칸을 먼저 보고 정해요.</div>
+    <p class="note">응시 조건은 바뀔 수 있어요. 시험 보기 전에 큐넷의 <b>응시자격 자가진단</b>으로 꼭 확인해요.</p>
+  </div>
+</article>
+
+<article class="stepcard" id="c2">
+  <div class="head" role="button" tabindex="0"><span class="num">2</span><h3>작업대: AI로 내 직무의 자격증 지도 만들기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="bench">
+      <div class="left">
+        <div class="pick"><h4><span class="pn">①</span> 내 직무 <span class="note">1차시 직무가 자동으로 들어와요</span></h4>
+          <div class="inputs">
+            <label class="field">관심 직무<input id="cJob" placeholder="1차시 직무 카드에서 불러와요"></label>
+            <label class="field">일하고 싶은 곳<input id="cBiz" placeholder="예: 호텔, 식품 공장"></label>
+          </div>
+          <p><button class="chip" type="button" id="cExample">예시로 하기</button> <span class="note" id="cExNote"></span></p>
+        </div>
+        <div class="pick"><h4><span class="pn">②</span> 졸업 후 계획</h4>
+          <div class="tabs" id="cPlan"></div>
+          <div class="inputs" id="cMajorBox" hidden><label class="field">가고 싶은 학과<input id="cMajor" placeholder="예: 호텔경영학과, 식품영양학과"></label></div>
+        </div>
+        <div class="pick"><h4><span class="pn">③</span> 내 자격증 <span class="note">누를 때마다 없음 → 있음 → 준비 중</span></h4>
+          <div class="tabs" id="cCerts"></div>
+          <div class="inputs"><label class="field">그 밖의 자격증<input id="cOther" placeholder="예: 한국사능력검정 3급 있음, 토익 준비 중"></label></div>
+          <p class="note">국가자격은 큐넷, 컴퓨터활용능력은 대한상공회의소 이름 그대로예요. 바리스타는 민간자격이라 발급 기관을 함께 적어요.</p>
+        </div>
+      </div>
+      <div class="right">
+        <div class="prompt"><div class="prompt-head">AI 자격증 지도<button class="copy" type="button" data-copy="pc2">복사</button></div><pre id="pc2"></pre></div>
+        <p class="note">복사 → AI에 붙여 넣기 → ★ 2~3개에 동그라미, "확인 필요"에 표시</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="stepcard collapsed" id="c3">
+  <div class="head" role="button" tabindex="0"><span class="num">3</span><h3>큐넷에서 진짜인지 확인하기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="cogrid">
+      <a class="cbtn" href="https://www.q-net.or.kr" target="_blank" rel="noopener"><h3>큐넷 Q-Net ↗</h3><span class="meta">국가기술자격 이름, 응시자격 자가진단, 시험 일정</span></a>
+      <a class="cbtn" href="https://license.korcham.net" target="_blank" rel="noopener"><h3>대한상공회의소 자격평가사업단 ↗</h3><span class="meta">컴퓨터활용능력, 워드프로세서 등</span></a>
+    </div>
+    <ul class="check">
+      <li>AI가 쓴 자격증 <b>이름</b>이 사이트에 그대로 있나요? (비슷하지만 없는 이름이면 AI가 지어낸 거예요)</li>
+      <li><b>시행 기관</b>이 AI 표와 같나요?</li>
+      <li>고등학생도 <b>응시</b>할 수 있나요?</li>
+      <li>올해 남은 <b>시험 일정</b>이 있나요?</li>
+    </ul>
+    <div class="inputs"><label class="field">더 필요한 자격증 (확인한 것만)<input id="cNeed" placeholder="예: 제과기능사 (큐넷 확인, 응시 제한 없음)"></label></div>
+  </div>
+</article>
+
+<article class="stepcard collapsed" id="c4">
+  <div class="head" role="button" tabindex="0"><span class="num">4</span><h3>작업대: AI와 채용 공고 읽고 내 준비와 비교하기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="bench">
+      <div class="left">
+        <div class="pick"><h4><span class="pn">①</span> 어떤 공고로 할까요?</h4><div class="cogrid small one" id="cAdModes"></div></div>
+        <div class="pick" id="cSampleBox"><h4><span class="pn">②</span> 예시 공고 고르기</h4><div class="cogrid small one" id="cSamples"></div><p class="note">수업 연습용으로 요약한 공고예요. 실제로 지원할 때는 회사 채용 페이지의 원문을 봐요.</p></div>
+        <div class="pick" id="cPasteBox" hidden><h4><span class="pn">②</span> 내가 찾은 공고 붙여 넣기</h4>
+          <p class="note"><a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24 ↗</a> 채용정보나 학교 취업지원실 공고에서 찾아 붙여 넣어요.</p>
+          <div class="inputs"><label class="field">회사 이름<input id="cAdCo" placeholder="예: ○○호텔"></label><label class="field">공고 직무<input id="cAdJob" placeholder="예: 객실 프런트"></label></div>
+          <label class="field">공고 내용<textarea id="cAdText" placeholder="하는 일, 지원 자격, 우대 사항, 전형 순서, 마감일"></textarea></label>
+        </div>
+        <div class="pick" id="cMajorPick" hidden><h4><span class="pn">②</span> 가고 싶은 학과</h4><p class="note">위 ②의 '가고 싶은 학과' 칸에 적은 학과가 들어가요. 2단계에서 적어 주세요.</p></div>
+      </div>
+      <div class="right">
+        <div class="prompt"><div class="prompt-head" id="pc4Title">채용 공고 읽기<button class="copy" type="button" data-copy="pc4">복사</button></div><pre id="pc4"></pre></div>
+        <p class="note">고른 공고는 3차시 '회사 맞춤 자기소개서'에 자동으로 들어가요.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="stepcard collapsed" id="c5">
+  <div class="head" role="button" tabindex="0"><span class="num">5</span><h3>공고 팩트체크: AI 표와 원문 대조하기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="prompt"><div class="prompt-head">AI가 덧붙인 것 찾기<button class="copy" type="button" data-copy="pc5">복사</button></div><pre id="pc5"></pre></div>
+    <ul class="check">
+      <li><b>마감일</b>과 <b>지원 자격</b>은 AI 표가 아니라 공고 원문에서 직접 읽어요.</li>
+      <li>원문에 없는데 AI 표에만 있는 내용이 있나요? 있으면 지워요.</li>
+      <li>공고에 <b>"생성형 AI를 사용한 자기소개서는 불이익"</b> 같은 문구가 있는지 봐요. 실제로 이런 문구를 넣은 공기업 고졸 공고도 있어요.</li>
+    </ul>
+  </div>
+</article>
+
+<article class="stepcard collapsed" id="c6">
+  <div class="head" role="button" tabindex="0"><span class="num">6</span><h3>나의 취업 준비 지도 만들기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <p>졸업 전까지 할 일 3개를 <b>언제까지</b>와 함께 적어요. 예: "3월까지 제과기능사 필기 접수"</p>
+    <div class="inputs">
+      <label class="field">할 일 1<input id="cTodo1" placeholder="언제까지 + 무엇을"></label>
+      <label class="field">할 일 2<input id="cTodo2" placeholder="언제까지 + 무엇을"></label>
+      <label class="field">할 일 3<input id="cTodo3" placeholder="언제까지 + 무엇을"></label>
+    </div>
+    <div class="jcard" id="cMap"></div>
+    <div class="prompt"><div class="prompt-head">취업 준비 지도 (글자)<button class="copy" type="button" data-copy="pc6">복사</button></div><pre id="pc6"></pre></div>
+  </div>
+</article>
+
+<div class="mission"><h2>2차시 완료! 🧭</h2><p>내 직무에 필요한 자격증을 확인하고, 실제 공고를 읽어 내 준비와 비교했어요.</p><div class="items"><div>🗺 AI 자격증 지도<br>+ 큐넷 확인</div><div>📰 공고 읽기<br>○△× 비교</div><div>🧭 다음 할 일<br>3개</div></div><p style="margin-top:18px"><a class="nextbtn" href="#essay">다음: 자기소개서 쓰기 →</a></p></div>
+</div></section>
+<footer>2026 딜로이트·JA Korea AI Custom-Fit · 1회차 · 2차시 자격증·취업정보<br>자격 분류: 국가평생교육진흥원 학점인정 기준(국가기술·국가전문·국가공인 민간자격) · 기능사 응시자격 제한 없음: 한국산업인력공단 큐넷 · 맞춤형화장품조제관리사: 화장품법 제3조의4</footer>
+</main>
+<main class="view" data-view="essay" id="v-essay">
+<header class="modbar"><div class="wrap"><div class="ttl">3차시 · AI로 자기소개서 쓰기</div><nav><a href="#e1">1</a><a href="#e2">2</a><a href="#e3">3</a><a href="#e4">4</a><a href="#e5">5</a></nav></div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="stamp">3차시 · MY COVER LETTER</span>
+  <h1>내 경험을 꺼내 <span class="hl">회사 맞춤 자기소개서</span>로</h1>
+  <p class="sub">AI는 글을 대신 써 주는 게 아니라, 나를 인터뷰해서 내 경험을 꺼내 주는 기자예요. 꺼낸 경험으로 초안을 쓰고, 지원할 회사에 맞춰 바꾸고, 내 말로 고쳐요.</p>
+  <div class="pills"><span class="pill">도구 · <b>ChatGPT 또는 Gemini · 구글 문서</b></span><span class="pill">결과물 · <b>회사 맞춤 자소서 1문항</b></span><span class="pill">습관 · <b>② 나에게 묻게 하기 · ④ 고치기</b></span></div>
+  <div class="legend"><span class="badge must">꼭 해요</span><span class="badge opt">시간 나면</span> 시간이 모자라면 <b>꼭 해요</b>만 따라와요.</div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">🗺 OVERVIEW</span><h2 class="sec">한눈에 보기</h2>
+  <p class="lead">우리 반이 가장 어렵다고 한 것은 <b>'경험을 글로 표현하기'(13명)</b>와 <b>'지원하는 기업에 맞춰 쓰기'(10명)</b>였어요. 그래서 이 순서로 해요.</p>
+  <div class="ovgrid">
+    <a class="ov" href="#e1"><span class="n">1</span><div class="ic">📐</div><h4>좋은 자소서란?</h4><p>장면 + X-Y-Z</p></a>
+    <a class="ov" href="#e2"><span class="n">2</span><div class="ic">🎤</div><h4>AI 경험 인터뷰</h4><p>경험 → 경험 카드</p></a>
+    <a class="ov" href="#e3"><span class="n">3</span><div class="ic">✍️</div><h4>문항 초안</h4><p>문항 + 글자 수</p></a>
+    <a class="ov" href="#e4"><span class="n">4</span><div class="ic">🏢</div><h4>회사 맞춤</h4><p>공고에 맞게 바꾸기</p></a>
+    <a class="ov" href="#e5"><span class="n">5</span><div class="ic">✏️</div><h4>점검·고치기</h4><p>글자 수 세기</p></a>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">🛠 HANDS-ON</span><h2 class="sec">따라 하기</h2>
+  <p class="lead"><b>작업대</b>에서는 왼쪽에서 고르면 오른쪽 프롬프트의 <span class="filled">빨간 글씨</span>가 바뀌고 잠깐 반짝여요. 인터뷰 → 초안 → 회사 맞춤은 <b>같은 대화창</b>에서 이어서 해요.</p>
+  <div class="cur-co" id="eBox"></div>
+
+<article class="stepcard" id="e1">
+  <div class="head" role="button" tabindex="0"><span class="num">1</span><h3>좋은 자소서는 장면이 보여요</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="tablewrap"><table>
+      <tr><th></th><th>할 일만 쓴 문장</th><th>장면이 보이는 문장</th></tr>
+      <tr><td><b>예시</b></td><td>"책임감이 강합니다."</td><td>"축제 날 손님이 20분씩 기다리는 걸 보고 메뉴를 4개로 줄이자고 제안했고, 둘째 날은 대기 시간이 10분 정도로 줄었습니다."</td></tr>
+    </table></div>
+    <div class="say"><b>X-Y-Z 공식.</b> [Z 내가 한 행동]을 해서 [Y 숫자·전후 비교]만큼 [X 나아진 것]을 이뤘다. 위 예시에도 Z(메뉴를 줄이자고 제안), Y(20분 → 10분 정도), X(대기 시간 감소)가 다 있어요.</div>
+    <div class="tip"><b>숫자는 내가 실제로 아는 것만.</b> AI가 "50% 단축", "팀장으로서" 같은 말을 넣으면 지워요. 면접에서 "어떻게 쟀어요?"라고 물으면 대답할 수 없거든요.</div>
+  </div>
+</article>
+
+<article class="stepcard" id="e2">
+  <div class="head" role="button" tabindex="0"><span class="num">2</span><h3>작업대: AI 기자에게 경험 인터뷰 받기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="bench">
+      <div class="left">
+        <div class="pick"><h4><span class="pn">①</span> 어떤 경험으로 할까요? <span class="note">하나만</span></h4><div class="tabs" id="eExps"></div></div>
+        <div class="pick" id="eExpLineBox"><h4><span class="pn">②</span> 그 경험을 한 줄로</h4>
+          <div class="inputs"><label class="field">언제, 무엇을<input id="eExpLine" placeholder="예: 2학년 1학기 호텔 실습 5일"></label></div>
+          <p class="note">짧아도 괜찮아요. 자세한 건 AI가 물어봐요.</p>
+        </div>
+        <div class="pick"><h4><span class="pn">③</span> 지원하려는 직무 <span class="note">1·2차시에서 자동으로</span></h4>
+          <div class="inputs"><label class="field">직무<input id="eJob" placeholder="예: 호텔 프런트"></label></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="prompt"><div class="prompt-head">AI 경험 인터뷰<button class="copy" type="button" data-copy="pe2">복사</button></div><pre id="pe2"></pre></div>
+        <p class="note">복사 → 새 대화창에 붙여 넣기 → 한 번에 하나씩 답하기 → 경험 카드 받기</p>
+      </div>
+    </div>
+    <div class="tip"><b>짧게 답해도 돼요.</b> AI가 "그때 몇 명이었어?"처럼 다시 물어봐 줘요. 기억 안 나면 "기억 안 나"라고 답해요. 지어내는 것보다 훨씬 나아요.</div>
+  </div>
+</article>
+
+<article class="stepcard collapsed" id="e3">
+  <div class="head" role="button" tabindex="0"><span class="num">3</span><h3>작업대: 문항 고르고 초안 쓰기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="bench">
+      <div class="left">
+        <div class="pick" id="eCoQBox" hidden><h4><span class="pn">①</span> 2차시에 고른 회사의 실제 문항</h4><div class="cogrid small one" id="eCoQs"></div></div>
+        <div class="pick"><h4><span class="pn" id="eQn">①</span> 자주 나오는 문항</h4><div class="cogrid small" id="eQTypes"></div>
+          <div class="inputs" id="eQOwnBox" hidden><label class="field">문항 직접 쓰기<input id="eQOwn" placeholder="회사 문항을 그대로 붙여 넣어요"></label></div>
+        </div>
+        <div class="pick"><h4><span class="pn">②</span> 글자 수 <span class="note">공백 포함</span></h4><div class="tabs" id="eChars"></div>
+          <div class="inputs" id="eCharOwnBox" hidden><label class="field">글자 수 직접<input id="eCharOwn" inputmode="numeric" placeholder="예: 700"></label></div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="prompt"><div class="prompt-head">문항 초안 쓰기<button class="copy" type="button" data-copy="pe3">복사</button></div><pre id="pe3"></pre></div>
+        <p class="note">인터뷰한 <b>같은 대화창</b>에 이어서 붙여 넣어요. AI는 글자 수를 잘 못 세요. 5단계 글자 수 세기로 확인해요.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="stepcard collapsed" id="e4">
+  <div class="head" role="button" tabindex="0"><span class="num">4</span><h3>작업대: 지원할 회사에 맞춰 바꾸기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="bench">
+      <div class="left">
+        <div class="pick"><h4><span class="pn">①</span> 회사 <span class="note">2차시에 고른 공고가 자동으로</span></h4>
+          <div class="inputs"><label class="field">회사 이름<input id="eCo" placeholder="예: ○○호텔"></label></div>
+          <p><button class="chip" type="button" id="eUseAd">2차시 공고 다시 불러오기</button></p>
+        </div>
+        <div class="pick"><h4><span class="pn">②</span> 회사·공고 정보</h4>
+          <label class="field">하는 일 · 지원 자격 · 우대 사항<textarea id="eAdInfo" placeholder="2차시 공고가 있으면 자동으로 들어와요. 없으면 공고에서 붙여 넣어요"></textarea></label>
+          <label class="field">인재상 (회사 홈페이지에서 찾으면)<input id="eTalent" placeholder="예: 고객을 먼저 생각하는 사람"></label>
+        </div>
+      </div>
+      <div class="right">
+        <div class="prompt"><div class="prompt-head">회사 맞춤으로 바꾸기<button class="copy" type="button" data-copy="pe4">복사</button></div><pre id="pe4"></pre></div>
+        <p class="note">초안을 쓴 <b>같은 대화창</b>에 이어서 붙여 넣어요. 다른 회사로 또 바꿀 때는 <b>새 대화창</b>에서 초안을 함께 붙여 넣어요.</p>
+      </div>
+    </div>
+  </div>
+</article>
+
+<article class="stepcard collapsed" id="e5">
+  <div class="head" role="button" tabindex="0"><span class="num">5</span><h3>점검하고 내 말로 고치기 + 글자 수 세기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="prompt"><div class="prompt-head">X-Y-Z 점검 + 부풀린 말 찾기<button class="copy" type="button" data-copy="pe5">복사</button></div><pre id="pe5"></pre></div>
+    <div class="tablewrap"><table>
+      <tr><th>형광펜</th><th>이럴 때</th></tr>
+      <tr><td><b style="color:#137333">초록</b></td><td>마음에 드는 문장, 내 이야기와 딱 맞는 문장</td></tr>
+      <tr><td><b style="color:#b06000">노랑</b></td><td>진짜 내가 한 일인지 확인이 필요한 문장 (숫자, 역할, 결과)</td></tr>
+      <tr><td><b style="color:#c5221f">빨강</b></td><td>고칠 부분. 어떻게 고칠지 댓글로 적기</td></tr>
+    </table></div>
+    <label class="field">최종 자소서 붙여 넣기 (여기서 고쳐도 돼요)<textarea id="eFinal" class="big" placeholder="AI가 쓴 글을 붙여 넣고, 내 말로 고쳐요"></textarea></label>
+    <div class="counter" id="eCounter"></div>
+    <ul class="check">
+      <li>면접에서 "그때 어떻게 했어요?"라고 물으면 대답할 수 있는 문장만 남겼나요?</li>
+      <li>내 이름, 학교 이름, 연락처는 없나요?</li>
+      <li>글자 수가 문항 기준 안에 들어오나요?</li>
+    </ul>
+  </div>
+</article>
+
+<div class="mission"><h2>3차시 완료! 📝</h2><p>AI 기자가 꺼내 준 내 경험으로, 지원할 회사에 맞춘 자기소개서 1문항이 생겼어요.</p><div class="items"><div>🎤 AI 인터뷰로<br>경험 카드</div><div>🏢 공고에 맞춘<br>회사 맞춤 자소서</div><div>✏️ 내 말로 고치고<br>글자 수 확인</div></div><p style="margin-top:18px"><a class="nextbtn" href="#gift">다음: 🎁 선물 받기 →</a></p></div>
+</div></section>
+<footer>2026 딜로이트·JA Korea AI Custom-Fit · 1회차 · 3차시 자기소개서<br>X-Y-Z 공식: Laszlo Bock(전 구글 인사 총괄), "My Personal Formula for a Winning Resume"(2014)</footer>
+</main>
+<main class="view" data-view="gift" id="v-gift">
+<section class="hero center"><div class="wrap">
+  <span class="stamp">🎁 GIFT · 오늘 가져가는 것</span>
+  <h1>오늘 만든 것, <span class="hl">한 번에 가져가요</span></h1>
+  <p class="sub">세 차시 동안 만든 결과물과, 내가 고른 값이 채워진 프롬프트를 모았어요. 복사해서 구글 문서나 메모장에 붙여 두면 졸업 전까지 다시 쓸 수 있어요.</p>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">📦 MY RESULTS</span><h2 class="sec">① 내 결과물 모아보기</h2>
+  <p class="lead">빈 칸이 있으면 그 차시로 돌아가 채워요. 이 컴퓨터의 브라우저에만 저장되니, 꼭 복사해서 내 문서에 붙여 두세요.</p>
+  <div class="giftgrid">
+    <div class="jcard" id="gJob"></div>
+    <div class="jcard" id="gMap"></div>
+    <div class="jcard wide" id="gEssay"></div>
+  </div>
+  <div class="prompt"><div class="prompt-head">결과물 전체 (글자)<button class="copy" type="button" data-copy="gAll">전체 복사</button></div><pre id="gAll"></pre></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">🧰 PROMPT KIT</span><h2 class="sec">② 나만의 프롬프트 꾸러미</h2>
+  <p class="lead">오늘 쓴 프롬프트가 내가 고른 값으로 채워져 있어요. 다른 회사에 지원할 때는 회사 이름과 공고만 바꿔서 다시 써요.</p>
+  <div class="kit" id="gKit"></div>
+  <div class="prompt"><div class="prompt-head">프롬프트 전체<button class="copy" type="button" data-copy="gKitAll">전체 복사</button></div><pre id="gKitAll" class="clip"></pre></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">🔗 SITES</span><h2 class="sec">③ 자주 쓰는 공식 사이트</h2>
+  <div class="cogrid">
+    <a class="cbtn" href="https://www.q-net.or.kr" target="_blank" rel="noopener"><h3>큐넷 Q-Net ↗</h3><span class="meta">국가기술자격 이름, 응시자격 자가진단, 시험 일정</span></a>
+    <a class="cbtn" href="https://www.work24.go.kr" target="_blank" rel="noopener"><h3>고용24 ↗</h3><span class="meta">채용정보, 직업정보, 학과정보</span></a>
+    <a class="cbtn" href="https://www.ncs.go.kr" target="_blank" rel="noopener"><h3>NCS 국가직무능력표준 ↗</h3><span class="meta">직무 이름과 하는 일, 필요한 능력</span></a>
+    <a class="cbtn" href="https://www.career.go.kr" target="_blank" rel="noopener"><h3>커리어넷 ↗</h3><span class="meta">직업 정보와 진로 검사</span></a>
+    <a class="cbtn" href="https://license.korcham.net" target="_blank" rel="noopener"><h3>대한상공회의소 자격평가사업단 ↗</h3><span class="meta">컴퓨터활용능력 등</span></a>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">🚀 NEXT MISSIONS</span><h2 class="sec">④ 혼자 해 볼 다음 미션 3개</h2>
+  <div class="habits">
+    <div class="habit"><b>📰 공고 1개 저장</b><span>고용24에서 내 직무 공고를 하나 찾아 즐겨찾기해요.</span></div>
+    <div class="habit"><b>📅 시험 일정 확인</b><span>큐넷에서 내 자격증의 다음 시험 접수일을 달력에 적어요.</span></div>
+    <div class="habit"><b>✍️ 1문항 더</b><span>꾸러미의 문항 초안 프롬프트로 다른 문항을 하나 더 써 봐요.</span></div>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="mission"><h2>AI가 쓴 건 초안이에요 🌱</h2><p>읽고 → 확인하고 → 고치는 사람은 나예요. 오늘 익힌 다섯 가지 습관을 기억해요.</p>
+    <div class="items"><div>① 잘 묻기</div><div>② 나에게 묻게 하기</div><div>③ 의심하기</div><div>④ 고치기</div><div>⑤ 설명하기</div></div>
+    <p style="margin-top:18px">떨리면 "설렌다!"라고 말해 봐요. 여러분의 첫 지원을 응원해요.</p>
+  </div>
+</div></section>
+<footer>2026 딜로이트·JA Korea AI Custom-Fit · 1회차 · 선물</footer>
+</main>
+<div class="tbar"><button id="tLock" type="button" title="선생님 모드">🔒</button><form id="tForm" hidden><input id="tPin" type="password" inputmode="numeric" placeholder="선생님 비밀번호" aria-label="선생님 비밀번호"><button type="submit">확인</button></form></div>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* 학과별 직무 지도 (NCS 세분류명, 고용노동부 고시 제2026-19호) */
+const SCHOOLS = [
+  { id: "gj", school: "경주여자정보고", major: "관광경영과", fields: [
+    { f: "호텔·리조트", j: "객실관리 · 접객서비스 · 연회관리 · 부대시설관리" },
+    { f: "항공·여행", j: "항공객실서비스 · 여행상품상담 · 여행상품개발 · 국내/해외여행안내" },
+    { f: "카페·외식", j: "커피관리 · 식음료접객 · 바텐더 · 외식운영관리" },
+    { f: "행사·전시", j: "회의기획 · 전시기획 · 이벤트기획" },
+    { f: "회사 사무", j: "사무행정" } ] },
+  { id: "sw", school: "수원농생명과학고", major: "식품생명과학과", fields: [
+    { f: "식품 공장 (생산)", j: "건강기능식품제조가공 · 음료주류가공 · 유제품가공" },
+    { f: "식품 품질·연구", j: "식품품질관리 · 식품가공연구개발" },
+    { f: "베이커리", j: "제과 · 제빵 · 떡제조" },
+    { f: "조리·외식", j: "한식조리 · 양식조리 · 외식운영관리" },
+    { f: "식품 유통", j: "농산식품유통 · 축산식품유통 · 수산식품유통" } ] },
+  { id: "hb", school: "한국한방고", major: "한방생명과학과", fields: [
+    { f: "의약품 회사", j: "의약품생산 · 의약품품질관리" },
+    { f: "바이오 회사", j: "바이오의약품생산 · 바이오의약품품질관리" },
+    { f: "화장품 회사", j: "화장품생산 · 화장품품질관리 · 화장품연구개발" },
+    { f: "건강식품 회사", j: "건강기능식품제조가공 · 식품품질관리" },
+    { f: "병원", j: "병원행정 · 병원안내" } ] },
+  { id: "etc", school: "", major: "", fields: [] },
+  { id: "open", school: "", major: "", fields: [] },
+];
+/* 직무 지도 살펴보기: 세부 직무 쉬운 설명 (이름은 NCS 세분류) */
+const DETAIL = {
+  "호텔·리조트": [["객실관리", "손님이 머무는 객실의 예약·배정·정비 상태를 관리해요."], ["접객서비스", "프런트·로비에서 손님을 맞이하고 안내·응대해요."], ["연회관리", "결혼식·회의 같은 연회를 준비하고 진행해요."], ["부대시설관리", "수영장·피트니스 같은 부대시설을 운영해요."]],
+  "항공·여행": [["항공객실서비스", "비행기 안에서 승객의 안전과 서비스를 맡아요."], ["여행상품상담", "손님에게 여행 상품을 설명하고 예약을 도와요."], ["여행상품개발", "여행지·일정·가격을 정해 새 여행 상품을 만들어요."], ["국내/해외여행안내", "여행 현장에서 일정을 이끌고 안내해요."]],
+  "카페·외식": [["커피관리", "원두를 다루고 커피 음료를 만들며 품질을 관리해요."], ["식음료접객", "레스토랑·카페에서 주문을 받고 음식과 음료를 제공해요."], ["바텐더", "칵테일 등 음료를 만들고 바를 운영해요."], ["외식운영관리", "매장의 매출·직원·재료 등 운영 전반을 관리해요."]],
+  "행사·전시": [["회의기획", "학회·회의 같은 행사를 기획하고 운영해요."], ["전시기획", "전시회·박람회를 기획하고 운영해요."], ["이벤트기획", "축제·홍보 행사 같은 이벤트를 기획하고 운영해요."]],
+  "회사 사무": [["사무행정", "문서 작성·관리, 일정 관리 같은 회사 사무를 맡아요."]],
+  "식품 공장 (생산)": [["건강기능식품제조가공", "건강기능식품을 정해진 공정에 따라 만들어요."], ["음료주류가공", "음료나 술을 원료부터 제품까지 만들어요."], ["유제품가공", "우유·치즈·요구르트 같은 유제품을 만들어요."]],
+  "식품 품질·연구": [["식품품질관리", "원료와 제품이 기준에 맞는지 검사하고 기록해요."], ["식품가공연구개발", "새 식품이나 더 나은 제조 방법을 연구해요."]],
+  "베이커리": [["제과", "과자·케이크 같은 제과 제품을 만들어요."], ["제빵", "여러 가지 빵을 만들어요."], ["떡제조", "떡을 만들어요."]],
+  "조리·외식": [["한식조리", "한식 메뉴를 조리해요."], ["양식조리", "양식 메뉴를 조리해요."], ["외식운영관리", "매장의 매출·직원·재료 등 운영 전반을 관리해요."]],
+  "식품 유통": [["농산식품유통", "농산물로 만든 식품을 보관·운송·판매해요."], ["축산식품유통", "고기·달걀 같은 축산 식품을 보관·운송·판매해요."], ["수산식품유통", "생선·해산물 같은 수산 식품을 보관·운송·판매해요."]],
+  "의약품 회사": [["의약품생산", "정해진 기준에 따라 의약품을 만들어요."], ["의약품품질관리", "원료와 의약품을 시험·검사해 기준에 맞는지 확인해요."]],
+  "바이오 회사": [["바이오의약품생산", "세포·미생물 등을 이용한 의약품을 생산해요."], ["바이오의약품품질관리", "바이오의약품이 기준에 맞는지 시험·검사해요."]],
+  "화장품 회사": [["화장품생산", "정해진 기준에 따라 화장품을 만들어요."], ["화장품품질관리", "원료와 화장품이 기준에 맞는지 검사해요."], ["화장품연구개발", "새 화장품 원료와 제품을 연구해요."]],
+  "건강식품 회사": [["건강기능식품제조가공", "건강기능식품을 정해진 공정에 따라 만들어요."], ["식품품질관리", "원료와 제품이 기준에 맞는지 검사하고 기록해요."]],
+  "병원": [["병원행정", "접수·수납·서류 같은 병원 행정 업무를 맡아요."], ["병원안내", "환자에게 진료 절차와 위치를 안내해요."]],
+};
+/* NCS 대분류 24개와 세분류 (고용노동부 고시 제2026-19호 직종별 훈련기준에서 옮김) */
+const NCS = {
+  "사업관리": [["사업관리", "공적개발원조사업관리, 프로젝트관리, 산학협력관리, 해외법인설립관리, 해외취업관리"]],
+  "경영·회계·사무": [["기획사무", "경영기획, 경영평가, PR, 광고, 마케팅전략기획, 고객관리, 통계조사, 유통관리"], ["총무·인사", "총무, 자산관리, 비상기획, 인사, 노무관리"], ["일반사무", "사무행정, 비서, 예산, 자금, 회계·감사, 세무"], ["생산·품질관리", "구매관리, 자재관리, 공정관리, SCM, QM/QC관리, 수출입관리, 원산지관리, 물류기획, 운송관리, 보관·하역관리"]],
+  "금융·보험": [["금융", "창구사무, 기업영업, PB영업, 카드영업, 여신심사, 펀드운용, 결제, 채권추심, 리스크관리, 증권거래업무 등"], ["보험", "보험상품개발, 보험계리, 보험모집, 보험계약심사, 보험계약·보전, 손해사정 등"]],
+  "교육·자연·사회과학": [["평생교육", "평생교육프로그램기획·개발·평가, 평생교육프로그램운영·상담·교수"], ["직업교육", "경력지도, 기업교육, 직무분석, 이러닝시스템개발, 이러닝콘텐츠개발, 이러닝과정운영"]],
+  "법률·경찰·소방·교도·국방": [["법률", "지식재산관리, 지식재산평가·거래, 지식재산정보조사분석, 특허엔지니어링"], ["소방방재", "소방시설설계·감리, 소방시설공사, 구조구급, 소방안전관리, 위험물안전관리, 방재시설 등"]],
+  "보건·의료": [["보건", "의료기관리, 요양지원, 의지보조기제작·관리, 청각관리, 임상심리, 의료정보관리, 병원행정, 병원안내, 보건교육, 의료시설위생관리, 지역사회위생관리"]],
+  "사회복지·종교": [["사회복지", "지역사회복지개발, 사회복지조직운영, 공공복지, 사회복지프로그램운영, 사회복지사례관리, 자원봉사관리 등"], ["상담", "직업상담, 취업알선, 전직지원, 청소년활동, 청소년상담복지, 진로지원, 심리상담"], ["보육", "보육, 산후육아지원, 아이돌봄"]],
+  "문화·예술·디자인·방송": [["문화·예술", "문화·예술기획, 문화·예술행정, 실용음악, 실용사진, 무대연출, 무대조명, 무대음향, 학예 등"], ["디자인", "시각디자인, 제품디자인, 환경디자인, 디지털디자인, 실내디자인, 전시디자인, 패키지디자인 등"], ["문화콘텐츠", "방송콘텐츠제작, 영화콘텐츠제작, 광고콘텐츠제작, 게임콘텐츠제작, 애니메이션콘텐츠제작, 캐릭터콘텐츠제작, 영상촬영, 영상편집, 영상그래픽 등"]],
+  "운전·운송": [["자동차운전·운송", "여객운송, 화물운송, 수송포장"], ["철도운전·운송", "철도관제, 철도운전, 철도선로시설물유지보수 등"], ["선박운전·운송", "항해, 선박기관운전, 선박통신 등"], ["항공운전·운송", "소형무인기운용·조종, 항공교통관제, 운항관리, 항공보안, 항공여객운송서비스, 항공화물운송서비스 등"]],
+  "영업판매": [["영업", "일반영업, 해외영업"], ["부동산", "부동산개발, 부동산분양, 주택관리, 부동산중개 등"], ["판매", "통신판매, 전자상거래, 매장판매, 방문판매, 농축수산물경매"]],
+  "경비·청소": [["경비", "보안, 경호"], ["청소", "환경미화, 가사지원"]],
+  "이용·숙박·여행·오락·스포츠": [["이·미용", "헤어미용, 피부미용, 메이크업, 네일미용, 이용"], ["결혼·장례", "결혼상담, 웨딩플래너, 결혼예식장관리, 웨딩이벤트, 장례지원, 장례지도"], ["관광·레저", "여행상품개발, 여행상품상담, 국내여행안내, 해외여행안내, 항공객실서비스, 숙박기획·개발, 객실관리, 부대시설관리, 연회관리, 접객서비스, 회의기획, 전시기획, 이벤트기획, 리조트운영관리 등"], ["스포츠", "스포츠시설운영관리, 일반인스포츠지도, 건강운동관리, 경기지원, 스포츠마케팅, 레크리에이션지도 등"]],
+  "음식서비스": [["식음료조리·서비스", "한식조리, 양식조리, 중식조리, 일식조리, 복어조리, 식음료접객, 소믈리에, 커피관리, 바텐더, 식공간연출, 외식운영관리"]],
+  "건설": [["건설공사관리", "설계기획관리, 건설공사공정관리, 건설공사품질관리, 유지관리 등"], ["토목", "도로설계, 교량설계, 측량, 공간정보구축 등"], ["건축", "건축설계, 실내건축설계, 건축목공시공, 타일시공, 건축도장시공, 배관시공 등"], ["플랜트", "발전설비설계, 플랜트기계설비시공, 플랜트전기설비시공 등"], ["조경", "조경설계, 조경시공, 조경관리, 조경사업관리"], ["도시·교통", "도시계획, 도시재생, 교통계획 등"], ["건설기계 운전·정비", "굴착기운전, 지게차운전, 타워크레인운전, 건설기계정비 등"], ["해양자원", "해양관측, 해양측량, 해양환경보전·복원, 일반잠수, 산업잠수 등"]],
+  "기계": [["기계설계", "기계요소설계, 기계시스템설계, 구조해석설계, 기계제어설계 등"], ["기계가공", "선반가공, 밀링가공, 연삭가공, CAM, 측정, 레이저가공 등"], ["기계조립·관리", "기계수동조립, 기계생산관리계획, 기계공정관리 등"], ["기계품질관리", "기계품질계획, 기계품질관리, 기계품질평가"], ["기계장치설치", "승강기설치·정비, 냉동공조설치, 보일러설치·정비 등"], ["자동차", "자동차조립, 자동차엔진정비, 자동차차체정비, 자동차도장, 전기자동차정비, 자동차영업 등"], ["철도차량제작", "철도차량제작, 전기차량유지보수 등"], ["조선", "선체가공, 선체조립, 선박도장, 선체품질관리 등"], ["항공기제작", "항공기기체정비, 항공기전기·전자장비정비, 소형무인기정비 등"], ["금형", "사출금형설계, 사출금형제작, 프레스금형제작 등"], ["스마트공장", "스마트설비설계, 스마트공장 시스템설치, 스마트공장 시스템관리, 스마트공장 기계설비 유지관리"]],
+  "재료": [["금속재료", "재료시험, 주조, 열처리, 판금제관, 도금, 금속도장, 피복아크용접, CO2용접, 로봇용접 등"], ["세라믹재료", "세라믹재료품질관리, 탄소재료생산 등"]],
+  "화학·바이오": [["화학·바이오공통", "화학물질분석, 화학물질검사·평가, 화학제품품질관리, 화학공정유지운영, 화학제품연구개발 등"], ["석유·기초화학물", "석유화학공정운전, 석유화학제품제조, 합성수지제조 등"], ["정밀화학", "의약품생산, 의약품품질관리, 의약품연구개발, 화장품생산, 화장품품질관리, 화장품연구개발, 농약제조 등"], ["플라스틱·고무", "사출성형, 압출성형, 고무제품제조 등"], ["바이오", "바이오의약품생산, 바이오의약품개발, 바이오의약품품질관리, 바이오화학제품제조, 유전체정보분석 등"]],
+  "섬유·의복": [["섬유제조", "방사, 방적, 제직, 편직, 염색가공, 생산현장관리 등"], ["패션", "패션기획, 패션디자인, 패턴, 비주얼머천다이징, 의류유통관리, 한복생산 등"], ["의복관리", "세탁, 수선"]],
+  "전기·전자": [["전기", "전기설비설계, 전기설비운영, 내선공사, 외선공사, 전기공사관리, 자동제어시스템유지정비, 전기저장장치설치 등"], ["전자기기", "전자제품생산, 전자부품생산, 전자제품설치·정비, 반도체제조, 디스플레이생산, 로봇유지보수, 의료기기생산, 3D프린터용제품제작, 스마트팜계측 등"]],
+  "정보통신": [["정보기술", "SW제품기획, 응용SW엔지니어링, DB엔지니어링, 보안엔지니어링, UI/UX엔지니어링, IT시스템관리, IT테스트, 빅데이터 분석, 인공지능서비스기획, 인공지능학습데이터구축, 정보보호관리·운영 등"], ["통신기술", "네트워크구축, 구내통신설비공사, 무선통신망구축, 가상현실콘텐츠제작 등"], ["방송기술", "방송시스템운영, 방송장비설치유지보수, 소셜미디어방송서비스 등"]],
+  "식품가공": [["식품가공", "수산식품가공, 두류식품가공, 축산식품가공, 유제품가공, 건강기능식품제조가공, 김치·반찬가공, 면류식품가공, 곡류·서류·견과류가공, 음료주류가공, 식품가공연구개발, 식품품질관리"], ["식품저장·유통", "농산·축산·수산식품저장, 농산·축산·수산식품유통"], ["제과·제빵·떡제조", "제과, 제빵, 떡제조, 한과제조"]],
+  "인쇄·목재·가구·공예": [["인쇄·출판", "출판기획, 편집디자인, 편집, 평판인쇄, 인쇄후가공, 간판디자인·제작·설치 등"], ["공예", "도자공예, 목공예, 금속공예, 가구제작, 귀금속가공, 보석디자인 등"]],
+  "환경·에너지·안전": [["산업환경", "수질환경관리, 대기환경관리, 온실가스관리, 폐기물관리 등"], ["환경서비스", "환경컨설팅, 환경시설운영, 환경영향평가, 환경조사분석 등"], ["에너지·자원", "태양광에너지생산, 풍력에너지생산, 바이오에너지생산, 에너지절약서비스 등"], ["산업안전", "산업안전관리공통직무, 기계안전관리, 전기안전관리, 건설안전관리, 산업보건관리, 비파괴검사 등"]],
+  "농림어업": [["농업", "채소재배, 과수재배, 화훼재배, 버섯재배, 시설원예, 종자생산, 농산물품질관리, 화훼장식 등"], ["축산", "사료생산, 동물용의약품제조, 수의보조, 애완동물미용, 반려동물행동교정 등"], ["임업", "산림조성, 산림보호, 임산물생산, 목재가공 등"], ["수산", "연안어업, 해면양식, 수산종묘생산, 스마트양식 등"]],
+};
+const BIG = Object.keys(NCS);
+const MODES = [
+  { id: "none", t: "아직 하고 싶은 일을 모르겠어요", m: "AI가 묻는 질문에 답하면, 나에게 맞는 직무 3개를 추천받아요" },
+  { id: "field", t: "가고 싶은 곳은 있는데, 무슨 일을 할지 모르겠어요", m: "예: \"호텔에 가고 싶은데…\" → 그곳에 어떤 직무가 있는지 알아보고 1개 추천받아요" },
+  { id: "job", t: "하고 싶은 일(직무)이 있어요", m: "예: 커피관리, 제빵 → 나와 맞는지, 무엇을 더 준비할지 알아봐요" },
+]
+const EXPS = ["자격증", "실습", "동아리", "아르바이트", "봉사", "대회"];
+const EX_CHIPS = {
+  자격증: ["바리스타 2급", "조주기능사 준비 중", "제과기능사", "제빵기능사 준비 중", "한식조리기능사", "컴퓨터활용능력 2급", "식품가공기능사 준비 중"],
+  실습: ["호텔 객실·프런트 실습", "카페 음료 실습", "제과제빵 실습", "조리 실습에서 위생 담당", "식품 분석 실험", "한방 원료 실습"],
+  동아리: ["제빵 동아리", "바리스타 동아리", "방송반", "봉사 동아리", "외국어 회화 동아리", "과학 실험 동아리"],
+  아르바이트: ["카페 아르바이트", "식당 서빙", "편의점 주말 근무", "빵집 아르바이트", "행사장 안내 아르바이트"],
+  봉사: ["교내 환경봉사부", "요양원 봉사", "학교 행사 안내 도우미", "지역 축제 봉사", "급식 도우미"],
+  대회: ["조주 대회 참가", "교내 기능 경진대회", "제과제빵 대회 참가", "학교 발표 대회", "공모전 참가"],
+};
+const QS = [
+  "팀에서 어떤 일을 하나요? 하루 일과를 알려 주세요.",
+  "일하면서 보람을 느낀 순간은 언제인가요?",
+  "일하면서 가장 힘든 점은 무엇인가요?",
+  "이 직무를 하려면 어떤 준비가 가장 필요한가요?",
+  "고등학교 때 수업이나 활동 중 지금 일에 가장 도움이 된 것은?",
+  "이 직무의 매력은 무엇인가요?",
+  "이 일에 필요한 역량은 무엇이라고 생각하나요?",
+  "AI 때문에 이 직무에서 달라진 일이 있나요?",
+];
+
+let st = { pins: [], sid: "", fields: [], mode: "none", exp: {}, qs: [0, 1, 3] };
+try { st = Object.assign(st, JSON.parse(localStorage.getItem("jaJikmu") || "{}")); } catch (e) {}
+let TEXT_IDS = ["iSchool", "iMajor", "iJob", "iPick", "iBiz", "iCert", "iChecked", "iNick"];
+const save = () => {
+  const t = {}; TEXT_IDS.forEach((id) => { if ($(id)) t[id] = $(id).value; });
+  try { localStorage.setItem("jaJikmu", JSON.stringify(Object.assign({}, st, { t }))); } catch (e) {}
+};
+TEXT_IDS.forEach((id) => { if (st.t && st.t[id] != null && $(id)) $(id).value = st.t[id]; });
+
+const cur = () => SCHOOLS.find((s) => s.id === st.sid);
+const v = (id) => $(id).value.trim();
+const school = () => { const s = cur(); if (s && s.id === "open") return ""; return s && s.id !== "etc" ? s.school : v("iSchool"); };
+const major = () => { const s = cur(); if (s && s.id === "open") return ""; return s && s.id !== "etc" ? s.major : v("iMajor"); };
+
+/* {v, label}: 값이 있으면 빨간 글씨, 없으면 노란 [칸] */
+const F = (val, label) => ({ v: val, label });
+const build = (parts, html) => parts.map((p) => {
+  if (typeof p === "string") return html ? esc(p) : p;
+  if (p.v) return html ? '<span class="filled">' + esc(p.v) + "</span>" : p.v;
+  return html ? '<span class="fill">[' + esc(p.label) + "]</span>" : "[" + p.label + "]";
+}).join("");
+const fieldsList = () => st.fields.length ? st.fields.map((f) => "'" + f + "'").join(", ") : "";
+const expLine = () => {
+  const arr = EXPS.filter((k) => st.exp[k] !== undefined).map((k) => k + (st.exp[k] ? "(" + st.exp[k] + ")" : ""));
+  return arr.length ? arr.join(", ") : "";
+};
+const me = () => st.sid === "open" ? ["특성화고 2학년"] : [F(school(), "학교"), " ", F(major(), "학과"), " 2학년"];
+const openLine = () => st.sid === "open" ? ["지금 다니는 학과와 상관없이, 다른 분야의 일도 열어 두고 찾아보고 싶어.\n"] : [];
+
+const expOr = (exp) => exp ? ["내 경험은 ", F(exp, ""), "이야.\n"] : ["내 경험은 아직 잘 모르겠어. 근거를 찾을 때 필요하면 나에게 먼저 한 번에 하나씩 물어봐 줘.\n"];
+const ALL_NCS = (() => { const set = new Set(); Object.values(DETAIL).forEach((l) => l.forEach((d) => set.add(d[0]))); Object.values(NCS).forEach((l) => l.forEach(([, s]) => s.split(", ").forEach((x) => { if (!x.endsWith("등")) set.add(x); }))); return set; })();
+const ncsRef = () => {
+  const s = cur(), parts = [];
+  if (st.mode === "job") { const known = jobList().filter((x) => ALL_NCS.has(x)); if (known.length) parts.push("내가 고른 직무 중 NCS 세분류 이름: " + known.join(", ")); }
+  if (s && s.fields.length) {
+    const fs = st.mode === "job" ? [] : st.fields.filter((f) => DETAIL[f]);
+    const use = fs.length ? fs : s.fields.map((x) => x.f);
+    parts.push(use.map((f) => f + ": " + (DETAIL[f] || []).map((d) => d[0]).join(", ")).join(" / "));
+  }
+  if (st.sid === "open" || st.sid === "etc") {
+    const big = st.fields.filter((f) => NCS[f]);
+    if (big.length) parts.push(big.map((f) => f + ": " + NCS[f].map(([, l]) => l.split(", ").filter((x) => !x.endsWith("등")).join(", ")).join(", ")).join(" / "));
+  }
+  return parts.join("\n");
+};
+const ncsLine = () => ncsRef() ? ["\n\n[참고: " + (cur() && cur().fields.length ? "우리 학과 직무 지도의" : "내가 고른 분야의") + " NCS 직무 이름]\n", F(ncsRef(), ""), "\n'NCS 직무 이름' 칸은 이 목록에 있는 이름 하나를 글자 그대로 골라 써 줘. 글자를 바꾸거나 합치지 마. 목록에 맞는 게 없으면 지어내지 말고 \"확인 필요\"라고 써 줘."] : ["\n'NCS 직무 이름' 칸은 확실한 이름만 쓰고, 모르면 \"확인 필요\"라고 써 줘."];
+const P3 = () => {
+  const exp = expLine();
+  if (st.mode === "field") return ["나는 ", ...me(), "이야.\n", ...openLine(), F(fieldsList(), "분야"), " 분야에 가고 싶은데, 그 안에 어떤 직무가 있는지 잘 몰라.\n",
+    exp ? ["내 경험: ", F(exp, ""), "\n"] : [],
+    "그 분야에서 고졸로 지원할 수 있는 직무 5개를 표로 정리해 줘.\n표: 직무 이름 / NCS 직무 이름 / 하루 일과 2줄 / 필수 자격증(없으면 \"없음\") / 추천 자격증(있으면 좋은 것) / 이 직무가 있는 회사 종류\n그다음 나에게 맞는 직무를 고르도록 질문을 한 번에 하나씩, 3개만 해 줘.\n내가 답하기 전에는 다음 질문으로 넘어가지 마.\n마지막에 내 대답을 근거로 직무 1개를 추천하고, 이유를 2줄로 써 줘.\n확실하지 않은 내용은 지어내지 말고 \"확인 필요\"라고 써 줘.", ...ncsLine()].flat();
+  if (st.mode === "job" && jobList().length > 1) return ["나는 ", ...me(), "이고, 아래 직무들 사이에서 고민하고 있어: ", F(jobList().map((x) => "'" + x + "'").join(", "), "관심 직무"), "\n", ...expOr(exp), "이 직무들을 비교하는 표를 만들어 줘.\n표: 직무 이름 / NCS 직무 이름 / 하루 일과 2줄 / 나와 맞는 근거(내 경험에서) / 앞으로 더 준비할 것 / 필수 자격증(없으면 \"없음\") / 추천 자격증(있으면 좋은 것)\n표 다음에 나에게 질문을 한 번에 하나씩, 2개만 해 줘. 내가 답하기 전에는 다음 질문으로 넘어가지 마.\n마지막에 내 대답을 근거로 직무 1개를 추천하고, 이유를 2줄로 써 줘.\n자격증 이름은 정확한 이름만 쓰고, 확실하지 않으면 지어내지 말고 \"확인 필요\"라고 써 줘.", ...ncsLine()];
+  if (st.mode === "job") return ["나는 ", ...me(), "이고, '", F(v("iJob"), "관심 직무"), "' 직무에 관심이 있어.\n", ...expOr(exp), "이 직무의 NCS 직무 이름을 알려 주고, 이 직무와 내가 맞는 근거 3개와 앞으로 더 준비할 것 3개를 표로 정리해 줘.\n자격증은 필수 자격증(없으면 \"없음\")과 추천 자격증(있으면 좋은 것)을 나눠서 알려 줘.\n그리고 이 직무의 하루 일과를 고등학생이 이해할 수 있게 5줄로 알려 줘.\n자격증 이름은 정확한 이름만 쓰고, 확실하지 않으면 지어내지 말고 \"확인 필요\"라고 써 줘.", ...ncsLine()];
+  return ["너는 특성화고 학생의 진로를 돕는 상담 선생님이야.\n나는 ", ...me(), "이고, ", ...openLine(), ...(st.fields.length ? ["끌리는 분야는 ", F(fieldsList(), ""), " 쪽이야.\n"] : [st.sid === "open" ? "아직 끌리는 분야도 없어. 내 생활과 좋아하는 것을 바탕으로 넓게 물어봐 줘.\n" : "아직 끌리는 분야도 없어. 내 전공과 생활을 바탕으로 넓게 물어봐 줘.\n"]),
+    exp ? ["내 경험: ", F(exp, ""), "\n"] : [],
+    "나에게 맞는 직무를 찾도록 질문을 한 번에 하나씩, 5개만 해 줘.\n(좋아하는 것, 잘했던 경험, 혼자/함께 일하기, 사람·물건·데이터 중 편한 것, 일하고 싶은 장소)\n내가 답하기 전에는 다음 질문으로 넘어가지 마.\n질문이 끝나면 고졸로 지원할 수 있는 직무 3개를 표로 추천해 줘.", ...(cur() && cur().fields.length ? [" 3개 중 1개는 우리 학과 직무 지도에는 없지만 내 대답과 잘 맞는 직무로 골라 주고, 표에 \"학과 밖 추천\"이라고 표시해 줘."] : []), "\n표: 직무 이름 / NCS 직무 이름 / 하루 일과 2줄 / 내 대답 중 근거 / 필수 자격증(없으면 \"없음\") / 추천 자격증(있으면 좋은 것) / 이 직무가 있는 회사 종류\n확실하지 않은 내용은 지어내지 말고 \"확인 필요\"라고 써 줘.", ...ncsLine()].flat();
+};
+const pickJob = () => v("iPick") || (st.mode === "job" ? v("iJob") : "");
+const P4 = () => ["너는 ", F(v("iBiz"), "회사 종류"), "에서 '", F(pickJob(), "직무"), "' 일을 하는 특성화고 졸업 3년차 선배야.\n나는 이 직무를 알아보는 고등학생이고, 너를 인터뷰할 거야.\n내 질문에 실제 하루처럼 구체적으로, 3~4문장으로 답해 줘. 한 번에 질문 하나씩만 답해 줘.\n이건 연습용 가상 인터뷰야. 자격증·월급·채용 조건처럼 사실 확인이 필요한 내용은 끝에 \"(확인 필요)\"를 붙여 줘.\n\n내가 물어볼 질문:\n",
+  F(st.qs.map((i, n) => (n + 1) + ". " + QS[i]).join("\n"), "질문 3개 고르기"), "\n\n1번 질문부터 답해 줘."];
+const P5 = () => ["방금 이야기한 '", F(pickJob(), "직무"), "' 직무에서 내가 꼭 확인해야 하는 것(자격증 이름, 응시 자격, 채용 조건, 하는 일)을 목록으로 뽑아 줘.\n각각 어느 공식 사이트(큐넷, 고용24, NCS 등)에서 확인하면 되는지도 알려 줘.\n확인할 수 없는 내용은 지어내지 말고 \"확인 필요\"로 남겨 줘."];
+const CARD = () => [
+  ["학교·학과", [school(), major()].filter(Boolean).join(" ")],
+  ["끌리는 분야", st.fields.join(", ")],
+  ["고른 직무", pickJob()],
+  ["회사 종류", v("iBiz")],
+  ["필요한 자격증", v("iCert") ? v("iCert") + " (" + $("iChecked").value + ")" : ""],
+];
+
+const toggle = (el, on) => el.setAttribute("aria-pressed", on ? "true" : "false");
+const setPrompt = (id, parts) => {
+  const el = $(id), plain = build(parts, false), changed = el.dataset.plain !== undefined && el.dataset.plain !== plain;
+  el.innerHTML = build(parts, true); el.dataset.plain = plain;
+  if (changed) { const box = el.closest(".prompt"); box.classList.remove("flash"); void box.offsetWidth; box.classList.add("flash"); }
+};
+const JA = window.JA = { setPrompt, st, F, build, esc, $, v, cur, school, major, pickJob: () => pickJob(), expLine: () => expLine(), SCHOOLS, staticHooks: [], promptHooks: [],
+  addText: (ids) => ids.forEach((id) => { TEXT_IDS.push(id); if (st.t && st.t[id] != null && $(id)) $(id).value = st.t[id]; }),
+  rerender: () => renderStatic(), refresh: () => renderPrompts() };
+function renderStatic() {
+  const schoolHtml = SCHOOLS.map((s) => '<button class="tab" type="button" data-sid="' + s.id + '" aria-selected="' + (s.id === st.sid) + '">' + esc(s.id === "etc" ? "다른 학교 (직접 입력)" : s.id === "open" ? "🌏 학과와 상관없이 찾아볼래요" : s.school + " · " + s.major) + "</button>").join("");
+  document.querySelectorAll("[data-schooltabs]").forEach((el) => { el.innerHTML = schoolHtml; });
+  $("customSchool").hidden = st.sid !== "etc";
+  const s = cur();
+  const list = s && s.fields.length ? s.fields : BIG.map((f) => ({ f, j: NCS[f].map((x) => x[0]).join(" · ") }));
+  const extra = st.fields.filter((f) => !list.some((x) => x.f === f)).map((f) => ({ f, j: "직무분류표에서 추가한 분야" }));
+  $("fieldGrid").innerHTML = s ? list.concat(extra).map((x) => '<button class="cbtn" type="button" data-field="' + esc(x.f) + '" aria-pressed="' + st.fields.includes(x.f) + '"><h3>' + esc(x.f) + '</h3><span class="meta">' + esc(x.j) + "</span></button>").join("") : '<p class="note">0단계에서 학교를 먼저 골라 주세요.</p>';
+  $("mapSrc").textContent = s && s.fields.length ? "칸 아래 작은 글씨는 NCS 세분류 이름이에요(고용노동부 고시 제2026-19호). 실제 회사 공고의 직무 이름은 다를 수 있어요." : "";
+  $("bigGrid").innerHTML = BIG.map((f) => '<button class="tab" type="button" data-big="' + esc(f) + '" aria-selected="' + st.fields.includes(f) + '">' + esc(f) + "</button>").join("");
+  $("modeGrid").innerHTML = MODES.map((m) => '<button class="cbtn" type="button" data-mode="' + m.id + '" aria-pressed="' + (st.mode === m.id) + '"><h3>' + m.t + '</h3><span class="meta">' + m.m + "</span></button>").join("");
+  $("jobPick").hidden = st.mode !== "job";
+  $("fieldPick").hidden = st.mode === "job";
+  $("fieldTitle").textContent = st.mode === "field" ? "가고 싶은 분야 고르기" : "끌리는 분야 (있으면 2개까지, 없으면 건너뛰어도 돼요)";
+  $("expTabs").innerHTML = EXPS.map((k) => '<button class="tab" type="button" data-exp="' + k + '" aria-selected="' + (st.exp[k] !== undefined) + '">' + k + "</button>").join("");
+  $("expInputs").innerHTML = EXPS.filter((k) => st.exp[k] !== undefined).map((k) => '<div class="expbox"><label class="field">' + k + ' (한 줄)<input data-expin="' + k + '" value="' + esc(st.exp[k]) + '" placeholder="예시를 누르거나 직접 써요"></label><div class="exchips">' + EX_CHIPS[k].map((x) => '<button class="exchip" type="button" data-exfill="' + k + "|" + esc(x) + '">' + esc(x) + "</button>").join("") + "</div></div>").join("");
+  $("qGrid").innerHTML = QS.map((q, i) => '<button class="cbtn" type="button" data-q="' + i + '" aria-pressed="' + st.qs.includes(i) + '"><span class="meta">' + (st.qs.includes(i) ? "✔ " + (st.qs.indexOf(i) + 1) + "번 질문" : "질문 고르기") + "</span><h3>" + esc(q) + "</h3></button>").join("");
+  renderExplore();
+  JA.staticHooks.forEach((f) => f());
+  renderPrompts();
+}
+const jobList = () => v("iJob").split(/\s*,\s*/).filter(Boolean);
+const pinBtn = (n) => '<button class="pin' + (st.pins.includes(n) ? " on" : "") + '" type="button" data-pin="' + esc(n) + '" aria-pressed="' + st.pins.includes(n) + '" title="관심 직무로 담기">📌</button>';
+function renderPins() {
+  $("pinBox").innerHTML = st.pins.length ? st.pins.map((n) => '<span class="pinned">📌 ' + esc(n) + ' <button type="button" data-unpin="' + esc(n) + '" aria-label="빼기">×</button></span>').join("") : '<span class="note">아직 없어요. 마음에 드는 직무의 📌를 눌러요.</span>';
+  $("pinPick").innerHTML = st.pins.length ? '<p class="note">2단계에서 📌한 직무예요. 누르면 아래 칸에 들어가요. 고민 중이면 3개까지 넣어 비교할 수 있어요.</p><div class="tabs">' + st.pins.map((n) => '<button class="tab" type="button" data-usepin="' + esc(n) + '" aria-selected="' + jobList().includes(n) + '">📌 ' + esc(n) + "</button>").join("") + "</div>" : '<p class="note">2단계 살펴보기에서 📌한 직무가 있으면 여기에 버튼으로 나와요.</p>';
+}
+function renderExplore() {
+  const ls = st.lookSid || (st.sid && st.sid !== "etc" && st.sid !== "open" ? st.sid : "");
+  const s = SCHOOLS.find((x) => x.id === ls);
+  const own = s ? s.fields.map((x) => x.f) : [];
+  if (!st.look || !(own.includes(st.look) || BIG.includes(st.look))) st.look = own[0] || BIG[0];
+  $("lookSchools").innerHTML = SCHOOLS.filter((x) => x.id !== "etc" && x.id !== "open").map((x) => '<button class="tab" type="button" data-looksid="' + x.id + '" aria-selected="' + (x.id === ls) + '">' + esc(x.school + " · " + x.major) + "</button>").join("");
+  $("lookOwn").innerHTML = own.length ? own.map((f) => '<button class="cbtn" type="button" data-look="' + esc(f) + '" aria-pressed="' + (st.look === f) + '"><h3>' + esc(f) + '</h3><span class="meta">세부 직무 ' + (DETAIL[f] || []).length + "개</span></button>").join("") : '<p class="note">위에서 학교를 누르면 그 학과의 분야가 나와요.</p>';
+  $("lookBig").innerHTML = BIG.map((f) => '<button class="tab" type="button" data-look="' + esc(f) + '" aria-selected="' + (st.look === f) + '">' + esc(f) + "</button>").join("");
+  const d = DETAIL[st.look];
+  $("lookDetail").innerHTML = '<h4>' + esc(st.look) + ' <span class="note">' + (d ? "세부 직무 " + d.length + "개 · 이름은 NCS 세분류" : "NCS 대분류 · 중분류별 세분류(직무)") + "</span></h4>" +
+    (d ? '<div class="jobs">' + d.map(([n, t]) => '<div class="job"><div><b>' + esc(n) + "</b><span>" + esc(t) + '</span></div>' + pinBtn(n) + "</div>").join("") + "</div>"
+       : NCS[st.look].map(([m, list]) => '<div class="ncsgrp"><b>' + esc(m) + '</b><div class="chips">' + list.split(", ").map((x) => x.endsWith("등") ? "<span>" + esc(x) + "</span>" : '<span class="pinchip">' + esc(x) + pinBtn(x) + "</span>").join("") + "</div></div>").join("")) +
+    '<p class="note">👀 살펴보기만 해요. 마음에 드는 직무는 📌를 눌러 담아 두세요.</p>';
+  renderPins();
+}
+function renderPrompts() {
+  const s = cur();
+  $("curBox").innerHTML = "🏫 <b>" + esc(s ? (s.id === "etc" ? (school() + " " + major()).trim() || "직접 입력" : s.id === "open" ? "학과와 상관없이 찾기" : s.school + " " + s.major) : "학교를 골라 주세요") + "</b> · 분야: <b>" + esc(st.fields.join(", ") || "아직 없음") + "</b> · 고른 직무: <b>" + esc(pickJob() || "아직 없음") + "</b>";
+  $("pTitle").textContent = "AI 직무 상담 · " + MODES.find((m) => m.id === st.mode).t;
+  [["p3", P3], ["p4", P4], ["p5", P5]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
+  const card = CARD();
+  $("jcard").innerHTML = "<h4>나의 직무 카드</h4>" + card.map(([k, val]) => '<div class="row"><span>' + esc(k) + "</span><b>" + (val ? esc(val) : '<i class="fill">비어 있음</i>') + "</b></div>").join("");
+  const txt = "[나의 직무 카드]\n" + card.map(([k, val]) => "- " + k + ": " + (val || "")).join("\n");
+  $("p6").textContent = txt; $("p6").dataset.plain = txt;
+  JA.setPrompt("p7", ["지금까지 우리가 나눈 직무 상담 대화를 정리해서 '나의 직무 후보 카드'를 한 장짜리 웹페이지로 만들어 줘.\n\n[카드에 넣을 것]\n- 맨 위: 닉네임 '", F(v("iNick"), "닉네임"), "'", ...(st.sid === "open" ? [" (학과와 상관없이 찾은 직무)"] : ["과 학과 ", F(major(), "학과")]), "\n- 대화에서 네가 추천했거나 우리가 이야기한 직무를 최대 3개, 직무마다 카드 1장씩 나란히. 카드마다:\n  · 직무 이름과 NCS 직무 이름 (대화의 표에 쓴 이름을 글자 그대로. 없으면 \"확인 필요\")\n  · 하는 일 (하루 일과 2줄)\n  · 이 직무가 있는 회사 종류\n  · 나와 맞는 근거: 대화에서 내가 한 말로\n  · 자격증: 필수(없으면 \"없음\") / 추천(있으면 좋은 것 1~2개, 확실하지 않으면 \"확인 필요\")\n  · 직접 확인해 볼 방법 1가지: 물어보기·보기·해 보기 중 하나\n- 대화에서 내가 마음에 든다고 한 직무가 있으면 그 카드에만 ⭐를 붙여 줘. 없으면 붙이지 마.\n- '학과 밖 추천'이었던 직무는 카드에 \"🌱 학과 밖 추천\"이라고 표시해 줘.\n\n[규칙]\n- 나에게 다시 묻지 말고 바로 만들어 줘.\n- 내가 말하지 않은 경험, 숫자, 자격증은 지어내지 마.\n- 직무마다 어울리는 색과 아이콘을 쓰고, 휴대폰에서도 잘 보이게 해 줘.\n- 학교 이름, 실명, 연락처는 넣지 마."]);
+  JA.promptHooks.forEach((f) => f());
+  save();
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.sid) { if (st.sid !== b.dataset.sid) st.fields = []; st.sid = b.dataset.sid; renderStatic(); return; }
+  const f = b.dataset.field || b.dataset.big;
+  if (f) {
+    if (st.fields.includes(f)) st.fields = st.fields.filter((x) => x !== f);
+    else { st.fields.push(f); if (st.fields.length > 2) st.fields.shift(); }
+    renderStatic(); return;
+  }
+  if (b.dataset.pin) { const n = b.dataset.pin; st.pins = st.pins.includes(n) ? st.pins.filter((x) => x !== n) : st.pins.concat(n); renderExplore(); save(); return; }
+  if (b.dataset.unpin) { st.pins = st.pins.filter((x) => x !== b.dataset.unpin); renderExplore(); save(); return; }
+  if (b.dataset.usepin) {
+    const n = b.dataset.usepin; let list = jobList();
+    list = list.includes(n) ? list.filter((x) => x !== n) : list.concat(n).slice(-3);
+    $("iJob").value = list.join(", "); renderPins(); renderPrompts(); return;
+  }
+  if (b.dataset.looksid) { st.lookSid = b.dataset.looksid; st.look = ""; renderExplore(); save(); return; }
+  if (b.dataset.look) { st.look = b.dataset.look; renderExplore(); save(); return; }
+  if (b.dataset.mode) { st.mode = b.dataset.mode; renderStatic(); return; }
+  if (b.dataset.exfill) { const [k, x] = b.dataset.exfill.split("|"); st.exp[k] = st.exp[k] && !st.exp[k].includes(x) ? st.exp[k] + ", " + x : x; renderStatic(); return; }
+  if (b.dataset.exp) { const k = b.dataset.exp; if (st.exp[k] !== undefined) delete st.exp[k]; else st.exp[k] = ""; renderStatic(); return; }
+  if (b.dataset.q) {
+    const i = +b.dataset.q;
+    if (st.qs.includes(i)) st.qs = st.qs.filter((x) => x !== i); else { st.qs.push(i); if (st.qs.length > 3) st.qs.shift(); }
+    renderStatic(); return;
+  }
+  if (b.dataset.copy) {
+    const pre = $(b.dataset.copy), text = pre.dataset.plain || pre.textContent;
+    const orig = b.dataset.orig || (b.dataset.orig = b.textContent);
+    const ok = () => { b.textContent = "복사됨 ✓"; b.classList.add("done"); setTimeout(() => { b.textContent = orig; b.classList.remove("done"); }, 1600); };
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Ctrl+C 를 누르세요"; };
+    try { navigator.clipboard.writeText(text).then(ok, fallback); } catch (err) { fallback(); }
+    return;
+  }
+  if (b.classList.contains("donebtn")) { b.closest(".stepcard").classList.toggle("done"); return; }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.id === "iJob") renderPins();
+  if (e.target.dataset.expin) st.exp[e.target.dataset.expin] = e.target.value;
+  renderPrompts();
+});
+document.addEventListener("change", renderPrompts);
+
+renderStatic();
+}
+
+{
+const { st, F, build, esc, $, v } = window.JA;
+const JA = window.JA;
+const CERTS = {
+  gj: ["조주기능사", "컴퓨터활용능력 2급", "제과기능사", "바리스타 (민간자격)"],
+  sw: ["제과기능사", "제빵기능사", "한식조리기능사", "식품가공기능사"],
+  hb: ["식품가공기능사", "맞춤형화장품조제관리사", "컴퓨터활용능력 2급"],
+  etc: ["컴퓨터활용능력 2급"],
+  open: ["컴퓨터활용능력 2급"],
+};
+const EX = {
+  gj: { job: "객실관리 (호텔 프런트)", biz: "호텔" },
+  sw: { job: "식품품질관리", biz: "식품 공장" },
+  hb: { job: "화장품품질관리", biz: "화장품 회사" },
+  etc: { job: "사무행정", biz: "중소·중견기업 사무실" },
+  open: { job: "사무행정", biz: "중소·중견기업 사무실" },
+};
+const PLANS = ["바로 취업", "취업 후 진학", "진학", "아직 모름"];
+const SAMPLES = {"gj": [{"name": "이랜드파크 서비스인턴 (켄싱턴호텔 등)", "job": "서비스인턴 (객실·F&B)", "ad": {"w": "호텔 프런트 체크인·체크아웃 안내, 객실 관리 지원, 레스토랑 주문·서빙과 고객 응대", "q": "고등학교 졸업(예정)자, 근무지에서 근무 가능한 사람", "p": "서비스 관련 자격증, 외국어 가능자, 서비스 아르바이트 경험"}, "qs": [["지금까지 경험한 가장 큰 실패는 무엇이었고, 실패를 통해 배운 것은 무엇입니까?", 500], ["본인의 서비스로 상대방을 만족시킨 경험을 적어주십시오. (아르바이트, 봉사활동을 포함한 일상의 작은 사례도 가능)", 500], ["지원동기와 입사 후 포부를 적어 주십시오.", 500]]}, {"name": "롯데리조트 L-CREW (체험형 인턴)", "job": "객실 프런트·워터파크 프런트", "ad": {"w": "리조트 객실 프런트와 워터파크 프런트에서 고객 안내, 예약 확인, 문의 응대", "q": "학력 무관, 정해진 기간 동안 근무 가능한 사람", "p": "외국어 가능자, 고객 응대 경험"}, "qs": [["자신의 성장배경 및 지원동기에 대해 서술하시오.", 500], ["사회활동 경험과 특기(어학 등)에 대해 서술하시오.", 500], ["롯데호텔의 호텔리어가 되기 위해 특별히 준비한 내용을 서술하시오.", 500]]}, {"name": "호텔신라 TR부문 4급 (형식 참고)", "job": "TR부문 4급", "ad": {"w": "호텔 영업장 고객 서비스와 운영 지원", "q": "고등학교 졸업(예정)자", "p": "서비스 관련 자격증, 외국어 가능자"}, "qs": [["자기소개", 400], ["장점", 200], ["보완점", 200], ["지원동기 및 포부", 500]]}], "sw": [{"name": "이랜드파크 서비스인턴 (F&B·조리)", "job": "서비스인턴 (F&B·조리)", "ad": {"w": "레스토랑 음식 조리 보조, 재료 손질, 주문·서빙과 매장 위생 관리", "q": "고등학교 졸업(예정)자", "p": "조리·제과제빵 자격증, 음식점 아르바이트 경험"}, "qs": [["지금까지 경험한 가장 큰 실패는 무엇이었고, 실패를 통해 배운 것은 무엇입니까?", 500], ["본인의 서비스로 상대방을 만족시킨 경험을 적어주십시오. (아르바이트, 봉사활동을 포함한 일상의 작은 사례도 가능)", 500], ["지원동기와 입사 후 포부를 적어 주십시오.", 500]]}, {"name": "CJ제일제당 생산기술직", "job": "생산기술직", "ad": {"w": "식품 생산 설비 운전, 생산 공정 관리, 품질 검사와 설비 점검 지원", "q": "고등학교 졸업(예정)자, 교대 근무 가능한 사람", "p": "식품·기계·전기 관련 자격증"}, "qs": [["지원 직무를 잘 수행할 수 있다고 생각하는 이유와 해당 직무를 통해 이루고 싶은 비전", 500], ["살아오면서 갈등관계라 할 수 있는 경험과 해결 방법 (행동 중심)", 500], ["본인 성격의 장점과 단점, 단점을 보완하기 위한 노력", 500], ["가장 도전적이었던 시도와 그 과정을 통해 배운 점", 500]]}], "hb": [{"name": "KT&G 생산직 (KGC인삼공사 모회사)", "job": "생산직", "ad": {"w": "제품 생산 설비 운전, 포장 공정 관리, 품질 확인", "q": "고등학교 졸업(예정)자, 교대 근무 가능한 사람", "p": "기계·전기·식품 관련 자격증"}, "qs": [["KT&G와 지원 분야에 무엇을 기여할 수 있는지, 직무 관련 역량과 경험을 중심으로 구체적으로 기술", 1000]]}, {"name": "aT 한국농수산식품유통공사", "job": "공고 확인", "ad": {"job": "유통 지원", "w": "농수산식품 유통 지원, 수출·물류 업무 보조, 고객 상담", "q": "고등학교 졸업(예정)자", "p": "관련 자격증, 컴퓨터 활용 능력"}, "qs": [["aT의 인재상 중 본인에게 가장 해당하는 것과 해당하지 않는 것, 그 사유", 500], ["공사 주요 사업 중 본인의 직무역량을 가장 잘 발휘할 수 있는 사업과 전문성 활용 방안", 500], ["공사의 핵심 고객을 특정하고, 불만 상황을 가정한 본인만의 소통 전략", 500], ["본인에게 맞지 않는 역할을 맡게 되었던 경험", 500]]}], "etc": [{"name": "이랜드파크 서비스인턴 (켄싱턴호텔 등)", "job": "서비스인턴 (객실·F&B)", "ad": {"w": "호텔 프런트 체크인·체크아웃 안내, 객실 관리 지원, 레스토랑 주문·서빙과 고객 응대", "q": "고등학교 졸업(예정)자, 근무지에서 근무 가능한 사람", "p": "서비스 관련 자격증, 외국어 가능자, 서비스 아르바이트 경험"}, "qs": [["지금까지 경험한 가장 큰 실패는 무엇이었고, 실패를 통해 배운 것은 무엇입니까?", 500], ["본인의 서비스로 상대방을 만족시킨 경험을 적어주십시오. (아르바이트, 봉사활동을 포함한 일상의 작은 사례도 가능)", 500], ["지원동기와 입사 후 포부를 적어 주십시오.", 500]]}, {"name": "CJ제일제당 생산기술직", "job": "생산기술직", "ad": {"w": "식품 생산 설비 운전, 생산 공정 관리, 품질 검사와 설비 점검 지원", "q": "고등학교 졸업(예정)자, 교대 근무 가능한 사람", "p": "식품·기계·전기 관련 자격증"}, "qs": [["지원 직무를 잘 수행할 수 있다고 생각하는 이유와 해당 직무를 통해 이루고 싶은 비전", 500], ["살아오면서 갈등관계라 할 수 있는 경험과 해결 방법 (행동 중심)", 500], ["본인 성격의 장점과 단점, 단점을 보완하기 위한 노력", 500], ["가장 도전적이었던 시도와 그 과정을 통해 배운 점", 500]]}, {"name": "aT 한국농수산식품유통공사", "job": "공고 확인", "ad": {"job": "유통 지원", "w": "농수산식품 유통 지원, 수출·물류 업무 보조, 고객 상담", "q": "고등학교 졸업(예정)자", "p": "관련 자격증, 컴퓨터 활용 능력"}, "qs": [["aT의 인재상 중 본인에게 가장 해당하는 것과 해당하지 않는 것, 그 사유", 500], ["공사 주요 사업 중 본인의 직무역량을 가장 잘 발휘할 수 있는 사업과 전문성 활용 방안", 500], ["공사의 핵심 고객을 특정하고, 불만 상황을 가정한 본인만의 소통 전략", 500], ["본인에게 맞지 않는 역할을 맡게 되었던 경험", 500]]}]};
+const AD_MODES = [
+  { id: "sample", t: "연습용 예시 공고", m: "우리 학과 선배들이 지원한 회사 공고를 요약한 예시" },
+  { id: "paste", t: "내가 찾은 공고", m: "고용24·학교에서 찾은 공고를 붙여 넣기" },
+  { id: "major", t: "진학: 희망 학과 알아보기", m: "공고 대신 가고 싶은 학과를 AI와 읽어요" },
+];
+st.plan = st.plan || "바로 취업";
+st.certs = st.certs || {};
+st.adMode = st.adMode || "sample";
+st.adIdx = st.adIdx || 0;
+JA.addText(["cJob", "cBiz", "cMajor", "cOther", "cNeed", "cAdCo", "cAdJob", "cAdText", "cTodo1", "cTodo2", "cTodo3"]);
+
+const sid = () => (st.sid || "etc");
+const job = () => v("cJob") || JA.pickJob();
+const biz = () => v("cBiz") || v("iBiz");
+const samples = () => SAMPLES[sid()] || SAMPLES.etc;
+const certList = (s) => Object.keys(st.certs).filter((k) => st.certs[k] === s);
+const haveLine = () => {
+  const h = certList("있음"), p = certList("준비 중"), o = v("cOther");
+  const parts = [];
+  if (h.length) parts.push("있음 - " + h.join(", "));
+  if (p.length) parts.push("준비 중 - " + p.join(", "));
+  if (o) parts.push(o);
+  return parts.join(" / ");
+};
+JA.ad = () => {
+  if (st.adMode === "paste") return { company: v("cAdCo"), job: v("cAdJob"), text: v("cAdText") };
+  if (st.adMode === "major") return { company: "", job: "", text: "", major: v("cMajor") };
+  const s = samples()[st.adIdx] || samples()[0];
+  return { company: s.name, job: s.job, w: s.ad.w, q: s.ad.q, p: s.ad.p, qs: s.qs,
+    text: "회사: " + s.name + "\n직무: " + s.job + "\n하는 일: " + s.ad.w + "\n지원 자격: " + s.ad.q + "\n우대 사항: " + s.ad.p + "\n(수업 연습용으로 요약한 예시 공고)" };
+};
+JA.certJob = job; JA.certBiz = biz; JA.haveLine = haveLine;
+
+const me = () => st.sid === "open" ? ["특성화고 2학년"] : [F(JA.school(), "학교"), " ", F(JA.major(), "학과"), " 2학년"];
+const PC2 = () => {
+  const goal = st.plan === "진학"
+    ? ["졸업 후 진학 계획이고, 가고 싶은 학과는 '", F(v("cMajor"), "희망 학과"), "'야. 나중에는 '", F(job(), "관심 직무"), "' 쪽 일을 하고 싶어.\n"]
+    : ["졸업 후 ", F(st.plan, "계획"), " 계획이야.\n관심 직무는 '", F(job(), "관심 직무"), "'이고, ", F(biz(), "회사 종류"), "에서 일하고 싶어.\n"];
+  return ["너는 특성화고 학생의 취업을 돕는 선생님이야.\n나는 ", ...me(), "이고, ", ...goal,
+    "내 자격증: ", F(haveLine(), "있는 자격증·준비 중인 자격증 (없으면 '아직 없음')"), "\n\n",
+    st.plan === "진학" ? "그 학과 공부와 이어지고 이 직무에도 도움이 되는 자격증을 표로 정리해 줘.\n" : "이 직무에 필요한 자격증을 표로 정리해 줘.\n",
+    "표: 자격증 이름 / 중요도(필수·우대·있으면 좋음) / 종류(국가기술자격·국가전문자격·민간자격) / 시행 기관 / 고등학생 응시 가능 여부 / 내 상태(있음·준비 중·없음)\n\n규칙:\n- 자격증 이름과 시행 기관은 정확한 공식 이름만 써. 확실하지 않으면 지어내지 말고 \"확인 필요\"라고 써.\n- 개수를 늘리지 말고, 이 직무에 가장 중요한 자격증 2~3개에만 ★를 붙여 줘.\n- 마지막에 내가 앞으로 6개월 동안 할 일 3가지를 순서대로 알려 줘."];
+};
+const PC4 = () => {
+  if (st.adMode === "major") return ["나는 ", ...me(), "이고, 졸업 후 '", F(v("cMajor"), "희망 학과"), "'에 진학하고 싶어.\n이 학과를 고등학생이 이해할 수 있는 말로 표로 정리해 줘.\n표: 배우는 과목 예시 / 졸업 후 많이 가는 직무 / 지금 특성화고에서 준비하면 좋은 것 / 내 전공과 이어지는 점\n입시 전형, 모집 인원, 경쟁률처럼 해마다 바뀌는 정보는 지어내지 말고 \"대학 입학처 확인 필요\"라고 써 줘.\n내 준비: ", F(haveLine(), "자격증"), ", 경험 ", F(JA.expLine(), "경험")];
+  const a = JA.ad();
+  return ["아래 채용 공고를 고등학생이 이해할 수 있는 쉬운 말로 표로 정리해 줘.\n표: 회사 / 직무 / 하는 일 / 지원 자격 / 우대 사항 / 전형 순서 / 마감일\n공고에 없는 내용은 지어내지 말고 \"공고에 없음\"이라고 써 줘.\n\n그다음 내 준비와 비교해 줘. 지원 자격과 우대 사항마다 ○(있음) △(준비 중) ×(없음)로 표시하고, 졸업 전까지 채울 수 있는 것 2가지를 알려 줘.\n내 준비: 자격증 ", F(haveLine(), "자격증"), " / 경험 ", F(JA.expLine(), "경험 (1차시에서 고른 것)"), "\n\n[채용 공고]\n", F(a.text, "공고 내용 붙여 넣기")];
+};
+const PC5 = () => ["방금 표로 정리한 내용 중에서, 공고 원문에는 없는데 네가 덧붙이거나 짐작한 내용이 있으면 모두 알려 줘.\n그리고 마감일, 지원 자격, 근무 조건은 공고 원문 문장을 그대로 다시 보여 줘. 원문에 없으면 \"공고에 없음\"이라고 써 줘."];
+const MAP = () => {
+  const a = JA.ad();
+  return [
+    ["관심 직무", job() + (biz() ? " (" + biz() + ")" : "")],
+    ["졸업 후 계획", st.plan + (st.plan === "진학" && v("cMajor") ? " · " + v("cMajor") : "")],
+    ["가진 자격증", certList("있음").join(", ")],
+    ["준비 중", certList("준비 중").join(", ") + (v("cOther") ? (certList("준비 중").length ? " / " : "") + v("cOther") : "")],
+    ["더 필요한 자격증", v("cNeed")],
+    [st.adMode === "major" ? "알아본 학과" : "읽은 공고", st.adMode === "major" ? v("cMajor") : [a.company, a.job].filter(Boolean).join(" · ")],
+    ["할 일 1", v("cTodo1")], ["할 일 2", v("cTodo2")], ["할 일 3", v("cTodo3")],
+  ];
+};
+
+function renderCertStatic() {
+  const list = CERTS[sid()].concat(Object.keys(st.certs).filter((k) => !CERTS[sid()].includes(k)));
+  $("cCerts").innerHTML = list.map((c) => { const s = st.certs[c]; return '<button class="tab cstate ' + (s === "있음" ? "has" : s === "준비 중" ? "prep" : "") + '" type="button" data-cert="' + esc(c) + '">' + esc(c) + (s ? " · " + s : "") + "</button>"; }).join("");
+  $("cPlan").innerHTML = PLANS.map((p) => '<button class="tab" type="button" data-plan="' + p + '" aria-selected="' + (st.plan === p) + '">' + p + "</button>").join("");
+  $("cMajorBox").hidden = !(st.plan === "진학" || st.adMode === "major");
+  $("cMajorPick").hidden = st.adMode !== "major";
+  $("cAdModes").innerHTML = AD_MODES.map((m) => '<button class="cbtn" type="button" data-admode="' + m.id + '" aria-pressed="' + (st.adMode === m.id) + '"><h3>' + m.t + '</h3><span class="meta">' + m.m + "</span></button>").join("");
+  $("cSampleBox").hidden = st.adMode !== "sample";
+  $("cPasteBox").hidden = st.adMode !== "paste";
+  $("cSamples").innerHTML = samples().map((s, i) => '<button class="cbtn" type="button" data-adidx="' + i + '" aria-pressed="' + (st.adIdx === i) + '"><h3>' + esc(s.name) + '</h3><span class="meta">' + esc(s.job) + " · " + esc(s.ad.w) + "</span></button>").join("");
+  const e = EX[sid()];
+  $("cExNote").textContent = "→ " + e.job + " / " + e.biz;
+}
+function renderCertPrompts() {
+  if (!$("cJob").value) $("cJob").placeholder = JA.pickJob() ? JA.pickJob() + " (1차시에서 불러옴)" : "1차시 직무 카드에서 불러와요";
+  $("cBox").innerHTML = "🪪 직무: <b>" + esc(job() || "아직 없음") + "</b> · 계획: <b>" + esc(st.plan) + "</b> · 자격증: <b>" + esc(haveLine() || "아직 없음") + "</b>";
+  [["pc2", PC2], ["pc4", PC4], ["pc5", PC5]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
+  $("pc4Title").firstChild.textContent = st.adMode === "major" ? "희망 학과 알아보기" : "채용 공고 읽기";
+  const map = MAP();
+  $("cMap").innerHTML = "<h4>나의 취업 준비 지도</h4>" + map.map(([k, val]) => '<div class="row"><span>' + esc(k) + "</span><b>" + (val ? esc(val) : '<i class="fill">비어 있음</i>') + "</b></div>").join("");
+  const txt = "[나의 취업 준비 지도]\n" + map.map(([k, val]) => "- " + k + ": " + (val || "")).join("\n");
+  $("pc6").textContent = txt; $("pc6").dataset.plain = txt;
+}
+JA.staticHooks.push(renderCertStatic);
+JA.promptHooks.push(renderCertPrompts);
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.cert) { const c = b.dataset.cert, s = st.certs[c]; if (!s) st.certs[c] = "있음"; else if (s === "있음") st.certs[c] = "준비 중"; else delete st.certs[c]; JA.rerender(); }
+  else if (b.dataset.plan) { st.plan = b.dataset.plan; JA.rerender(); }
+  else if (b.dataset.admode) { st.adMode = b.dataset.admode; JA.rerender(); }
+  else if (b.dataset.adidx) { st.adIdx = +b.dataset.adidx; JA.rerender(); }
+  else if (b.dataset.sid) { st.adIdx = 0; JA.rerender(); }
+  else if (b.id === "cExample") { const x = EX[sid()]; $("cJob").value = x.job; $("cBiz").value = x.biz; JA.refresh(); }
+});
+JA.rerender();
+}
+
+{
+const JA = window.JA;
+const { st, F, esc, $, v } = JA;
+const EXPS = ["자격증 공부", "학교 실습", "동아리", "아르바이트", "봉사", "대회", "수업·조별 과제", "학교 행사", "없는 것 같아요"];
+const QTYPES = [
+  { id: "motive", t: "지원동기·입사 후 포부", q: "우리 회사에 지원한 동기와 입사 후 포부를 작성해 주세요." },
+  { id: "prep", t: "직무 준비 경험", q: "지원한 직무를 위해 준비한 경험과 그 과정에서 키운 역량을 작성해 주세요." },
+  { id: "team", t: "협업·갈등 해결", q: "다른 사람과 함께 일하며 의견이 달랐던 경험과 해결한 방법을 작성해 주세요." },
+  { id: "fail", t: "실패·도전 경험", q: "가장 어려웠거나 실패했던 경험과 그 경험을 통해 배운 점을 작성해 주세요." },
+  { id: "service", t: "고객·서비스 경험", q: "다른 사람을 만족시키거나 도운 경험을 작성해 주세요." },
+  { id: "self", t: "성격의 장단점", q: "본인 성격의 장점과 단점, 단점을 보완하기 위한 노력을 작성해 주세요." },
+  { id: "own", t: "직접 쓰기", q: "" },
+];
+const CHARS = [300, 500, 800, "직접"];
+st.eExp = st.eExp || "";
+st.eQ = st.eQ || "prep";
+st.eCoQ = st.eCoQ === undefined ? -1 : st.eCoQ;
+st.eChar = st.eChar || 500;
+JA.addText(["eExpLine", "eJob", "eQOwn", "eCharOwn", "eCo", "eAdInfo", "eTalent", "eFinal"]);
+
+const ad = () => (JA.ad ? JA.ad() : {});
+const adInfoAuto = () => { const a = ad(); return a.w ? "하는 일: " + a.w + "\n지원 자격: " + a.q + "\n우대 사항: " + a.p : (a.text || ""); };
+const job = () => v("eJob") || (JA.certJob ? JA.certJob() : "") || JA.pickJob();
+const company = () => v("eCo") || ad().company || "";
+const adInfo = () => v("eAdInfo") || adInfoAuto();
+const coQs = () => (ad().qs || []);
+const question = () => {
+  if (st.eCoQ >= 0 && coQs()[st.eCoQ]) return coQs()[st.eCoQ][0];
+  const t = QTYPES.find((x) => x.id === st.eQ);
+  return st.eQ === "own" ? v("eQOwn") : (t ? t.q : "");
+};
+const chars = () => {
+  if (st.eCoQ >= 0 && coQs()[st.eCoQ]) return coQs()[st.eCoQ][1];
+  return st.eChar === "직접" ? (parseInt(v("eCharOwn"), 10) || 0) : st.eChar;
+};
+const expName = () => st.eExp === "없는 것 같아요" ? "" : st.eExp;
+JA.essayText = () => v("eFinal");
+JA.essayQ = () => question();
+
+const me = () => st.sid === "open" ? ["특성화고 2학년"] : [F(JA.school(), "학교"), " ", F(JA.major(), "학과"), " 2학년"];
+const PE2 = () => {
+  const head = ["너는 특성화고 학생의 경험을 끌어내는 '인터뷰 기자'야.\n나는 ", ...me(), "이고, '", F(job(), "지원 직무"), "' 직무에 지원하려고 해.\n"];
+  const rules = "\n[규칙]\n- 질문은 반드시 한 번에 하나씩만, 고등학생이 이해할 수 있는 쉬운 말로 해 줘. 내가 답하기 전에는 다음 질문으로 넘어가지 마.\n- 내 답이 짧으면 \"그때 몇 명이었어?\", \"전에는 어땠는데?\"처럼 숫자나 장면을 한 번 더 물어봐 줘.\n- 내가 말하지 않은 숫자, 역할, 결과는 절대 지어내지 마. 모르는 건 [확인 필요]로 남겨 줘.\n- 내 이름, 학교 이름은 넣지 마.";
+  const card = "\n\n인터뷰가 끝나면 아래 두 가지를 보여 줘.\n1. 경험 카드 표: 학년 / 경험 / 상세 내용 / 결과 / 이 경험으로 키운 역량\n2. X-Y-Z 한 문장: \"[Z 내가 한 행동]을 해서 [Y 숫자·전후 비교]만큼 [X 나아진 것]을 이뤘다\"";
+  if (st.eExp === "없는 것 같아요") return [...head, "나는 자기소개서에 쓸 경험이 없는 것 같아.\n먼저 내 평소 생활(학교 수업, 실습, 동아리, 집안일, 아르바이트, 친구 관계)을 한 번에 하나씩 물어봐서, 자기소개서에 쓸 만한 작은 경험 3개를 찾아 줘.\n내가 그중 하나를 고르면, 상황 → 내가 맡은 일 → 내가 한 행동 → 결과 → 배운 점 순서로 인터뷰해 줘.", rules, card];
+  return [...head, "내가 고른 경험은 '", F(expName(), "경험 고르기"), "'이야. ", F(v("eExpLine"), "그 경험 한 줄"), "\n이 경험을 상황(언제·어디서·몇 명) → 내가 맡은 일 → 내가 한 행동 → 결과(숫자나 전후 비교) → 배운 점 순서로 인터뷰해 줘.", rules, card];
+};
+const PE3 = () => ["방금 만든 경험 카드로 자기소개서 문항에 답하는 글을 써 줘.\n\n문항: \"", F(question(), "문항 고르기"), "\"\n분량: 공백 포함 ", F(chars() ? chars() + "자" : "", "글자 수"), " 안팎 (넘지 않게)\n\n구성: 첫 문장에 하고 싶은 말(결론) → 상황 → 내가 한 행동 → 결과(X-Y-Z) → 배운 점과 '", F(job(), "지원 직무"), "' 직무의 연결\n- 고등학생다운 쉽고 솔직한 말투로 써 줘. \"최고의\", \"완벽한\" 같은 부풀린 말은 쓰지 마.\n- 경험 카드에 없는 내용은 지어내지 말고 [여기에 ○○ 추가]로 남겨 줘.\n- 내 이름, 학교 이름은 넣지 마.\n- 다 쓰고 나서 내가 확인해야 할 문장(숫자·역할·결과)을 목록으로 보여 줘."];
+const PE4 = () => ["방금 쓴 자기소개서를 '", F(company(), "회사 이름"), "'의 '", F(job(), "지원 직무"), "' 지원용으로 바꿔 줘.\n\n[회사·공고 정보]\n", F(adInfo(), "공고의 하는 일·지원 자격·우대 사항"), "\n인재상: ", F(v("eTalent"), "인재상 (모르면 '확인 필요')"),
+  "\n\n[바꾸는 규칙]\n1. 공고의 '하는 일'과 '우대 사항'이 내 경험과 이어지는 부분을 1~2문장으로 분명하게 연결해 줘.\n2. 회사 정보는 위에 준 것만 써. 모르는 회사 정보는 지어내지 말고 [회사 정보 확인 필요]로 남겨 줘.\n3. 내 경험의 사실(숫자, 역할, 결과)은 바꾸지 마.\n4. 분량은 공백 포함 ", F(chars() ? chars() + "자" : "", "글자 수"), " 안팎으로 맞춰 줘.\n5. 바꾼 문장은 **굵게** 표시하고, 무엇을 왜 바꿨는지 3줄로 설명해 줘."];
+const PE5 = () => ["이 자기소개서를 점검해 줘. 글은 고치지 말고 표로만 알려 줘.\n1. 문단마다 X(나아진 것), Y(숫자·전후 비교), Z(내가 한 행동) 중 빠진 것. 빠진 숫자는 지어내지 말고, 나에게 물어볼 질문으로 써 줘.\n2. 내가 실제로 하지 않았을 수 있는 과장된 표현 (예: 팀장으로서, 50% 단축, 최고의).\n3. 면접관이 물어볼 만한 꼬리 질문 3개."];
+
+function renderEssayStatic() {
+  $("eExps").innerHTML = EXPS.map((x) => '<button class="tab" type="button" data-eexp="' + esc(x) + '" aria-selected="' + (st.eExp === x) + '">' + esc(x) + "</button>").join("");
+  $("eExpLineBox").hidden = st.eExp === "없는 것 같아요";
+  const qs = coQs();
+  $("eCoQBox").hidden = !qs.length;
+  $("eQn").textContent = qs.length ? "또는" : "①";
+  $("eCoQs").innerHTML = qs.map((q, i) => '<button class="cbtn" type="button" data-ecoq="' + i + '" aria-pressed="' + (st.eCoQ === i) + '"><h3>' + esc(q[0]) + '</h3><span class="meta">' + esc(ad().company) + " · " + q[1] + "자</span></button>").join("");
+  $("eQTypes").innerHTML = QTYPES.map((t) => '<button class="cbtn" type="button" data-eq="' + t.id + '" aria-pressed="' + (st.eCoQ < 0 && st.eQ === t.id) + '"><h3>' + t.t + "</h3></button>").join("");
+  $("eQOwnBox").hidden = !(st.eCoQ < 0 && st.eQ === "own");
+  $("eChars").innerHTML = CHARS.map((c) => '<button class="tab" type="button" data-echar="' + c + '" aria-selected="' + (st.eCoQ < 0 && String(st.eChar) === String(c)) + '">' + (c === "직접" ? "직접 입력" : c + "자") + "</button>").join("") + (st.eCoQ >= 0 ? '<span class="note">회사 문항의 글자 수(' + chars() + "자)로 맞췄어요</span>" : "");
+  $("eCharOwnBox").hidden = !(st.eCoQ < 0 && st.eChar === "직접");
+}
+function count() {
+  const t = v("eFinal") ? $("eFinal").value : "", all = [...t.replace(/\r/g, "")].length, nospace = [...t.replace(/\s/g, "")].length, max = chars();
+  const pct = max ? Math.min(100, Math.round(all / max * 100)) : 0, over = max && all > max;
+  $("eCounter").innerHTML = '<div class="cnums"><span>공백 포함 <b>' + all + "</b>자</span><span>공백 제외 <b>" + nospace + "</b>자</span>" + (max ? "<span>기준 <b>" + max + "</b>자</span>" : "") + "</div>" +
+    (max ? '<div class="cbar"><i style="width:' + pct + "%" + (over ? ";background:#c5221f" : "") + '"></i></div><p class="note">' + (over ? "⚠️ " + (all - max) + "자 넘었어요. 줄여야 해요." : all >= max * 0.9 ? "✅ 기준에 잘 맞아요." : "기준의 90% 이상 채우면 좋아요. " + (Math.ceil(max * 0.9) - all) + "자 더.") + "</p>" : "");
+}
+function renderEssayPrompts() {
+  if (!$("eJob").value) $("eJob").placeholder = job() ? job() + " (앞 차시에서 불러옴)" : "예: 호텔 프런트";
+  if (!$("eCo").value) $("eCo").placeholder = ad().company ? ad().company + " (2차시에서 불러옴)" : "예: ○○호텔";
+  if (!$("eAdInfo").value) $("eAdInfo").placeholder = adInfoAuto() ? adInfoAuto() + "\n(2차시에서 불러옴)" : "공고에서 붙여 넣어요";
+  $("eBox").innerHTML = "🎤 경험: <b>" + esc(st.eExp || "아직 없음") + "</b> · 문항: <b>" + esc(question() ? question().slice(0, 24) + (question().length > 24 ? "…" : "") : "아직 없음") + "</b> · 회사: <b>" + esc(company() || "아직 없음") + "</b>";
+  [["pe2", PE2], ["pe3", PE3], ["pe4", PE4], ["pe5", PE5]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
+  count();
+}
+JA.staticHooks.push(renderEssayStatic);
+JA.promptHooks.push(renderEssayPrompts);
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.eexp) { st.eExp = b.dataset.eexp; JA.rerender(); }
+  else if (b.dataset.ecoq) { const i = +b.dataset.ecoq; st.eCoQ = st.eCoQ === i ? -1 : i; JA.rerender(); }
+  else if (b.dataset.eq) { st.eQ = b.dataset.eq; st.eCoQ = -1; JA.rerender(); }
+  else if (b.dataset.echar) { st.eChar = b.dataset.echar === "직접" ? "직접" : +b.dataset.echar; st.eCoQ = -1; JA.rerender(); }
+  else if (b.id === "eUseAd") { $("eCo").value = ""; $("eAdInfo").value = ""; JA.refresh(); }
+  else if (b.dataset.adidx || b.dataset.admode || b.dataset.sid) { st.eCoQ = -1; JA.rerender(); }
+});
+JA.rerender();
+}
+
+{
+const JA = window.JA;
+const { esc, $ } = JA;
+const KIT = [
+  ["1차시 · AI 직무 상담", "p3"], ["1차시 · 가상 현직자 인터뷰", "p4"], ["1차시 · 확인할 것 뽑기", "p5"], ["1차시 · 캔버스 카드", "p7"],
+  ["2차시 · AI 자격증 지도", "pc2"], ["2차시 · 채용 공고 읽기", "pc4"], ["2차시 · 공고 팩트체크", "pc5"],
+  ["3차시 · AI 경험 인터뷰", "pe2"], ["3차시 · 문항 초안", "pe3"], ["3차시 · 회사 맞춤", "pe4"], ["3차시 · 점검", "pe5"],
+];
+const plain = (id) => ($(id) && $(id).dataset.plain) || "";
+const card = (el, title, text) => {
+  const rows = text.split("\n").slice(1).filter(Boolean).map((l) => l.replace(/^- /, "").split(/: (.*)/s));
+  $(el).innerHTML = "<h4>" + title + "</h4>" + rows.map(([k, val]) => '<div class="row"><span>' + esc(k) + "</span><b>" + (val ? esc(val) : '<i class="fill">비어 있음</i>') + "</b></div>").join("");
+};
+function renderGift() {
+  card("gJob", "🪪 나의 직무 카드", plain("p6"));
+  card("gMap", "🧭 나의 취업 준비 지도", plain("pc6"));
+  const q = JA.essayQ ? JA.essayQ() : "", t = JA.essayText ? JA.essayText() : "";
+  $("gEssay").innerHTML = "<h4>📝 나의 자기소개서</h4>" + (q ? '<p class="note">문항: ' + esc(q) + "</p>" : "") + (t ? '<p class="essay">' + esc(t) + "</p>" : '<p><i class="fill">3차시 5단계에 최종 자소서를 붙여 넣으면 여기에 보여요</i></p>');
+  const all = plain("p6") + "\n\n" + plain("pc6") + "\n\n[나의 자기소개서]\n문항: " + q + "\n" + t;
+  $("gAll").textContent = all; $("gAll").dataset.plain = all;
+  $("gKit").innerHTML = KIT.map(([n, id]) => '<div class="kitrow"><span>' + esc(n) + '</span><button class="copy" type="button" data-copy="' + id + '">복사</button></div>').join("");
+  const kitAll = KIT.map(([n, id]) => "■ " + n + "\n" + plain(id)).join("\n\n");
+  $("gKitAll").textContent = kitAll; $("gKitAll").dataset.plain = kitAll;
+}
+JA.promptHooks.push(renderGift);
+JA.refresh();
+}
+
+{
+const JA = window.JA;
+const { st, esc, $ } = JA;
+/* 사전 설문(46명) 응답 경향을 바탕으로 만든 가상 학생. 실제 학생 개인이 드러나지 않게 일반화함 */
+const PERSONAS = [
+  { id: "t1", name: "관광경영과 · 아직 모름", why: "관광경영과 21명 중 9명이 희망 분야 '아직 모름'. 경험란에 '없음'이 많았음",
+    sid: "gj", mode: "none", fields: [], exp: {}, job: "",
+    answers: [["좋아하는 것", "사람들이랑 이야기하는 거요. 친구들 고민 들어 주는 것도 좋아해요."], ["잘했던 경험", "잘 모르겠어요. 학교 축제 때 안내 맡았는데 길 알려 주는 건 재밌었어요."], ["혼자/함께", "같이 하는 게 좋아요. 혼자 오래 앉아 있는 건 힘들어요."], ["사람·물건·데이터", "사람이요. 숫자나 서류는 자신 없어요."], ["일하고 싶은 장소", "깨끗하고 밝은 곳이요. 실내였으면 좋겠어요."]],
+    pick: ["접객서비스", "호텔"] },
+  { id: "t2", name: "관광경영과 · 호텔에 가고 싶음", why: "희망 분야에 '호텔', '항공사'를 적은 학생이 있었음",
+    sid: "gj", mode: "field", fields: ["호텔·리조트"], exp: { 아르바이트: "카페 아르바이트" }, job: "",
+    answers: [["직무 중 끌리는 것", "프런트에서 손님 맞이하는 일이 제일 해 보고 싶어요."], ["걱정되는 점", "영어를 잘 못해서 외국인 손님이 오면 걱정돼요."], ["밤·주말 근무", "교대 근무도 괜찮아요. 알바도 주말에 했어요."]],
+    pick: ["객실관리", "호텔"] },
+  { id: "t3", name: "관광경영과 · 커피 쪽 직무를 정함", why: "경험란에 바리스타 자격증, 조주 대회가 나왔음 (대회 결과는 일반화)",
+    sid: "gj", mode: "job", fields: [], exp: { 자격증: "바리스타 2급", 대회: "조주 대회 참가" }, job: "커피관리, 바텐더",
+    answers: [["왜 이 직무?", "음료 만드는 게 재밌고, 손님이 맛있다고 하면 기분이 좋아요."], ["더 궁금한 점", "호텔 카페랑 동네 카페는 하는 일이 다른지 궁금해요."]],
+    pick: ["커피관리", "호텔 카페, 레스토랑"] },
+  { id: "t4", name: "식품생명과학과 · 식품 대기업 생산직", why: "식품생명과학과 20명 중 '대기업 생산·기술직' 3명, '아직 모름' 11명",
+    sid: "sw", mode: "field", fields: ["식품 공장 (생산)"], exp: { 자격증: "제과기능사 준비 중", 실습: "제과제빵 실습" }, job: "",
+    answers: [["직무 중 끌리는 것", "직접 만드는 게 좋아서 생산 쪽이요. 근데 품질관리도 뭔지 궁금해요."], ["꼼꼼한 편인지", "레시피 계량은 정확하게 하는 편이에요. 실습 때 저울 담당 많이 했어요."], ["교대 근무", "잘 모르겠어요. 공장은 몇 시에 일하는지 궁금해요."]],
+    pick: ["식품품질관리", "식품 공장"] },
+  { id: "t5", name: "한방생명과학과 · 의약품·건강식품 생산직", why: "한국한방고 5명 중 4명이 '대기업 생산·기술직', 5명 모두 취업 또는 취업 후 진학",
+    sid: "hb", mode: "field", fields: ["의약품 회사", "건강식품 회사"], exp: { 실습: "한방 원료 다루는 실습" }, job: "",
+    answers: [["직무 중 끌리는 것", "약이나 건강식품 만드는 공장이요. 실습실에서 원료 다루는 게 재밌었어요."], ["취업 후 진학", "일하면서 나중에 관련 학과에 진학하고 싶어요."], ["규칙을 지키는 편인지", "실습 때 위생복이랑 순서 지키는 건 잘해요."]],
+    pick: ["의약품품질관리", "의약품 회사"] },
+  { id: "t6", name: "학과와 상관없이 · 디자인이 궁금함", why: "희망 분야 '아직 모름'이 46명 중 20명. 지금 학과 밖의 길을 열어 보는 경우",
+    sid: "open", mode: "none", fields: ["문화·예술·디자인·방송"], exp: { 동아리: "방송반" }, job: "",
+    answers: [["좋아하는 것", "영상 편집이나 카드뉴스 만드는 거요. 방송반에서 행사 영상 자막 넣었어요."], ["잘했던 경험", "학교 축제 홍보 포스터를 만들었는데 친구들이 잘 만들었다고 했어요."], ["혼자/함께", "혼자 집중해서 만드는 게 좋아요. 그래도 의견 듣는 건 괜찮아요."], ["사람·물건·데이터", "컴퓨터로 뭘 만드는 거요."], ["일하고 싶은 장소", "사무실이나 스튜디오요."]],
+    pick: ["시각디자인", "디자인 회사"] },
+];
+let cur = "";
+function render() {
+  const p = PERSONAS.find((x) => x.id === cur);
+  $("tPersonas").innerHTML = PERSONAS.map((x) => '<button class="cbtn" type="button" data-persona="' + x.id + '" aria-pressed="' + (x.id === cur) + '"><h3>' + esc(x.name) + '</h3><span class="meta">근거: ' + esc(x.why) + "</span></button>").join("");
+  $("tAnswers").innerHTML = p ? '<p class="note">작업대가 이 학생처럼 채워졌어요. 오른쪽 프롬프트를 복사해 AI에 넣고, AI가 묻는 질문에 아래처럼 답해 보세요.</p>' +
+    p.answers.map(([q, a], i) => '<div class="tans"><span>' + esc(q) + '</span><pre id="ta' + i + '">' + esc(a) + '</pre><button class="copy" type="button" data-copy="ta' + i + '">복사</button></div>').join("") +
+    '<p class="note">AI가 추천을 마치면 → 4단계 \'고른 직무\'에 <b>' + esc(p.pick[0]) + "</b>, 회사 종류에 <b>" + esc(p.pick[1]) + '</b>를 넣는다고 가정해요. <button class="chip" type="button" data-tpick="1">이 값으로 채우기</button></p>' : "";
+  document.querySelectorAll("#tAnswers pre").forEach((el) => { el.dataset.plain = el.textContent; });
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.persona) {
+    const p = PERSONAS.find((x) => x.id === b.dataset.persona); cur = p.id;
+    st.sid = p.sid; st.mode = p.mode; st.fields = p.fields.slice(); st.exp = Object.assign({}, p.exp); $("iJob").value = p.job;
+    JA.rerender(); render();
+  } else if (b.id === "tReset") {
+    try { localStorage.removeItem("jaJikmu"); } catch (err) {}
+    location.hash = "#j3"; location.reload();
+  } else if (b.dataset.tpick) {
+    const p = PERSONAS.find((x) => x.id === cur); $("iPick").value = p.pick[0]; $("iBiz").value = p.pick[1]; JA.refresh();
+  }
+});
+render();
+}
+
+{
+const VIEWS = ["home", "jikmu", "cert", "essay", "gift"];
+const show = () => {
+  const h = location.hash.slice(1);
+  let view = VIEWS.includes(h) ? h : null, target = null;
+  if (!view && h) { target = document.getElementById(h); const v = target && target.closest(".view"); if (v) view = v.dataset.view; }
+  view = view || "home";
+  document.querySelectorAll(".view").forEach((v) => { v.hidden = v.dataset.view !== view; });
+  document.querySelectorAll(".gtab[data-go]").forEach((t) => t.classList.toggle("active", t.dataset.go === view));
+  if (target && target.classList.contains("stepcard")) { target.classList.remove("collapsed"); setTimeout(() => target.scrollIntoView({ behavior: "auto", block: "start" }), 0); }
+  else window.scrollTo(0, 0);
+};
+const tb = () => { const t = document.querySelector(".topbar"); document.documentElement.style.setProperty("--tb", (getComputedStyle(t).position === "sticky" ? t.offsetHeight : 0) + "px"); };
+window.addEventListener("resize", tb); tb();
+window.addEventListener("hashchange", show);
+document.querySelectorAll(".stepcard .head").forEach((h) => {
+  const tog = (e) => { if (e.target.closest(".donebtn")) return; h.parentElement.classList.toggle("collapsed"); };
+  h.addEventListener("click", tog);
+  h.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tog(e); } });
+});
+/* 선생님 모드: 맨 아래 🔒 버튼 → 비밀번호 */
+const setT = (on) => { document.body.classList.toggle("teacher", on); try { sessionStorage.setItem("jaT", on ? "1" : ""); } catch (e) {} };
+try { if (sessionStorage.getItem("jaT")) setT(true); } catch (e) {}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.reveal) { const q = document.getElementById(b.dataset.reveal); const on = q.classList.toggle("revealed"); b.textContent = on ? "🙈 정답 가리기" : "👩‍🏫 정답 보기 (선생님)"; }
+  if (b.id === "tLock") { if (document.body.classList.contains("teacher")) setT(false); else document.getElementById("tForm").hidden = false; }
+});
+document.getElementById("tForm").addEventListener("submit", (e) => {
+  e.preventDefault(); const i = document.getElementById("tPin");
+  if (i.value === "1201") { setT(true); e.target.hidden = true; i.value = ""; } else { i.value = ""; i.placeholder = "다시 입력"; }
+});
+show();
+}
+
+</script>
+</body>
+</html>
