@@ -558,6 +558,8 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .fmine{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-family:inherit;font-size:.95rem;margin:.4rem 0}
 .fvbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .filled.qblue{color:#1a56c4!important;background:#e8f0fe!important;border-radius:4px}
+.fmy{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 14px}
+.fmy .field{min-width:0}.fmy input{width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -1692,9 +1694,15 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
       </div>
       <p class="note">출처: 고용24 이력서 작성 가이드 · 캐치 NCS 채용가이드 · 고용노동부 「기초심사자료 표준양식(채용절차법)」 (공정채용기반과, 2025.6.19)</p>
     </details>
-    <div class="followup"><h4>📋 1·2차시에서 내가 고른 내용 <span class="note">이 내용은 4단계 인터뷰 프롬프트에 자동으로 들어가요</span></h4>
-      <pre class="fmine" id="fMine"></pre>
-      <p class="note">틀린 게 있으면 1·2차시 탭에서 고쳐요. 비어 있어도 괜찮아요. 부족한 건 AI가 물어봐요.</p>
+    <div class="followup"><h4>📋 내 정보 확인하기 <span class="note">1·2차시에서 고른 내용이 미리 들어가 있어요. <b>틀리면 고치고, 빈칸(빨간 깜빡임)은 채워요.</b> 여기 쓴 내용이 4단계 프롬프트에 <span class="filled">빨간 글씨</span>로 들어가요</span></h4>
+      <div class="pickin fmy">
+        <label class="field">학과<input id="fMy1" placeholder="예: 식품생명과학과"></label>
+        <label class="field">1차시에서 찾은 직무<input id="fMy2" placeholder="예: 식품품질관리"></label>
+        <label class="field">가진 자격증 (없으면 "없음")<input id="fMy3" placeholder="예: 컴퓨터활용능력 2급"></label>
+        <label class="field">준비 중인 자격증 (없으면 "없음")<input id="fMy4" placeholder="예: 제빵기능사"></label>
+        <label class="field">기억나는 경험 한 줄<input id="fMy5" placeholder="예: 2학년 제과제빵 실습"></label>
+      </div>
+      <p class="note">사실만 써요. 생각 안 나면 비워 둬도 AI가 인터뷰에서 물어봐요.</p>
     </div>
     <div class="tip"><b>양식 맨 위 표는 시간 나면 채워요.</b> 위 내용에 없는 자격증·실습·아르바이트가 있으면 한 줄씩 적어 두면 AI가 함께 읽어요. 남이 쓴 예시를 붙여 넣지는 않아요. 내가 하지 않은 일은 면접에서 들통나요.</div>
   </div>
@@ -1727,7 +1735,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
   <div class="m-body">
     <ol class="steps">
       <li><b>같은 대화창</b>에서 <b>+ → 파일 추가 → Drive</b>로 내 <b>이름_자기소개서</b> 양식을 첨부해요.</li>
-      <li>아래 프롬프트의 <span class="filled qblue">파란 글씨</span>가 3단계에서 고른 문항이 맞는지 확인하고 붙여 넣어요. 1·2차시에서 고른 내 정보도 들어 있어요. AI가 그걸 먼저 읽고, <b>쓸 경험이 부족한 문항만</b> 하나씩 물어봐요.</li>
+      <li>아래 프롬프트에서 <span class="filled">빨간 글씨 [내 정보]</span>는 2단계 📋 칸에서, <span class="filled qblue">파란 글씨 [문항]</span>은 3단계에서 온 거예요. 맞는지 확인하고 붙여 넣어요. AI가 그걸 먼저 읽고, <b>쓸 경험이 부족한 문항만</b> 하나씩 물어봐요.</li>
       <li>짧게 답해요. 마이크 버튼으로 말로 답해도 돼요.</li>
     </ol>
     <div class="prompt"><div class="prompt-head">같은 노트북 대화에서: 양식 첨부 + 인터뷰<button class="copy" type="button" data-copy="pf4">복사</button></div><pre id="pf4"></pre></div>
@@ -2545,26 +2553,25 @@ const picks = () => {
 };
 const qs = () => (chosen() && !own() ? picks().map((i) => chosen().qs[i]) : []);
 const me = () => st.sid === "open" ? ["특성화고 2학년"] : [F(JA.school(), "학교"), " ", F(JA.major(), "학과"), " 2학년"];
-const mine = () => {
+const MY = ["fMy1", "fMy2", "fMy3", "fMy4", "fMy5"];
+JA.addText(MY);
+const autoMine = () => {
   const c = st.certs || {}, have = Object.keys(c).filter((k) => c[k] === "있음"), prep = Object.keys(c).filter((k) => c[k] && c[k] !== "있음");
-  const other = v("cOther"), exp = JA.expLine ? JA.expLine() : "";
-  return [
-    "- 학과: " + (st.sid === "open" ? "학과와 상관없이 찾는 중" : ((JA.school() || "") + " " + (JA.major() || "")).trim() || "(아직 없음)"),
-    "- 1차시에서 찾은 직무: " + (JA.pickJob() || "(아직 없음)"),
-    "- 가진 자격증: " + ([have.join(", "), other].filter(Boolean).join(" / ") || "(아직 없음)"),
-    "- 준비 중인 자격증: " + (prep.join(", ") || "(아직 없음)"),
-    "- 1차시에 적은 경험: " + (exp || "(아직 없음)"),
-  ].join("\n");
+  return [st.sid === "open" ? "학과와 상관없이 찾는 중" : ((JA.school() || "") + " " + (JA.major() || "")).trim(), JA.pickJob() || "",
+    [have.join(", "), v("cOther")].filter(Boolean).join(" / "), prep.join(", "), JA.expLine ? JA.expLine() : ""];
 };
+const fillMine = () => { const a = autoMine(); MY.forEach((id, i) => { const el = $(id); if (el && !el.dataset.touched && a[i] && el.value !== a[i]) el.value = a[i]; }); };
+const MYL = ["학과", "1차시에서 찾은 직무", "가진 자격증", "준비 중인 자격증", "기억나는 경험"];
+const mineParts = () => MY.flatMap((id, i) => ["- " + MYL[i] + ": ", F(v(id), "아직 없음"), i < MY.length - 1 ? "\n" : ""]);
 const qLines = () => qs().length ? { v: qs().map((q, i) => (i + 1) + ". " + q[0] + " (" + q[1] + "자 이내)").join("\n"), cls: "qblue" } : F("", "3단계에서 문항 고르기");
 const PF3 = () => {
   const c = own() ? null : chosen(), ad = c && c.ad && c.ad.w ? c.ad : null;
   return ["지금부터 입사지원서를 쓰려고 해. 내가 지원할 회사는 '", F(co(), "회사 이름"), "'이고, 직무는 '", F(job(), "직무"), "'이야.\n아래 채용공고 내용" + (ad ? "(수업 연습용 예시)" : "") + "도 함께 학습해 줘.\n- 업무 내용: ", F(ad ? ad.w : "", "공고에서 붙여 넣기"), "\n- 지원 자격: ", F(ad ? ad.q : "", "공고에서 붙여 넣기"), "\n- 우대 사항: ", F(ad ? ad.p : "", "공고에서 붙여 넣기"),
     "\n이 회사가 하는 일, 주요 사업이나 제품·서비스, 인재상, 이 직무가 하는 일을 고등학생이 이해할 수 있는 말로 5줄로 요약해 줘.\n확인되지 않는 내용은 지어내지 말고 '확인할 수 없음'이라고 써 줘. 요약이 끝나면 '학습완료'라고 말해 줘."];
 };
-const PF4 = () => ["방금 첨부한 파일은 내 자기소개서 양식이야. 아래는 내가 1·2차시 웹교안에서 직접 고른 내 정보야. 양식 맨 위 표에 내가 더 적은 게 있으면 그것도 사실로 읽어 줘.\n[내 정보]\n" + mine() + "\n\n이 양식으로 '", F(co(), "회사"), "' '", F(job(), "지원 직무"), "' 자기소개서를 함께 완성해 줘.\n\n[문항]\n", qLines(),
+const PF4 = () => ["방금 첨부한 파일은 내 자기소개서 양식이야. 아래는 내가 직접 확인한 내 정보야. 양식 맨 위 표에 내가 더 적은 게 있으면 그것도 사실로 읽어 줘.\n[내 정보]\n", ...mineParts(), "\n\n이 양식으로 '", F(co(), "회사"), "' '", F(job(), "지원 직무"), "' 자기소개서를 함께 완성해 줘.\n\n[문항]\n", qLines(),
   "\n\n[진행 순서] 한 번에 한 단계씩 해 줘. 질문은 반드시 한 번에 하나씩만, 고등학생이 이해할 수 있는 쉬운 말로. 내가 답하기 전에는 다음으로 넘어가지 마.\n",
-  "① [내 정보], 양식의 표, 이 노트북의 1·2차시 대화를 먼저 읽어 줘. (아직 없음)은 없다는 뜻이니 지어내지 마.\n",
+  "① [내 정보], 양식의 표, 이 노트북의 1·2차시 대화를 먼저 읽어 줘. [아직 없음]은 없다는 뜻이니 지어내지 마.\n",
   "② 문항마다 쓸 경험이 있는지 표로 판단해 줘: 문항 / 쓸 수 있는 경험(어디서 나왔는지) / 부족한 것.\n",
   "③ 부족한 문항만 하나씩 물어봐 줘. 경험 질문은 이 3개야: \"무슨 일이 있었고, 뭘 해내고 싶었어?\" → \"너는 뭘 했어? 왜 그렇게 했어?\" → \"어떻게 됐어? 뭘 알게 됐어?\" 숫자가 빠지면 한 번만 더 물어봐 줘.\n",
   "④ 지원동기가 들어간 문항은 먼저 이 회사가 하는 일 2~3가지를 보여 주고 내가 관심 가는 것을 고르게 해 줘. 그다음 그 일과 관련해 학교에서 해 본 실습·수업·자격증 준비를 물어봐 줘.\n",
@@ -2603,7 +2610,7 @@ function count() {
 }
 function renderPrompts() {
   if (!$("pf3")) return;
-  $("fMine").textContent = mine();
+  fillMine();
   $("fBox").innerHTML = "🏢 회사: <b>" + esc(co() || "아직 없음") + "</b> · 직무: <b>" + esc(job() || "아직 없음") + "</b> · 문항: <b>" + (qs().length ? qs().length + "개" : "아직 없음") + "</b>";
   [["pf3", PF3], ["pf4", PF4], ["pf6", PF6]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
   count();
@@ -2625,7 +2632,7 @@ document.addEventListener("change", (e) => {
   if (x.checked) { p.push(i); if (p.length > 2) p.shift(); } else p = p.filter((k) => k !== i);
   st.fPick = p.sort((a, b) => a - b); JA.rerender();
 });
-document.addEventListener("input", (e) => { if (e.target.id === "fFinal1" || e.target.id === "fFinal2") count(); if (e.target.id === "fCoOwn" || e.target.id === "fJobOwn") JA.rerender(); });
+document.addEventListener("input", (e) => { if (MY.includes(e.target.id)) { e.target.dataset.touched = 1; JA.refresh(); } if (e.target.id === "fFinal1" || e.target.id === "fFinal2") count(); if (e.target.id === "fCoOwn" || e.target.id === "fJobOwn") JA.rerender(); });
 JA.rerender();
 }
 
