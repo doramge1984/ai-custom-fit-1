@@ -1805,7 +1805,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
           <p class="note"><b>짚어 줄 포인트:</b> ① 예시의 "10여 종", "5분 단축" 같은 굵은 숫자는 사라지고 <b>내가 말한 숫자(3~4번 → 1번)</b>만 남아요. ② "모름"이라고 한 시간은 문장에서 빠져요. ③ 시연용 가상 경험이니 학생들에게 "여러분은 자기 경험으로" 한 번 더 강조해 주세요.</p>
         </div>
         <div class="fjobbox">
-      <div class="pickin fjobline"><label class="field">지원 직무 <span class="note">아래 ② 프롬프트에 들어가요 (4단계 직무 칸과 같아요) · 1차시에서 찾은 직무 · 아직 모르면 비워 둬요</span><input id="fLineJob" placeholder="예: 식품 품질관리, 호텔 프런트, 한방 제품 생산"></label></div>
+      <div class="pickin fjobline"><label class="field">지원 직무 <span class="note">아래 ② 프롬프트에 들어가요 · 3단계에서 회사를 고르면 그 회사 직무로 바뀌어요 · 아직 모르면 1차시 직무를 써요</span><input id="fLineJob" placeholder="예: 식품 품질관리, 호텔 프런트, 한방 제품 생산"></label></div>
       <div class="fexs fjobs"><span class="note">💡 예시 직무 눌러 보기</span><button class="chip" type="button" data-fjob="호텔 프런트"><span class="note">관광</span> 호텔 프런트</button><button class="chip" type="button" data-fjob="여행 상품 상담"><span class="note">관광</span> 여행 상품 상담</button><button class="chip" type="button" data-fjob="항공 지상직"><span class="note">관광</span> 항공 지상직</button><button class="chip" type="button" data-fjob="식품 생산"><span class="note">식품</span> 식품 생산</button><button class="chip" type="button" data-fjob="식품 품질관리"><span class="note">식품</span> 식품 품질관리</button><button class="chip" type="button" data-fjob="제과·제빵"><span class="note">식품</span> 제과·제빵</button><button class="chip" type="button" data-fjob="한방 제품 생산"><span class="note">한방</span> 한방 제품 생산</button><button class="chip" type="button" data-fjob="한방 화장품 품질관리"><span class="note">한방</span> 한방 화장품 품질관리</button><button class="chip" type="button" data-fjob="사무 행정"><span class="note">공통</span> 사무 행정</button></div>
       <p class="note fex-note">1차시에서 찾은 내 직무가 있으면 그걸 써요. 예시는 <b>비슷한 걸 골라 내 말로 고쳐도</b> 돼요.</p>
         </div>
@@ -1946,7 +1946,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
     <div class="followup" style="margin-top:0"><h4>📋 내 정보 확인하기 <span class="note">1·2차시에서 고른 내용이 미리 들어가 있어요. <b>틀리면 고치고, 빈칸(빨간 깜빡임)은 채워요.</b> 여기 쓴 내용이 아래 프롬프트에 <span class="filled">빨간 글씨</span>로 들어가요</span></h4>
       <div class="pickin fmy">
         <label class="field">학과<input id="fMy1" placeholder="예: 식품생명과학과"></label>
-        <label class="field">1차시에서 찾은 직무<input id="fMy2" placeholder="예: 식품품질관리"></label>
+        <label class="field">지원 직무 <span class="note">3단계에서 고른 회사 직무</span><input id="fMy2" placeholder="예: 유통 지원"></label>
         <label class="field">가진 자격증 (없으면 "없음")<input id="fMy3" placeholder="예: 컴퓨터활용능력 2급"></label>
         <label class="field">준비 중인 자격증 (없으면 "없음")<input id="fMy4" placeholder="예: 제빵기능사"></label>
         <label class="field">기억나는 경험 한 줄 (1단계에서 쓴 것)<input id="fMy5" placeholder="예: 2학년 제과제빵 실습"></label>
@@ -2780,11 +2780,11 @@ const MY = ["fMy1", "fMy2", "fMy3", "fMy4", "fMy5"];
 JA.addText(MY);
 const autoMine = () => {
   const c = st.certs || {}, have = Object.keys(c).filter((k) => c[k] === "있음"), prep = Object.keys(c).filter((k) => c[k] && c[k] !== "있음");
-  return [st.sid === "open" ? "학과와 상관없이 찾는 중" : ((JA.school() || "") + " " + (JA.major() || "")).trim(), JA.pickJob() || "",
+  return [st.sid === "open" ? "학과와 상관없이 찾는 중" : ((JA.school() || "") + " " + (JA.major() || "")).trim(), job() || JA.pickJob() || "",
     [have.join(", "), v("cOther")].filter(Boolean).join(" / "), prep.join(", "), v("fLine") || (JA.expLine ? JA.expLine() : "")];
 };
 const fillMine = () => { const a = autoMine(); MY.forEach((id, i) => { const el = $(id); if (el && !el.dataset.touched && a[i] && el.value !== a[i]) el.value = a[i]; }); };
-const MYL = ["학과", "1차시에서 찾은 직무", "가진 자격증", "준비 중인 자격증", "기억나는 경험"];
+const MYL = ["학과", "지원 직무", "가진 자격증", "준비 중인 자격증", "기억나는 경험"];
 JA.addText(["fLine"]);
 const mineParts = () => MY.flatMap((id, i) => ["- " + MYL[i] + ": ", F(v(id), "아직 없음"), i < MY.length - 1 ? "\n" : ""]);
 const qLines = () => qs().length ? { v: qs().map((q, i) => (i + 1) + ". " + q[0] + " (" + q[1] + "자 이내)").join("\n"), cls: "qblue" } : F("", "3단계에서 문항 고르기");
@@ -2879,7 +2879,7 @@ document.addEventListener("click", (e) => {
   if (b.dataset.fvbtn) { b.parentElement.querySelector(".fa").hidden = false; b.hidden = true; }
   else if (b.id === "fVoteReset" || b.id === "fVoteAll") { const show = b.id === "fVoteAll"; document.querySelectorAll("#fVote .fv").forEach((x) => { x.querySelector(".fa").hidden = !show; x.querySelector("[data-fvbtn]").hidden = show; }); }
   else if (b.dataset.fsch) { st.fSch = b.dataset.fsch; JA.rerender(); }
-  else if (b.dataset.fco) { const sc = school(); st.fSch = sc.id; st.fCoSch = sc.id; st.fCoIdx = +b.dataset.fco; JA.rerender(); }
+  else if (b.dataset.fco) { const sc = school(); st.fSch = sc.id; st.fCoSch = sc.id; st.fCoIdx = +b.dataset.fco; ["fMy2", "fLineJob"].forEach((id) => { const el = $(id); if (el) delete el.dataset.touched; }); JA.rerender(); }
   else if (b.dataset.fcnt) { st.fCnt = +b.dataset.fcnt; JA.rerender(); }
   else if (b.dataset.sid || b.dataset.p3) { if (SIDMAP[st.sid]) st.fSch = SIDMAP[st.sid]; JA.rerender(); }
 });
@@ -2889,7 +2889,7 @@ document.addEventListener("change", (e) => {
   if (x.checked) { p.push(i); if (p.length > 2) p.shift(); } else p = p.filter((k) => k !== i);
   st.fPick = p.sort((a, b) => a - b); JA.rerender();
 });
-document.addEventListener("input", (e) => { if (e.target.id === "fLineJob") { e.target.dataset.touched = 1; const m = $("fMy2"); if (m) { m.value = e.target.value; m.dataset.touched = 1; } JA.refresh(); } if (e.target.id === "fMy2" && $("fLineJob")) $("fLineJob").value = e.target.value; if (e.target.id === "fLine") { const m = $("fMy5"); if (m) { m.value = e.target.value; m.dataset.touched = 1; } JA.refresh(); } if (e.target.id === "fMy5" && $("fLine")) $("fLine").value = e.target.value; if (MY.includes(e.target.id)) { e.target.dataset.touched = 1; JA.refresh(); } if (e.target.id === "fFinal1" || e.target.id === "fFinal2") count(); if (e.target.id === "fCoOwn" || e.target.id === "fJobOwn") JA.rerender(); });
+document.addEventListener("input", (e) => { if (e.target.id === "fLineJob") { e.target.dataset.touched = 1; const m = $("fMy2"); if (m) { m.value = e.target.value; m.dataset.touched = 1; } JA.refresh(); } if (e.target.id === "fMy2" && $("fLineJob")) $("fLineJob").value = e.target.value; if (e.target.id === "fLine") { const m = $("fMy5"); if (m) { m.value = e.target.value; m.dataset.touched = 1; } JA.refresh(); } if (e.target.id === "fMy5" && $("fLine")) $("fLine").value = e.target.value; if (MY.includes(e.target.id)) { e.target.dataset.touched = 1; JA.refresh(); } if (e.target.id === "fFinal1" || e.target.id === "fFinal2") count(); if (e.target.id === "fCoOwn" || e.target.id === "fJobOwn") { if (e.target.id === "fJobOwn") ["fMy2", "fLineJob"].forEach((id) => { const el = $(id); if (el) delete el.dataset.touched; }); JA.rerender(); } });
 JA.rerender();
 }
 
