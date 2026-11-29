@@ -563,6 +563,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .fsample{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:16px;align-items:start}.fsample img{width:100%;border:1px solid var(--line);border-radius:10px;max-height:520px;object-fit:cover;object-position:top}.fsample ul{margin:.3rem 0;padding-left:1.1rem}@media (max-width:760px){.fsample{grid-template-columns:1fr}}
 
 .fgal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fgal a{display:block;text-decoration:none;color:inherit}.fgal img{width:100%;height:300px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:10px;background:#fff}.fgal span{display:block;font-size:.85rem;text-align:center;margin-top:4px;color:var(--muted,#555)}@media (max-width:760px){.fgal{grid-template-columns:1fr}.fgal img{height:auto;max-height:420px}}
+.fslider{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px}.fsl{display:none;margin:0;text-align:center}.fsl.on{display:block}.fsl img{max-width:100%;max-height:640px;border:1px solid var(--line);border-radius:8px}.fsl figcaption{margin-top:6px;font-size:.95rem}.fsl-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}.fsl-dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#cfd8cf;margin:0 3px;cursor:pointer}.fsl-dots i.on{background:var(--g,#2f7d32)}
 </style>
 </head>
 <body>
@@ -1695,12 +1696,15 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
       </table></div>
       <p class="note">회사마다 <b>문항 수와 글자 수는 달라요.</b> 이번에 고를 회사들만 봐도 1문항(KT&amp;G)부터 5문항(한국전력기술)까지 있어요. 오늘 쓴 답과 경험은 실제로 지원할 때 그 회사 칸에 <b>옮겨서 고쳐 쓰면</b> 돼요.</p>
       <h4 style="margin:1rem 0 .4rem">🖼 실제 자기소개서 양식 예시 ① 고용노동부 직무능력중심 표준 양식 <span class="note">이력서 2쪽 + 자기소개서 1쪽</span></h4>
-      <div class="fgal">
-        <a href="img/moel_resume.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/moel_resume.jpg" alt="고용노동부 직무 능력 중심 채용 입사지원서(이력서) 표준 양식 1쪽: 인적사항, 교육사항, 자격사항, 어학사항" loading="lazy"><span>이력서 1쪽 · 인적·교육·자격·어학</span></a>
-        <a href="img/moel_resume2.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/moel_resume2.jpg" alt="이력서 2쪽: 경험 혹은 경력사항 표, 직무관련 기타 활동, 사실 확인 서명란과 허위 작성 시 합격 취소 안내" loading="lazy"><span>이력서 2쪽 · 경험·경력·기타 활동</span></a>
-        <a href="img/moel_essay.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/moel_essay.jpg" alt="고용노동부 직무 능력 중심 채용 입사지원서(자기소개서) 표준 양식: 지원동기, 전문성을 키운 교육·경험, 갈등 해결 경험(대인관계 능력), 가장 힘들었던 상황 해결(문제해결능력) 4문항" loading="lazy"><span>자기소개서 · 4문항</span></a>
+      <div class="fslider" data-i="0">
+        <div class="fsl-stage">
+        <figure class="fsl on"><a href="img/moel_resume.jpg" target="_blank" rel="noopener" title="새 창에서 크게 보기"><img src="img/moel_resume.jpg" alt="고용노동부 직무 능력 중심 채용 입사지원서(이력서) 표준 양식 1쪽: 인적사항, 교육사항, 자격사항, 어학사항" loading="lazy"></a><figcaption><b>1 / 3</b> · 이력서 1쪽 · 인적·교육·자격·어학</figcaption></figure>
+        <figure class="fsl"><a href="img/moel_resume2.jpg" target="_blank" rel="noopener" title="새 창에서 크게 보기"><img src="img/moel_resume2.jpg" alt="이력서 2쪽: 경험 혹은 경력사항 표, 직무관련 기타 활동, 사실 확인 서명란과 허위 작성 시 합격 취소 안내" loading="lazy"></a><figcaption><b>2 / 3</b> · 이력서 2쪽 · 경험·경력·기타 활동</figcaption></figure>
+        <figure class="fsl"><a href="img/moel_essay.jpg" target="_blank" rel="noopener" title="새 창에서 크게 보기"><img src="img/moel_essay.jpg" alt="고용노동부 직무 능력 중심 채용 입사지원서(자기소개서) 표준 양식: 지원동기, 전문성을 키운 교육·경험, 갈등 해결 경험(대인관계 능력), 가장 힘들었던 상황 해결(문제해결능력) 4문항" loading="lazy"></a><figcaption><b>3 / 3</b> · 자기소개서 · 4문항</figcaption></figure>
+        </div>
+        <div class="fsl-nav"><button type="button" class="btn ghost fsl-prev" aria-label="이전 쪽">◀ 이전</button><span class="fsl-dots"><i class="on"></i><i></i><i></i></span><button type="button" class="btn fsl-next" aria-label="다음 쪽">다음 ▶</button></div>
       </div>
-      <p class="note">🔍 그림을 누르면 크게 볼 수 있어요.</p>
+      <p class="note">◀ ▶ 버튼(또는 키보드 ← →)으로 넘겨 보고, 그림을 누르면 새 창에서 크게 볼 수 있어요.</p>
       <div class="tablewrap"><table>
         <tr><th>표준 양식 자기소개서 문항</th><th>오늘 우리가 하는 것</th></tr>
         <tr><td>1. 우리 회사와 지원 직무에 <b>지원한 동기</b></td><td>문항 1 · 지원동기 (A→B→C)</td></tr>
@@ -2660,6 +2664,9 @@ function renderPrompts() {
 }
 JA.staticHooks.push(renderStatic);
 JA.promptHooks.push(renderPrompts);
+const fslGo = (box, d, abs) => { const sl = box.querySelectorAll(".fsl"), dots = box.querySelectorAll(".fsl-dots i"); let i = +box.dataset.i || 0; i = abs != null ? abs : (i + d + sl.length) % sl.length; box.dataset.i = i; sl.forEach((x, k) => x.classList.toggle("on", k === i)); dots.forEach((x, k) => x.classList.toggle("on", k === i)); };
+document.addEventListener("click", (e) => { const fb = e.target.closest(".fslider"); if (fb) { if (e.target.closest(".fsl-prev")) return fslGo(fb, -1); if (e.target.closest(".fsl-next")) return fslGo(fb, 1); if (e.target.matches(".fsl-dots i")) return fslGo(fb, 0, [...e.target.parentNode.children].indexOf(e.target)); } });
+document.addEventListener("keydown", (e) => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; if (/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; const fb = [...document.querySelectorAll(".fslider")].find((x) => x.offsetParent && x.getBoundingClientRect().top < innerHeight && x.getBoundingClientRect().bottom > 0); if (fb) { e.preventDefault(); fslGo(fb, e.key === "ArrowLeft" ? -1 : 1); } });
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.fvbtn) { b.parentElement.querySelector(".fa").hidden = false; b.hidden = true; }
