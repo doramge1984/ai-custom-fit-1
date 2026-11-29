@@ -602,6 +602,8 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .numx{background:linear-gradient(135deg,#f2b705,#e5484d)!important;color:#fff!important;font-size:.95rem!important}.ovx .n{background:linear-gradient(135deg,#f2b705,#e5484d)!important;color:#fff!important}#f1x .head h3{background:linear-gradient(90deg,#c48a00,#e5484d);-webkit-background-clip:text;background-clip:text;color:transparent}
 .fx1 pre.pclamp{max-height:9.5em!important;overflow:hidden!important;position:relative;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}.fx1 pre.pclamp.open{max-height:none!important;-webkit-mask-image:none;mask-image:none}
 .pmore{display:block;margin:.4rem auto 0;border:2px solid #f2b705;background:#fff8e1;color:#9a6b00;font-weight:800;border-radius:999px;padding:6px 18px;cursor:pointer}.pmore:hover{background:#ffefc2}
+.fimg{margin-top:.4rem}.fimg>summary{display:inline-block;list-style:none;cursor:pointer;border:2px solid #f2b705;background:#fff8e1;color:#9a6b00;font-weight:800;border-radius:999px;padding:6px 18px}.fimg>summary::-webkit-details-marker{display:none}.fimg[open]>summary{background:#ffefc2}.fimg[open]>summary::after{content:" ▲"}.fimg:not([open])>summary::after{content:" ▼"}.fimg>*:not(summary){margin-top:.6rem}
+.fxyz .fjobbox{margin-top:5.2em!important}
 </style>
 </head>
 <body>
@@ -1779,7 +1781,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
         <div class="fdemo">
           <h4>👀 ① 프롬프트를 쓰면 이렇게 나와요 <span class="note">"한방 실습에서 약초를 분류했다"로 선생님이 해 본 예시 · 가상 경험이에요</span></h4>
             <p><a class="nextbtn" href="https://gemini.google.com/share/d/14ReDP5r6Elz0FOMIK7WIdl97cMBx0Z4I?usp=sharing" target="_blank" rel="noopener">💬 실제 대화 열어 보기 (Gemini)</a></p>
-            <p class="note" style="margin:.4rem 0">🖼 완성 문장 화면 (누르면 크게 보여요)</p><a href="img/demo_xyz_result.jpg" target="_blank" rel="noopener"><img src="img/demo_xyz_result.jpg" alt="Gemini 시연 결과: 내 완성 문장과 Z, Y, X 표시, 추가 질문 1개" style="width:100%;border:1px solid #ddd;border-radius:10px"></a>
+            <details class="fimg"><summary>🖼 완성 화면 보기</summary><a href="img/demo_xyz_result.jpg" target="_blank" rel="noopener"><img src="img/demo_xyz_result.jpg" alt="Gemini 시연 결과: 내 완성 문장과 Z, Y, X 표시, 추가 질문 1개" style="width:100%;border:1px solid #ddd;border-radius:10px"></a><p class="note">그림을 누르면 크게 볼 수 있어요.</p></details>
         </div>
         <div class="teacher-only tpanel"><h4>👩‍🏫 강사 시연용 답변 <span class="note">선생님만 보여요 · ① 프롬프트 시연 때 "한방 실습에서 약초를 분류했다"로</span></h4>
           <ol class="steps">
@@ -1805,11 +1807,12 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
           <div class="fdemo">
             <h4>👀 ② 프롬프트를 쓰면 이렇게 나와요 <span class="note">"한방 실습에서 약초를 분류했다" + 공정관리로 선생님이 해 본 예시 · 가상 경험이에요</span></h4>
             <p><a class="nextbtn" href="https://share.gemini.google/peq55gcN8t44" target="_blank" rel="noopener">💬 실제 대화 열어 보기 (Gemini)</a></p>
+            <details class="fimg"><summary>🖼 완성 화면 보기</summary>
             <div class="fdemo2">
               <figure><a href="img/demo_job_result1.jpg" target="_blank" rel="noopener"><img src="img/demo_job_result1.jpg" alt="② 프롬프트 결과 1: 내 완성 문장과 Z, Y 표시" loading="lazy"></a><figcaption>📝 내 완성 문장</figcaption></figure>
               <figure><a href="img/demo_job_result2.jpg" target="_blank" rel="noopener"><img src="img/demo_job_result2.jpg" alt="② 프롬프트 결과 2: 공정관리 직무 킥 포인트와 직무 킥을 살려 고친 문단" loading="lazy"></a><figcaption>💡 직무 킥을 살려 고친 문단</figcaption></figure>
             </div>
-            <p class="note">그림을 누르면 크게 볼 수 있어요.</p>
+            <p class="note">그림을 누르면 크게 볼 수 있어요.</p></details>
           </div>
         </div>
         <p class="note"><b>①</b>은 예시로 감을 잡고 내 경험으로 바로 바꿀 때(5분), <b>②</b>는 직무까지 연결해서 자기소개서에 넣을 문단을 만들 때 써요. 어느 쪽이든 <b>내가 실제로 한 것만</b> 남겨요.</p>
