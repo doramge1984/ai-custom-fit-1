@@ -543,6 +543,16 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .ws-xyz .xz{background:#DDF2C9}.ws-xyz .xy{background:#FFF0B3}.ws-xyz .xx{background:#D6ECFF}
 .ws-formula{margin:18px 0 0;background:#fff;border-radius:14px;padding:14px 18px;text-align:center;font-size:1.12rem;font-weight:700;color:#0B3D2E;box-shadow:0 6px 18px rgba(11,61,46,.08)}
 @media (max-width:760px){.ws-xyz{grid-template-columns:1fr}}
+
+/* 3차시-2 양식 버전 */
+.fvote{display:grid;gap:10px}
+.fv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:grid;gap:6px;justify-items:start}
+.fv .fq{margin:0;font-size:1.02rem;line-height:1.6}
+.fv .fa{margin:0;font-weight:700;border-radius:10px;padding:6px 12px}
+.fv .fa.pass{background:#E8F2DA;color:#1E5C0A}.fv .fa.fail{background:#FDECEA;color:#B3261E}
+.fqs{background:#F6F9F3;border-radius:12px;padding:8px 14px;margin-top:8px}.fqs p{margin:.35rem 0}
+.fcheck{list-style:none;padding:0;margin:0;display:grid;gap:6px}.fcheck label{display:flex;gap:8px;align-items:flex-start}
+#v-essay2 ol.steps li{margin:.35rem 0;line-height:1.6}
 </style>
 </head>
 <body>
@@ -554,6 +564,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
     <a class="gtab" data-go="cert" href="#cert">2차시<span class="sub">자격증·취업정보</span></a>
     <a class="gtab teacher-only" data-go="cert1" href="#cert1">2차시-1<span class="sub">노트북 버전 (실험)</span></a>
     <a class="gtab" data-go="essay" href="#essay">3차시<span class="sub">자기소개서</span></a>
+    <a class="gtab teacher-only" data-go="essay2" href="#essay2">3차시-2<span class="sub">양식 버전 (새)</span></a>
     <a class="gtab" data-go="prompt" href="#prompt">🧠 프롬프트<span class="sub">비밀 · 진단기</span></a>
     <a class="gtab" data-go="gift" href="#gift">🎁 선물<span class="sub">가져가기</span></a>
   </nav>
@@ -1549,6 +1560,189 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 </div></section>
 <footer>2026 딜로이트·JA Korea AI Custom-Fit · 1회차 · 3차시 자기소개서<br>X-Y-Z 공식: Laszlo Bock(전 구글 인사 총괄), "My Personal Formula for a Winning Resume"(2014)</footer>
 </main>
+<main class="view" data-view="essay2" id="v-essay2">
+<header class="modbar"><div class="wrap"><div class="ttl">3차시 · 양식 채워서 들고 가기</div><nav><a href="#f1">1</a><a href="#f2">2</a><a href="#f3">3</a><a href="#f4">4</a><a href="#f5">5</a></nav></div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="stamp">3차시 · MY COVER LETTER</span>
+  <h1>자기소개서 <span class="hl">양식 1장</span>을 채워서 들고 가요</h1>
+  <p class="sub">1·2차시에 AI와 나눈 대화가 이미 노트북에 있어요. 오늘은 그 대화를 재료로 양식을 채우고, 내 말로 고쳐서 가져가요.</p>
+  <div class="pills"><span class="pill">도구 · <b>Gemini 노트북 · 구글 문서</b></span><span class="pill">결과물 · <b>내 자기소개서 1장 (2문항)</b></span><span class="pill">시간 · <b>50분</b></span></div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">🗺 OVERVIEW</span><h2 class="sec">한눈에 보기</h2>
+  <p class="lead">우리 반이 가장 어렵다고 한 것은 <b>'경험을 글로 표현하기'</b>였어요. 오늘은 빈 종이에서 시작하지 않아요. 양식 칸을 하나씩 채워요.</p>
+  <div class="ovgrid">
+    <a class="ov" href="#f1"><span class="n">1</span><div class="ic">🗳</div><h4>통과? 탈락?</h4><p>5분 · 장면 + X-Y-Z</p></a>
+    <a class="ov" href="#f2"><span class="n">2</span><div class="ic">📄</div><h4>양식 받기</h4><p>5분 · 사본 → 노트북</p></a>
+    <a class="ov" href="#f3"><span class="n">3</span><div class="ic">🎤</div><h4>빈칸 인터뷰</h4><p>15분 · 없는 것만 묻기</p></a>
+    <a class="ov" href="#f4"><span class="n">4</span><div class="ic">✏️</div><h4>채우고 고치기</h4><p>15분 · 색 표시 · 글자 수</p></a>
+    <a class="ov" href="#f5"><span class="n">5</span><div class="ic">🎯</div><h4>꼬리질문</h4><p>10분 · 오늘의 한 줄</p></a>
+  </div>
+  <div class="teacher-only tpanel"><h4>👩‍🏫 수업 전 확인 (선생님만 보여요)</h4>
+    <p>① 양식 문서의 공유를 <b>"링크가 있는 모든 사용자 · 뷰어"</b>로 바꿔 주세요. 그래야 학생이 사본을 만들 수 있어요. <a href="https://docs.google.com/document/d/15uA7t2Ar_K2BimpCmK0GscnXVciz9MG0Mj-nwjY2CTg/edit" target="_blank" rel="noopener">양식 원본 열기</a></p>
+    <p>② Gemini 노트북에 구글 문서를 소스로 넣었을 때, <b>양식과 노트북 속 1·2차시 대화를 함께 읽는지</b> 아래 3단계 가상 학생으로 한 번 돌려 보세요. 안 되면 학생은 3단계의 "노트북 없이" 프롬프트를 써요.</p>
+  </div>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <span class="eyebrow">🛠 HANDS-ON</span><h2 class="sec">따라 하기</h2>
+  <div class="cur-co" id="fBox"></div>
+
+<article class="stepcard" id="f1">
+  <div class="head" role="button" tabindex="0"><span class="num">1</span><h3>통과? 탈락? 심사관이 되어 봐요</h3><span class="badge must">5분</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <p class="lead" style="margin-top:0">회사 서류 심사관이라면 이 문장을 <b>통과</b>시킬까요? 손을 들거나 채팅에 O·X로 답한 뒤 정답을 열어요.</p>
+    <div class="fvote" id="fVote"></div>
+    <p class="note" style="margin:.6rem 0 1.4rem">정답을 다 열었으면 아래 슬라이드로 "왜 통과했는지" 정리해요.</p>
+    <div class="wslides xyz-ws" data-wslides style="margin-bottom:1.6rem">
+    <div class="ws-top"><span>📐 장면이 보이는 문장 = X-Y-Z 공식</span><span class="ws-count"></span></div>
+    <div class="ws-stage">
+      <section class="ws-slide on">
+        <h3 class="ws-title"><span class="ws-no">01</span><span>좋은 자소서는 <em>장면이 보여요</em></span></h3>
+        <div class="ws-two">
+          <div class="ws-card ws-dim"><div class="ws-ic">📝</div><div class="ws-big">할 일만 쓴 문장</div><p class="ws-quote">"책임감이 강합니다."</p></div>
+          <div class="ws-vs">VS</div>
+          <div class="ws-card ws-hot"><div class="ws-ic">🎬</div><div class="ws-big">장면이 보이는 문장</div><p class="ws-quote">"축제 날 손님이 20분씩 기다리는 걸 보고 메뉴를 4개로 줄이자고 제안했고, 둘째 날은 대기 시간이 10분 정도로 줄었습니다."</p></div>
+        </div>
+        <p class="ws-take">👉 "책임감 있다"고 <b>말하지 말고</b>, 책임감 있게 행동한 <b>장면을 보여 줘요</b></p>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">02</span><span><em>X-Y-Z 공식</em>으로 조립해요</span></h3>
+        <div class="ws-xyz">
+          <div class="xz"><b>Z</b><span>내가 한 행동</span><small>메뉴를 4개로 줄이자고 제안</small></div>
+          <div class="xy"><b>Y</b><span>숫자 · 전후 비교</span><small>20분 → 10분 정도</small></div>
+          <div class="xx"><b>X</b><span>나아진 것</span><small>손님 대기 시간 감소</small></div>
+        </div>
+        <p class="ws-formula">[<mark class="mz">Z 내가 한 행동</mark>]을 해서 [<mark class="my">Y 숫자·전후 비교</mark>]만큼 [<mark class="mx">X 나아진 것</mark>]을 이뤘다.</p>
+        <p class="ws-take">👉 앞 장의 예시에도 <b>Z · Y · X</b>가 다 들어 있어요</p>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">03</span><span>🍖 예시 A: 식당 · 고깃집 홀 알바</span></h3>
+        <div class="ws-flow">
+          <div class="ws-card ws-dim ws-left"><div class="ws-lv">1단계 · 평소 문장</div><p class="ws-sent">"피크 타임에 불판 갈고 서빙했습니다."</p></div>
+          <div class="ws-arrow">➜</div>
+          <div class="ws-card ws-hot ws-left"><div class="ws-lv on">3단계 · X-Y-Z 문장</div><p class="ws-sent">"<mark class="mz">주말 저녁 불판을 갈아 달라는 요청이 한꺼번에 몰렸을 때, 테이블 번호를 메모지에 순서대로 적어 두고 차례대로 갈았더니<sub>Z 내 행동</sub></mark>, <mark class="my">요청 5건을 하나도 빠뜨리지 않았고<sub>Y 숫자</sub></mark>, <mark class="mx">손님이 같은 부탁을 두 번 하는 일이 없었습니다<sub>X 결과</sub></mark>."</p></div>
+        </div>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">04</span><span>🍪 예시 B: 제과제빵 · 조리 동아리</span></h3>
+        <div class="ws-flow">
+          <div class="ws-card ws-dim ws-left"><div class="ws-lv">1단계 · 평소 문장</div><p class="ws-sent">"축제 때 쿠키를 구워서 팔았습니다."</p></div>
+          <div class="ws-arrow">➜</div>
+          <div class="ws-card ws-hot ws-left"><div class="ws-lv on">3단계 · X-Y-Z 문장</div><p class="ws-sent">"<mark class="mz">오븐 예열 시간표를 직접 짜서 굽는 순서를 관리함으로써<sub>Z 내 행동</sub></mark>, <mark class="my">대기 시간을 20분 줄이고 1개당 원가를 500원으로 맞춰<sub>Y 숫자</sub></mark>, <mark class="mx">준비한 쿠키 100개를 완판했습니다<sub>X 결과</sub></mark>."</p></div>
+        </div>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">05</span><span>♻️ 예시 C: 교내 환경봉사부 · 분리수거 부장</span></h3>
+        <div class="ws-flow">
+          <div class="ws-card ws-dim ws-left"><div class="ws-lv">1단계 · 평소 문장</div><p class="ws-sent">"선생님이 시켜서 점심시간마다 쓰레기 분리수거함을 관리했습니다."</p></div>
+          <div class="ws-arrow">➜</div>
+          <div class="ws-card ws-hot ws-left"><div class="ws-lv on">3단계 · X-Y-Z 문장</div><p class="ws-sent">"<mark class="mz">분리수거함 위에 "라벨 떼기 → 헹구기 → 넣기" 그림 안내판을 직접 만들어 붙였더니<sub>Z 내 행동</sub></mark>, <mark class="my">점심시간마다 다시 골라내던 페트병이 10개 넘게 나오다가 2~3개로 줄었고<sub>Y 전후 비교</sub></mark>, <mark class="mx">분리수거 정리 시간도 짧아졌습니다<sub>X 결과</sub></mark>."</p></div>
+        </div>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">06</span><span>꼭 기억할 <em>주의점</em></span></h3>
+        <div class="ws-three">
+          <div class="ws-card"><div class="ws-ic">🔢</div><div class="ws-big">숫자는 작아도 돼요</div><p>100점, 1억 원처럼 거창할 필요 없어요.<br><b>조원 4명, 손님 5명, 자주 묻는 질문 5개 메모, 대기 시간 10분 단축</b>처럼 내가 겪은 진짜 숫자가 믿음을 줘요</p></div>
+          <div class="ws-card"><div class="ws-ic">✋</div><div class="ws-big">아는 숫자만 써요</div><p>AI가 <b>"50% 단축", "팀장으로서"</b> 같은 말을 넣으면 지워요.<br>면접에서 <b>"어떻게 쟀어요?"</b>라고 물으면 대답할 수 없거든요</p></div>
+          <div class="ws-card"><div class="ws-ic">✅</div><div class="ws-big">공식은 체크리스트</div><p>기계처럼 끼워 맞추지 말고<br><b>"행동(Z)만 쓰고 결과(X)를 빼먹진 않았나?"<br>"숫자(Y)를 넣을 수 없나?"</b><br>점검하는 데 써요</p></div>
+        </div>
+        <p class="ws-take">👉 공식을 외우기보다 <b>빠진 게 없는지 확인</b>하는 도구로 써요</p>
+      </section>
+    </div>
+    <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
+    </div>
+  </div>
+</article>
+
+<article class="stepcard" id="f2">
+  <div class="head" role="button" tabindex="0"><span class="num">2</span><h3>양식 받아서 노트북에 넣기</h3><span class="badge must">5분</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <p><a class="nextbtn" href="https://docs.google.com/document/d/15uA7t2Ar_K2BimpCmK0GscnXVciz9MG0Mj-nwjY2CTg/copy" target="_blank" rel="noopener">📄 자기소개서 양식 받기 (내 드라이브에 사본 만들기)</a></p>
+    <ol class="steps">
+      <li><b>사본 만들기</b>를 누르면 내 드라이브에 양식이 생겨요.</li>
+      <li>왼쪽 위 제목을 <b>이름_자기소개서</b>로 바꿔요. (예: 백철수_자기소개서)</li>
+      <li>1차시에 만든 노트북(예: <b>백철수_취업노트북</b>)을 열어요.</li>
+      <li>소스 추가 → <b>Google 드라이브</b> → 방금 만든 <b>이름_자기소개서</b>를 골라 넣어요.</li>
+      <li>노트북 안에서 <b>새 대화</b>를 시작해요. 이제 노트북에 1·2차시 대화와 양식이 함께 있어요.</li>
+    </ol>
+    <div class="tip"><b>문항 2개를 채워요.</b> ① 직무 준비 경험 (X-Y-Z) ② 지원동기·입사 후 목표 (A→B→C). 각각 공백 포함 500자 안팎이에요. 2차시에서 실제 회사 문항을 골랐다면 다음 단계에서 그 문항으로 바꿀 수 있어요.</div>
+  </div>
+</article>
+
+<article class="stepcard" id="f3">
+  <div class="head" role="button" tabindex="0"><span class="num">3</span><h3>작업대: 빈칸 인터뷰 받고 초안 받기</h3><span class="badge must">15분</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <div class="teacher-only tpanel">
+      <h4>🧪 선생님 테스트: 가상 학생 고르기 <span class="note">1·2차시와 같은 번호예요. 누르면 학교·학과, 직무, 2차시 예시 공고가 채워져요</span></h4>
+      <div class="cogrid small" id="t4Personas"></div>
+    </div>
+    <div class="bench">
+      <div class="left">
+        <div class="pick"><h4><span class="pn">①</span> 내 학교·학과 <span class="note">1차시에서 골랐으면 이미 선택되어 있어요</span></h4>
+          <div class="tabs" data-schooltabs></div>
+        </div>
+        <div class="pick"><h4><span class="pn">②</span> 지원 직무 · 회사 <span class="note">1·2차시에서 자동으로</span></h4>
+          <div class="inputs"><label class="field">직무<input id="fJob" placeholder="예: 호텔 프런트"></label><label class="field">회사 (모르면 회사 종류)<input id="fCo" placeholder="예: ○○호텔"></label></div>
+        </div>
+        <div class="pick"><h4><span class="pn">③</span> 어떤 문항으로 쓸까요?</h4><div class="tabs" id="fQMode"></div><div id="fCoQs"></div></div>
+      </div>
+      <div class="right">
+        <div class="prompt"><div class="prompt-head">노트북에서: 빈칸 인터뷰 → 초안<button class="copy" type="button" data-copy="pf3">복사</button></div><pre id="pf3"></pre></div>
+        <p class="note">노트북의 새 대화에 붙여 넣기 → 표 확인 → 질문에 하나씩 짧게 답하기 → 경험 카드와 초안 받기</p>
+      </div>
+    </div>
+    <details class="gdocs"><summary>📒 노트북이 없거나 1·2차시 대화가 안 보일 때</summary>
+      <p>Gemini 새 대화에서 <b>+ → 파일 추가 → Drive</b>로 내 양식 문서를 올리고, 아래 프롬프트를 붙여 넣어요. 노트북 대신 AI가 처음부터 하나씩 물어봐요.</p>
+      <div class="prompt"><div class="prompt-head">노트북 없이: 처음부터 인터뷰<button class="copy" type="button" data-copy="pf3b">복사</button></div><pre id="pf3b"></pre></div>
+    </details>
+    <div class="tip"><b>짧게 답해도 돼요.</b> 기억 안 나면 "기억 안 나"라고 답해요. AI는 내가 말하지 않은 숫자를 [확인 필요]로 남겨요.</div>
+  </div>
+</article>
+
+<article class="stepcard" id="f4">
+  <div class="head" role="button" tabindex="0"><span class="num">4</span><h3>양식 채우고 내 말로 고치기</h3><span class="badge must">15분</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <ol class="steps">
+      <li>AI가 준 <b>문항 1·2 답</b>과 <b>경험 카드</b>를 복사해 내 양식의 같은 칸에 붙여 넣어요. (AI는 문서를 직접 고쳐 주지 못해요)</li>
+      <li>소리 내어 읽으며 색칠해요. <mark class="mz">초록 = 내 말 그대로</mark> <mark class="my">노랑 = 확인할 것 (숫자·역할·결과)</mark></li>
+      <li>노랑 문장은 내가 아는 사실로 고치거나 지워요. <b>[확인 필요]</b>가 남지 않게 해요.</li>
+      <li>아래 칸에 붙여 넣어 글자 수를 세고, 양식의 "글자 수" 칸에 적어요.</li>
+    </ol>
+    <div class="tabs" id="fCntTabs"><button class="tab" type="button" data-fcnt="1" aria-selected="true">문항 1 글자 수</button><button class="tab" type="button" data-fcnt="2" aria-selected="false">문항 2 글자 수</button></div>
+    <label class="field" style="margin-top:.6rem">붙여 넣고 세기<textarea id="fFinal1" class="big" placeholder="문항 1 답을 붙여 넣어요"></textarea><textarea id="fFinal2" class="big" placeholder="문항 2 답을 붙여 넣어요" hidden></textarea></label>
+    <div class="counter" id="fCounter"></div>
+    <div class="followup"><h4>✅ 고치기 체크리스트</h4>
+      <ul class="fcheck">
+        <li><label><input type="checkbox"> 첫 문장이 문항에 바로 답한다 (결론부터)</label></li>
+        <li><label><input type="checkbox"> 문항 1에 Z(내 행동) · Y(숫자·전후) · X(나아진 것)가 있다</label></li>
+        <li><label><input type="checkbox"> 문항 2가 A(내 경험) → B(회사에 필요한 것) → C(입사 후)로 이어진다</label></li>
+        <li><label><input type="checkbox"> 숫자·역할·결과는 모두 내가 실제로 아는 것이다</label></li>
+        <li><label><input type="checkbox"> "고졸이지만", "안정적이라서", "꿈이었다" 같은 말이 없다</label></li>
+        <li><label><input type="checkbox"> 내 이름·학교 이름이 들어가지 않았다</label></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<article class="stepcard" id="f5">
+  <div class="head" role="button" tabindex="0"><span class="num">5</span><h3>꼬리질문 3개 + 오늘의 한 줄</h3><span class="badge must">10분</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="m-body">
+    <p>면접 질문은 자기소개서에서 나와요. 내가 고친 자소서로 꼬리질문을 받아 봐요.</p>
+    <div class="prompt"><div class="prompt-head">같은 노트북 대화에서: 꼬리질문 3개<button class="copy" type="button" data-copy="pf5">복사</button></div><pre id="pf5"></pre></div>
+    <ol class="steps">
+      <li>질문 3개와 내 대답을 양식의 <b>면접 꼬리질문 연습</b> 표에 적어요.</li>
+      <li>대답하기 어려운 질문이 나온 문장은 내 실제 경험에 맞게 다시 고쳐요.</li>
+      <li>양식 맨 아래 <b>"오늘 찾은 나의 장면 하나는 ___"</b>을 채우고, 그 한 줄만 패들렛에 올려요. (문서 링크는 올리지 않아요)</li>
+    </ol>
+  </div>
+</article>
+
+<div class="mission"><h2>3차시 완료! 📝</h2><p>1·2차시 대화를 재료로, 내 말로 고친 자기소개서 1장이 생겼어요. 다른 회사에 낼 때는 이 양식과 경험 카드를 노트북에 넣고 다시 시작하면 돼요.</p><div class="items"><div>📄 내 자기소개서<br>2문항</div><div>🗂 경험 카드</div><div>🎯 꼬리질문 3개<br>+ 오늘의 한 줄</div></div><p style="margin-top:18px"><a class="nextbtn" href="#gift">다음: 🎁 선물 받기 →</a></p></div>
+</div></section>
+</main>
 <main class="view" data-view="prompt" id="v-prompt" hidden>
 <section class="hero center"><div class="wrap">
   <span class="stamp">🧠 PROMPT · 프롬프트 공부방</span>
@@ -2276,6 +2470,83 @@ JA.rerender();
 }
 
 {
+/* 3차시-2: 양식 채워서 들고 가기 (노트북 + 구글 문서 양식) */
+const JA = window.JA;
+const { st, F, esc, $, v } = JA;
+const DEF = [["지원한 직무를 위해 준비한 경험과 그 과정에서 키운 역량을 작성해 주세요.", 500], ["우리 회사에 지원한 동기와 입사 후 목표를 작성해 주세요.", 500]];
+const VOTES = [
+  ["귀사는 업계 최고의 회사라서 지원했습니다.", 0, "어느 회사에나 쓸 수 있는 말이에요."],
+  ["저는 책임감이 강하고 성실합니다.", 0, "주장만 있고, 그걸 보여 주는 장면이 없어요."],
+  ["축제 날 손님이 20분씩 기다리는 걸 보고 메뉴를 4개로 줄이자고 제안했고, 둘째 날은 대기 시간이 10분 정도로 줄었습니다.", 1, "내가 한 행동 → 숫자 → 나아진 것이 보여요."],
+  ["고졸이지만 입사 후 열심히 배우겠습니다.", 0, "나를 낮추는 말이에요. 대신 내가 준비한 것을 써요."],
+  ["제과 실습에서 반죽 무게가 매번 달라지자 g 단위 계량표를 만들어, 조원 모두 같은 크기로 구울 수 있었습니다.", 1, "작은 실습이라도 장면과 결과가 구체적이에요."],
+];
+st.fQMode = st.fQMode || "def";
+st.fCnt = st.fCnt || 1;
+JA.addText(["fJob", "fCo", "fFinal1", "fFinal2"]);
+const ad = () => (JA.ad ? JA.ad() : {});
+const coQs = () => (ad().qs || []);
+const job = () => v("fJob") || (JA.certJob ? JA.certJob() : "") || JA.pickJob();
+const company = () => v("fCo") || ad().company || "";
+const qs = () => {
+  if (st.fQMode === "co" && coQs().length) { const c = coQs(); return [c[0], c[1] || DEF[1]]; }
+  return DEF;
+};
+const me = () => st.sid === "open" ? ["특성화고 2학년"] : [F(JA.school(), "학교"), " ", F(JA.major(), "학과"), " 2학년"];
+const qLines = () => qs().map((q, i) => (i + 1) + ". " + q[0] + " (공백 포함 " + q[1] + "자 안팎)").join("\n");
+const RULES = "\n\n[규칙]\n- 내가 말하지 않은 경험, 숫자, 역할, 결과는 지어내지 말고 [확인 필요]로 남겨 줘.\n- 회사 정보는 소스나 내가 말한 것만 써. 없으면 [회사 정보 확인 필요]로 남겨 줘.\n- \"안정적이라서\", \"어릴 때부터 꿈이었다\", \"고졸이지만·부족하지만\", 자격증 이름만 나열하기는 쓰지 마. 대신 내가 준비한 것을 써 줘.\n- 고등학생다운 솔직한 말투로 써 줘. 내 이름, 학교 이름은 넣지 마.\n- 다 쓰면 내가 확인해야 할 문장(숫자·역할·결과)을 목록으로 보여 줘.";
+const OUT = "\n\n[3단계: 보여 주기] 아래 제목 그대로 보여 줘.\n■ 경험 카드: 표 (경험 제목 / 상황 / Z 내가 한 행동 / Y 숫자·전후 비교 / X 나아진 것 / 배운 점)\n■ 문항 1 답: 첫 문장은 결론부터. [Z 내가 한 행동]을 해서 [Y 숫자·전후 비교]만큼 [X 나아진 것]을 이뤘다는 흐름이 들어가게.\n■ 문항 2 답: A(내 경험) → B(이 회사·직무에 필요한 것) → C(입사 후 하고 싶은 일) 흐름. '왜 지원했는가' 중심으로 쓰고, 입사 후 목표는 마지막 한두 문장으로.\n답마다 끝에 공백 포함 글자 수를 적어 줘. 한 경험을 두 문항에 겹쳐 쓰지 마.";
+const head = () => ["너는 특성화고 학생의 취업을 돕는 '취업 코치'야.\n나는 ", ...me(), "이고, '", F(job(), "지원 직무"), "' 직무로 '", F(company(), "회사 또는 회사 종류"), "'에 지원하려고 해.\n"];
+const PF3 = () => [...head(), "이 노트북의 소스에는 내가 1·2차시에 AI와 나눈 대화(직무 상담, 자격증·채용 정보)와 내 자기소개서 양식이 들어 있어. 이 대화를 재료로 양식을 채우는 걸 도와줘.\n\n[문항]\n", qLines(),
+  "\n\n[1단계: 재료 확인]\n소스의 대화를 먼저 읽고, 문항마다 표로 보여 줘: 문항 / 대화에 이미 있는 재료(어느 대화에서 나왔는지) / 아직 없는 재료.\n표를 보여 준 뒤 \"이제 없는 것만 물어볼게요\"라고 말해 줘.\n\n[2단계: 빈칸 인터뷰]\n- 없는 재료만, 한 번에 하나씩, 고등학생이 이해할 수 있는 쉬운 말로 물어봐 줘. 내가 답하기 전에는 다음 질문으로 넘어가지 마. 문항마다 질문은 최대 2개야.\n- 문항 1은 '내가 한 행동'이나 '숫자·전후 비교'가 빠졌을 때만 물어봐 줘.\n- 문항 2는 ① 이 회사·직무가 하는 일 중 관심 가는 것 ② 그 일과 관련해 학교에서 해 본 실습·수업·자격증 준비 중에서 대화에 없는 것만 물어봐 줘.", OUT, RULES];
+const PF3b = () => [...head(), "내가 올린 파일은 내 자기소개서 양식이야. 앞 시간의 대화는 없으니 처음부터 인터뷰해서 양식을 채우는 걸 도와줘.\n\n[문항]\n", qLines(),
+  "\n\n[1단계: 경험 고르기]\n\"1. 전공 실습 2. 수업·조별 과제 3. 자격증 준비 4. 현장실습 5. 아르바이트 6. 학교 행사·봉사\" 중에서 쓸 경험을 번호로 고르게 해 줘.\n\n[2단계: 인터뷰]\n- 질문은 한 번에 하나씩, 쉬운 말로 해 줘. 내가 답하기 전에는 다음 질문으로 넘어가지 마.\n- 문항 1: \"그때 무슨 일이 있었고, 너는 뭘 했어?\"로 시작하고, 내가 한 행동이나 결과가 빠졌을 때만 하나 더 물어봐 줘.\n- 문항 2: ① 이 회사·직무가 하는 일 중 관심 가는 것 ② 그 일과 관련해 학교에서 해 본 실습·수업·자격증 준비, 두 가지만 물어봐 줘.", OUT, RULES];
+const PF5 = () => ["너는 '", F(company(), "회사"), "' '", F(job(), "지원 직무"), "' 면접관이야. 아래는 내가 고친 자기소개서야.\n- 꼬리질문을 한 번에 하나씩, 총 3개 해 줘. 숫자·역할·결과가 들어간 문장부터 물어봐 줘.\n- 내가 답할 때마다 좋은 점 1개와 보완할 점 1개를 짧게 알려 줘.\n- 마지막에 내가 대답하기 어려웠던 문장을 알려 주고, 어떻게 고치면 좋을지 질문으로만 알려 줘. 대신 고쳐 쓰지는 마.\n\n[고친 자기소개서 붙여 넣기]"];
+
+function renderStatic() {
+  if (!$("fVote")) return;
+  if (!$("fVote").dataset.done) {
+    $("fVote").dataset.done = 1;
+    $("fVote").innerHTML = VOTES.map((x, i) => '<div class="fv" data-fv="' + i + '"><p class="fq"><b>' + (i + 1) + '.</b> "' + esc(x[0]) + '"</p><button class="chip" type="button" data-fvbtn="' + i + '">정답 보기</button><p class="fa ' + (x[1] ? "pass" : "fail") + '" hidden>' + (x[1] ? "⭕ 통과" : "❌ 탈락") + " · " + esc(x[2]) + "</p></div>").join("");
+  }
+  const has = coQs().length;
+  if (!has && st.fQMode === "co") st.fQMode = "def";
+  $("fQMode").innerHTML = '<button class="tab" type="button" data-fqm="def" aria-selected="' + (st.fQMode === "def") + '">기본 2문항 (양식 그대로)</button>' +
+    (has ? '<button class="tab" type="button" data-fqm="co" aria-selected="' + (st.fQMode === "co") + '">2차시 회사 문항 (' + esc(ad().company) + ")</button>" : '<span class="note">2차시에서 회사 공고를 고르면 그 회사 문항도 고를 수 있어요</span>');
+  $("fCoQs").innerHTML = '<div class="fqs">' + qs().map((q, i) => "<p><b>문항 " + (i + 1) + ".</b> " + esc(q[0]) + ' <span class="note">' + q[1] + "자</span></p>").join("") + "</div>" +
+    (st.fQMode === "co" ? '<p class="note">회사 문항으로 바꿨다면 양식의 문항 제목도 똑같이 고쳐 써요.</p>' : "");
+  document.querySelectorAll("[data-fcnt]").forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.fcnt === st.fCnt)));
+  $("fFinal1").hidden = st.fCnt !== 1; $("fFinal2").hidden = st.fCnt !== 2;
+}
+function count() {
+  const el = $("fFinal" + st.fCnt); if (!el) return;
+  const t = el.value || "", all = [...t.replace(/\r/g, "")].length, nospace = [...t.replace(/\s/g, "")].length, max = qs()[st.fCnt - 1][1];
+  const pct = Math.min(100, Math.round(all / max * 100)), over = all > max;
+  $("fCounter").innerHTML = '<div class="cnums"><span>문항 ' + st.fCnt + '</span><span>공백 포함 <b>' + all + "</b>자</span><span>공백 제외 <b>" + nospace + "</b>자</span><span>기준 <b>" + max + "</b>자</span></div>" +
+    '<div class="cbar"><i style="width:' + pct + "%" + (over ? ";background:#c5221f" : "") + '"></i></div><p class="note">' + (over ? "⚠️ " + (all - max) + "자 넘었어요. 줄여야 해요." : all >= max * 0.9 ? "✅ 기준에 잘 맞아요. 양식의 글자 수 칸에 " + all + "자라고 적어요." : "기준의 90% 이상 채우면 좋아요. " + (Math.ceil(max * 0.9) - all) + "자 더.") + "</p>";
+}
+function renderPrompts() {
+  if (!$("pf3")) return;
+  if (!$("fJob").value) $("fJob").placeholder = job() ? job() + " (앞 차시에서 불러옴)" : "예: 호텔 프런트";
+  if (!$("fCo").value) $("fCo").placeholder = ad().company ? ad().company + " (2차시에서 불러옴)" : "예: ○○호텔 또는 호텔";
+  $("fBox").innerHTML = "📄 직무: <b>" + esc(job() || "아직 없음") + "</b> · 회사: <b>" + esc(company() || "아직 없음") + "</b> · 문항: <b>" + (st.fQMode === "co" ? "2차시 회사 문항" : "기본 2문항") + "</b>";
+  [["pf3", PF3], ["pf3b", PF3b], ["pf5", PF5]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
+  count();
+}
+JA.staticHooks.push(renderStatic);
+JA.promptHooks.push(renderPrompts);
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.fvbtn) { const box = b.parentElement; box.querySelector(".fa").hidden = false; b.hidden = true; }
+  else if (b.dataset.fqm) { st.fQMode = b.dataset.fqm; JA.rerender(); }
+  else if (b.dataset.fcnt) { st.fCnt = +b.dataset.fcnt; JA.rerender(); }
+  else if (b.dataset.adidx || b.dataset.admode || b.dataset.sid) { JA.rerender(); }
+});
+document.addEventListener("input", (e) => { if (e.target.id === "fFinal1" || e.target.id === "fFinal2") count(); });
+JA.rerender();
+}
+
+{
 const JA = window.JA;
 const { esc, $ } = JA;
 const KIT = [
@@ -2457,8 +2728,10 @@ const STEPS3 = [
 let cur3 = "";
 const setVal = (id, val) => { const el = $(id); if (el) el.value = val; };
 function render3() {
-  const box = $("t3Personas"); if (!box || !JA.P2) return;
-  box.innerHTML = JA.P2.map((x, i) => { const e = E3[x.id] || ["", ""]; return '<button class="cbtn" type="button" data-p3="' + x.id + '" aria-pressed="' + (x.id === cur3) + '"><span class="pnum">' + (i + 1) + '번</span><h3>' + esc(x.name) + '</h3><span class="meta">3차시 경험: ' + esc(e[0] + (e[1] ? " · " + e[1] : "")) + "</span></button>"; }).join("");
+  if (!JA.P2) return;
+  const html = JA.P2.map((x, i) => { const e = E3[x.id] || ["", ""]; return '<button class="cbtn" type="button" data-p3="' + x.id + '" aria-pressed="' + (x.id === cur3) + '"><span class="pnum">' + (i + 1) + '번</span><h3>' + esc(x.name) + '</h3><span class="meta">3차시 경험: ' + esc(e[0] + (e[1] ? " · " + e[1] : "")) + "</span></button>"; }).join("");
+  ["t3Personas", "t4Personas"].forEach((id) => { const el = $(id); if (el) el.innerHTML = html; });
+  if (!$("t3Guide")) return;
   $("t3Guide").innerHTML = cur3 ? '<p class="note">학교·학과, 경험, 경험 한 줄, 직무가 이 학생처럼 채워졌어요. 2차시 예시 공고도 함께 골라져서 4단계(회사 맞춤)까지 이어서 볼 수 있어요.</p>' +
     '<div class="tablewrap"><table><tr><th>순서</th><th>할 일</th><th>확인할 것</th></tr>' +
     STEPS3.map((r) => "<tr>" + r.map((c, i) => "<td>" + (i === 0 ? "<b>" + esc(c) + "</b>" : esc(c)) + "</td>").join("") + "</tr>").join("") + "</table></div>" : "";
@@ -2469,7 +2742,7 @@ document.addEventListener("click", (e) => {
     const p = JA.P2.find((x) => x.id === b.dataset.p3); if (!p) return; cur3 = p.id;
     JA.applyP2(p.id);
     const ex = E3[p.id] || ["", ""];
-    st.eExp = ex[0]; setVal("eExpLine", ex[1]); setVal("eJob", p.job);
+    st.eExp = ex[0]; setVal("eExpLine", ex[1]); setVal("eJob", p.job); setVal("fJob", p.job);
     JA.rerender(); render3();
   } else if (b.id === "t3Reset") {
     try { localStorage.removeItem("jaJikmu"); } catch (err) {}
@@ -2760,7 +3033,7 @@ out.addEventListener("click", (e) => {
 })();
 
 {
-const VIEWS = ["home", "jikmu", "cert", "essay", "prompt", "gift"];
+const VIEWS = ["home", "jikmu", "cert", "essay", "essay2", "prompt", "gift"];
 const show = () => {
   const h = location.hash.slice(1);
   let view = VIEWS.includes(h) ? h : null, target = null;
