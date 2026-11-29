@@ -470,6 +470,27 @@ body.nbmode .docs-only{display:none!important}
 #tOn button{border:0;background:#c5221f;color:#fff;border-radius:10px;padding:5px 10px;font-family:inherit;cursor:pointer}
 #tMsg{position:absolute;right:0;bottom:46px;white-space:nowrap;font-size:.85rem;font-weight:700;border-radius:10px;padding:0}
 #tMsg.ok{background:#0B3D2E;color:#fff;padding:6px 12px}#tMsg.bad{background:#c5221f;color:#fff;padding:6px 12px}
+
+.ws-three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ws-hot{border-top-color:#1DB97C;box-shadow:0 0 0 2px #86BC25,0 10px 24px rgba(11,61,46,.14)}
+.ws-three .ws-card:last-child{border-top-color:#1DB97C}
+.ws-school{margin-top:12px;background:#EEF7E6;border-radius:10px;padding:8px;font-size:.88rem;font-weight:700;color:#1F7A3A}
+.ws-leaves.ws-desc span{display:flex;flex-direction:column;gap:4px}.ws-leaves small{font-weight:500;color:#4a5068;font-size:.85rem}
+.ws-quiz.quiz{background:none;border-radius:0;display:none;gap:0}.ws-quiz.quiz.on{display:block}
+.ws-qa{margin-top:10px;font-size:1.3rem;font-weight:900}.ws-qa .q{display:inline-block;width:44px;height:44px;line-height:44px;border-radius:50%;background:#0B3D2E;color:#B9E26A}
+.ws-quiz.revealed p.ws-take.ans{display:block}
+@media (max-width:760px){.ws-three{grid-template-columns:1fr}}
+
+.wslides p.ws-take{margin:22px 0 0}
+.ws-quiz p.ws-take.ans{color:#fff;font-weight:500}
+.ws-flow{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:center}
+.ws-arrow{font-size:2rem;color:#86BC25;font-weight:900}
+.ws-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ws-steps>div{background:#fff;border-radius:18px;padding:18px;text-align:center;box-shadow:0 6px 18px rgba(11,61,46,.08)}
+.ws-steps>div>span{display:inline-block;width:38px;height:38px;line-height:38px;border-radius:50%;background:linear-gradient(135deg,#86BC25,#1DB97C);color:#fff;font-weight:900;margin-bottom:6px}
+.ws-steps b{display:block;font-size:1.2rem;color:#0B3D2E}.ws-steps p{margin:.4rem 0 0;color:#4a5068;font-size:.93rem;line-height:1.55}
+@media (max-width:760px){.ws-flow,.ws-steps{grid-template-columns:1fr}.ws-arrow{text-align:center;transform:rotate(90deg)}}
+.ws-steps p b{display:inline;font-size:inherit;color:#0B3D2E}
 </style>
 </head>
 <body>
@@ -569,24 +590,58 @@ body.nbmode .docs-only{display:none!important}
   <div class="m-body">
     <p class="teacher-only"><a class="linkbtn" href="https://canva.link/jd6pyrdo6c7wsed" target="_blank" rel="noopener">👩‍🏫 직무 이해 슬라이드 열기 (선생님만) ↗</a></p>
     <div class="introimg"><img src="img/jikmu_intro.jpg" alt="돋보기로 '직무'를 들여다보는 모습과 나침반"></div>
-    <div class="tablewrap"><table>
-      <tr><th>구분</th><th>뜻</th><th>학교로 바꾸면</th></tr>
-      <tr><td><b>회사(업종)</b></td><td>어떤 종류의 회사인가</td><td>○○고등학교 (교육)</td></tr>
-      <tr><td><b>직업</b></td><td>어떤 업종에서 어떤 일을 하는 것</td><td>선생님</td></tr>
-      <tr><td><b>직무</b></td><td>입사 후 회사에서 내가 맡는 일</td><td>수업, 담임, 행정 업무</td></tr>
-    </table></div>
-    <div class="say"><b>같은 회사, 다른 직무.</b> 호텔 안에도 객실관리, 접객서비스, 연회관리는 서로 다른 일이에요.<br><b>같은 직무, 다른 회사.</b> 인사 담당자는 유통 회사에도, 인터넷 회사에도 있어요. 하지만 뽑는 사람과 하는 일이 회사마다 달라요.</div>
-    <div class="say"><b>직무는 또 쪼개져요.</b> 예를 들어 '인사' 직무 안에는 사람을 뽑고 평가하는 일(인적자원관리)과, 교육하고 키우는 일(인적자원개발)이 있어요. 직무 이름만 보고 고르지 말고 <b>하루에 실제로 하는 일</b>을 봐요.</div>
-    <div class="quiz" id="quiz1">
-      <h3>퀴즈: 이 사람의 직무는? <span class="note">하루 일과를 읽고 채팅창에 직무 이름을 적어 보세요</span></h3>
-      <div class="tablewrap"><table>
-        <tr><th>하루 일과</th><th>직무</th><th>일하는 곳</th></tr>
-        <tr><td>① 손님이 머무는 방의 예약·배정·정비 상태를 챙겨요</td><td><span class="ans">객실관리</span><span class="q">?</span></td><td>호텔</td></tr>
-        <tr><td>② 만든 식품이 기준에 맞는지 검사하고 기록해요</td><td><span class="ans">식품품질관리</span><span class="q">?</span></td><td>식품 공장</td></tr>
-        <tr><td>③ 만든 화장품이 기준에 맞는지 검사해요</td><td><span class="ans">화장품품질관리</span><span class="q">?</span></td><td>화장품 회사</td></tr>
-      </table></div>
-      <p class="ans">💡 ②와 ③은 둘 다 <b>품질관리</b>인데 일하는 곳이 달라요. <b>같은 직무, 다른 업종</b>이에요. 그래서 직업 = 업종 + 직무예요.</p>
-      <p class="teacher-only"><button class="chip" type="button" data-reveal="quiz1">👩‍🏫 정답 보기 (선생님)</button></p>
+    <div class="wslides" data-wslides>
+      <div class="ws-top"><span>🧩 직무가 뭐예요?</span><span class="ws-count"></span></div>
+      <div class="ws-stage">
+        <section class="ws-slide on">
+          <h3 class="ws-title"><span class="ws-no">01</span><span>회사 · 직업 · <em>직무</em></span></h3>
+          <div class="ws-three">
+            <div class="ws-card"><div class="ws-ic">🏢</div><div class="ws-big">회사(업종)</div><p>어떤 종류의 회사인가</p><div class="ws-school">🏫 ○○고등학교 (교육)</div></div>
+            <div class="ws-card"><div class="ws-ic">🧑‍💼</div><div class="ws-big">직업</div><p>어떤 업종에서<br>어떤 일을 하는 것</p><div class="ws-school">🏫 선생님</div></div>
+            <div class="ws-card ws-hot"><div class="ws-ic">🛠️</div><div class="ws-big">직무</div><p>입사 후 회사에서<br><b>내가 맡는 일</b></p><div class="ws-school">🏫 수업, 담임, 행정 업무</div></div>
+          </div>
+          <p class="ws-take">👉 학교로 바꿔 보면 쉬워요. <b>직업 = 업종 + 직무</b></p>
+        </section>
+        <section class="ws-slide">
+          <h3 class="ws-title"><span class="ws-no">02</span><span>같은 회사, <em>다른 직무</em></span></h3>
+          <div class="ws-tree">
+            <div class="ws-root">🏨 호텔</div>
+            <div class="ws-lines"></div>
+            <div class="ws-leaves"><span>객실관리</span><span>접객서비스</span><span>연회관리</span></div>
+          </div>
+          <p class="ws-take">👉 같은 호텔 안에서도 <b>서로 다른 일</b>이에요</p>
+        </section>
+        <section class="ws-slide">
+          <h3 class="ws-title"><span class="ws-no">03</span><span>같은 직무, <em>다른 회사</em></span></h3>
+          <div class="ws-tree">
+            <div class="ws-root">🧑‍💼 인사 담당자</div>
+            <div class="ws-lines"></div>
+            <div class="ws-leaves"><span>🛒 유통 회사</span><span>💻 인터넷 회사</span></div>
+          </div>
+          <p class="ws-take">👉 직무 이름은 같아도 <b>뽑는 사람과 하는 일</b>이 회사마다 달라요</p>
+        </section>
+        <section class="ws-slide">
+          <h3 class="ws-title"><span class="ws-no">04</span><span>직무는 <em>또 쪼개져요</em></span></h3>
+          <div class="ws-tree">
+            <div class="ws-root">📂 '인사' 직무</div>
+            <div class="ws-lines"></div>
+            <div class="ws-leaves ws-desc"><span>인적자원관리<small>사람을 뽑고 평가하는 일</small></span><span>인적자원개발<small>교육하고 키우는 일</small></span></div>
+          </div>
+          <p class="ws-take">👉 직무 이름만 보고 고르지 말고 <b>하루에 실제로 하는 일</b>을 봐요</p>
+        </section>
+        <section class="ws-slide quiz ws-quiz" id="quiz1">
+          <h3 class="ws-title"><span class="ws-no">Q</span><span>이 사람의 <em>직무</em>는?</span></h3>
+          <p class="note" style="margin:-12px 0 16px">하루 일과를 읽고 채팅창에 직무 이름을 적어 보세요</p>
+          <div class="ws-three">
+            <div class="ws-card"><div class="ws-ic">🏨</div><p>① 손님이 머무는 방의<br>예약·배정·정비 상태를 챙겨요</p><div class="ws-qa"><span class="q">?</span><span class="ans">객실관리</span></div><div class="ws-school">일하는 곳 · 호텔</div></div>
+            <div class="ws-card"><div class="ws-ic">🏭</div><p>② 만든 식품이 기준에 맞는지<br>검사하고 기록해요</p><div class="ws-qa"><span class="q">?</span><span class="ans">식품품질관리</span></div><div class="ws-school">일하는 곳 · 식품 공장</div></div>
+            <div class="ws-card"><div class="ws-ic">🧴</div><p>③ 만든 화장품이<br>기준에 맞는지 검사해요</p><div class="ws-qa"><span class="q">?</span><span class="ans">화장품품질관리</span></div><div class="ws-school">일하는 곳 · 화장품 회사</div></div>
+          </div>
+          <p class="ans ws-take">💡 ②와 ③은 둘 다 <b>품질관리</b>인데 일하는 곳이 달라요. <b>같은 직무, 다른 업종</b>이에요. 그래서 직업 = 업종 + 직무예요.</p>
+          <p class="teacher-only" style="margin:14px 0 0"><button class="chip" type="button" data-reveal="quiz1">👩‍🏫 정답 보기 (선생님)</button></p>
+        </section>
+      </div>
+      <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
     </div>
   </div>
 </article>
@@ -640,6 +695,57 @@ body.nbmode .docs-only{display:none!important}
       <p style="margin:.5rem 0 0"><a class="linkbtn" href="https://share.gemini.google/OO96j0oUD9ql" target="_blank" rel="noopener">💬 예시 대화 보기 ↗</a></p></div>
     <div class="introimg"><img src="img/step3_guide.jpg" alt="3단계 순서: ① 학교·학과 선택 ② 관심 분야·담아 둔 직무·내 경험 선택 ③ 완성된 프롬프트를 복사해 Gemini나 ChatGPT 새 대화창에 붙여 넣기. 이 대화창은 4단계에서 다시 쓰니 닫지 마세요." loading="lazy"></div>
     <div class="introimg gapafter"><img src="img/step3_modes.jpg" alt="② 지금 내 마음 고르기. 상태 1: 아직 하고 싶은 일을 모르겠어요 → AI 질문 5개, 맞춤형 직무 3개 추천. 상태 2: 가고 싶은 곳(분야)은 있어요 → 그 분야 세부 직무 탐색, 1개 추천. 상태 3: 하고 싶은 일(직무)이 있어요 → 나와 맞는지 확인, 더 준비할 것 점검." loading="lazy"></div>
+    <div class="wslides" data-wslides>
+      <div class="ws-top"><span>🛠 작업대 사용법 · 먼저 보고 따라 해요</span><span class="ws-count"></span></div>
+      <div class="ws-stage">
+        <section class="ws-slide on">
+          <h3 class="ws-title"><span class="ws-no">01</span><span>왼쪽에서 고르면, <em>오른쪽이 완성돼요</em></span></h3>
+          <div class="ws-flow">
+            <div class="ws-card"><div class="ws-ic">👈</div><div class="ws-big">왼쪽: 고르기</div><p>① 학교·학과<br>② 지금 내 마음<br>③ 가고 싶은 분야<br>④ 내 경험 (선택)</p></div>
+            <div class="ws-arrow">➜</div>
+            <div class="ws-card ws-hot"><div class="ws-ic">📝</div><div class="ws-big">오른쪽: 프롬프트</div><p>고른 내용이 <b style="color:#c5221f">빨간 글씨</b>로 들어가요<br>노란 <b>[칸]</b>은 아직 안 고른 곳</p></div>
+          </div>
+          <p class="ws-take">👉 글을 직접 쓰지 않아도 돼요. <b>버튼만 고르면</b> 프롬프트가 완성돼요</p>
+        </section>
+        <section class="ws-slide">
+          <h3 class="ws-title"><span class="ws-no">02</span><span>② <em>지금 내 마음</em> 고르기</span></h3>
+          <div class="ws-three">
+            <div class="ws-card"><div class="ws-ic">🤔</div><div class="ws-big">아직 모르겠어요</div><p>AI가 묻는 질문에 답하면<br><b>직무 3개</b>를 추천받아요</p></div>
+            <div class="ws-card"><div class="ws-ic">🏨</div><div class="ws-big">가고 싶은 곳이 있어요</div><p>그곳에 어떤 직무가 있는지 보고<br><b>직무 1개</b>를 추천받아요</p></div>
+            <div class="ws-card"><div class="ws-ic">☕</div><div class="ws-big">하고 싶은 일이 있어요</div><p>나와 맞는지,<br><b>무엇을 더 준비할지</b> 알아봐요</p></div>
+          </div>
+          <p class="ws-take">👉 정답은 없어요. <b>지금 내 마음</b>과 가장 가까운 것 하나만</p>
+        </section>
+        <section class="ws-slide">
+          <h3 class="ws-title"><span class="ws-no">03</span><span>③ 분야 · ④ 경험 <em>고르기</em></span></h3>
+          <div class="ws-two">
+            <div class="ws-card"><div class="ws-ic">🗂️</div><b>③ 가고 싶은 분야</b><p>"재미있겠다" 싶은 칸을 눌러요<br>칸 아래 작은 글씨는 <b>NCS 직무 이름</b></p></div>
+            <div class="ws-vs">+</div>
+            <div class="ws-card"><div class="ws-ic">🏅</div><b>④ 내 경험 (선택)</b><p>있는 것만 눌러요<br>예시 버튼을 눌러 <b>한 줄</b>로 채워도 돼요</p></div>
+          </div>
+          <p class="ws-take">👉 경험이 들어가면 AI가 <b>나에게 맞춘</b> 추천을 해 줘요</p>
+        </section>
+        <section class="ws-slide">
+          <h3 class="ws-title"><span class="ws-no">04</span><span>복사 → 붙여 넣기 → <em>말하듯 답하기</em></span></h3>
+          <div class="ws-steps">
+            <div><span>1</span><b>복사</b><p>프롬프트 오른쪽 위<br><b>복사</b> 버튼</p></div>
+            <div><span>2</span><b>붙여 넣기</b><p>Gemini나 ChatGPT<br><b>새 대화창</b>에</p></div>
+            <div><span>3</span><b>답하기</b><p>AI가 <b>한 번에 하나씩</b> 물어요<br>짧게, 솔직하게</p></div>
+          </div>
+          <p class="ws-take">👉 모르면 <b>"모르겠어"</b>, 추천이 별로면 <b>"다른 직무 3개 더"</b>라고 해도 돼요</p>
+        </section>
+        <section class="ws-slide">
+          <h3 class="ws-title"><span class="ws-no">05</span><span>결과가 나오면 <em>이렇게 해요</em></span></h3>
+          <div class="ws-three">
+            <div class="ws-card"><div class="ws-ic">🔎</div><div class="ws-big">근거 읽기</div><p>표의 <b>'내 대답 중 근거'</b> 칸을 읽어요<br>근거가 약한 추천은 지워도 돼요</p></div>
+            <div class="ws-card"><div class="ws-ic">💬</div><div class="ws-big">말해 두기</div><p>끌리는 직무가 있으면<br>"나는 ○○가 제일 끌려."</p></div>
+            <div class="ws-card ws-hot"><div class="ws-ic">🚪</div><div class="ws-big">닫지 않기</div><p>대화창은 그대로!<br><b>4단계</b>에서 이어서 카드를 만들어요</p></div>
+          </div>
+          <p class="ws-take">👉 이제 아래 작업대에서 <b>직접 해 봐요</b> ⬇️</p>
+        </section>
+      </div>
+      <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
+    </div>
     <div class="teacher-only tpanel">
       <h4>🧪 선생님 테스트: 가상 학생 고르기 <span class="note">선생님 모드에서만 보여요. 사전 설문(46명) 응답 경향으로 만든 가상 학생이에요</span></h4>
       <p><button class="chip" type="button" id="tReset">🧹 테스트 값 모두 지우기 (새로 시작)</button></p>
