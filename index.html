@@ -564,6 +564,11 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 
 .fgal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fgal a{display:block;text-decoration:none;color:inherit}.fgal img{width:100%;height:300px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:10px;background:#fff}.fgal span{display:block;font-size:.85rem;text-align:center;margin-top:4px;color:var(--muted,#555)}@media (max-width:760px){.fgal{grid-template-columns:1fr}.fgal img{height:auto;max-height:420px}}
 .fslider{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px}.fsl{display:none;margin:0;text-align:center}.fsl.on{display:block}.fsl img{max-width:100%;max-height:640px;border:1px solid var(--line);border-radius:8px}.fsl figcaption{margin-top:6px;font-size:.95rem}.fsl-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}.fsl-dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#cfd8cf;margin:0 3px;cursor:pointer}.fsl-dots i.on{background:var(--g,#2f7d32)}
+.form-ws .ws-map{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.form-ws .ws-map p{margin:.4rem 0 0;font-size:.95rem}
+.ws-pic{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:24px;align-items:center}.ws-pic img{width:100%;max-height:420px;object-fit:contain;object-position:top;background:#fff;border:1px solid #dfe9dc;border-radius:12px;box-shadow:0 6px 18px rgba(11,61,46,.08)}
+.ws-pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}.ws-pts li{background:#fff;border-left:5px solid #86BC25;border-radius:12px;padding:12px 16px;font-size:1.1rem;box-shadow:0 4px 12px rgba(11,61,46,.06)}.ws-pts li.ws-warn{border-left-color:#E0533D;background:#FFF4F1}.ws-q4 li span{color:#1F7A3A;font-weight:700}
+.ws-links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.ws-links a{text-decoration:none;color:inherit}.ws-links a:hover{transform:translateY(-2px)}
+@media (max-width:760px){.form-ws .ws-map{grid-template-columns:1fr 1fr}.ws-pic{grid-template-columns:1fr}.ws-links{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1684,60 +1689,71 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
       <li>자소서 칸은 비워 둬요. 문항은 다음 단계에서 회사를 고르면 정해져요.</li>
     </ol>
     <details class="gdocs freal"><summary>📑 실제 회사 양식은 어떻게 생겼을까?</summary>
-      <p>회사마다 양식은 조금씩 달라도 <b>뼈대는 거의 같아요.</b> 공공기관이 쓰는 NCS 기반 입사지원서는 <b>인적사항 · 교육사항 · 자격사항 · 경력(경험)사항</b>과 <b>자기소개서</b>로 되어 있어요.</p>
-      <div class="tablewrap"><table>
-        <tr><th>실제 입사지원서</th><th>무엇을 쓰나요</th><th>오늘 우리 양식</th></tr>
-        <tr><td><b>인적사항</b></td><td>이름, 연락처 등 최소 정보</td><td>수업에서는 안 써요 (개인정보라서)</td></tr>
-        <tr><td><b>교육사항</b></td><td>학교에서 배운 과목, 직업교육</td><td>맨 위 표 "기억나는 전공 실습·수업"</td></tr>
-        <tr><td><b>자격사항</b></td><td>직무와 관련된 자격증</td><td>맨 위 표 "가진 자격증 / 준비 중인 자격증"</td></tr>
-        <tr><td><b>경력사항</b></td><td>돈(보수)을 받고 일한 것 (아르바이트, 현장실습)</td><td>맨 위 표 "아르바이트·현장실습·봉사"</td></tr>
-        <tr><td><b>경험사항</b></td><td>보수 없이 한 활동 (동아리, 봉사, 대회)</td><td>맨 위 표 "동아리·학교 행사·대회"</td></tr>
-        <tr><td><b>자기소개서</b></td><td>회사가 정한 문항 (지원동기, 직무 경험, 협업 등)</td><td><b>문항 1 · 2</b></td></tr>
-      </table></div>
-      <p class="note">회사마다 <b>문항 수와 글자 수는 달라요.</b> 이번에 고를 회사들만 봐도 1문항(KT&amp;G)부터 5문항(한국전력기술)까지 있어요. 오늘 쓴 답과 경험은 실제로 지원할 때 그 회사 칸에 <b>옮겨서 고쳐 쓰면</b> 돼요.</p>
-      <h4 style="margin:1rem 0 .4rem">🖼 실제 자기소개서 양식 예시 ① 고용노동부 직무능력중심 표준 양식 <span class="note">이력서 2쪽 + 자기소개서 1쪽</span></h4>
-      <div class="fslider" data-i="0">
-        <div class="fsl-stage">
-        <figure class="fsl on"><a href="img/moel_resume.jpg" target="_blank" rel="noopener" title="새 창에서 크게 보기"><img src="img/moel_resume.jpg" alt="고용노동부 직무 능력 중심 채용 입사지원서(이력서) 표준 양식 1쪽: 인적사항, 교육사항, 자격사항, 어학사항" loading="lazy"></a><figcaption><b>1 / 3</b> · 이력서 1쪽 · 인적·교육·자격·어학</figcaption></figure>
-        <figure class="fsl"><a href="img/moel_resume2.jpg" target="_blank" rel="noopener" title="새 창에서 크게 보기"><img src="img/moel_resume2.jpg" alt="이력서 2쪽: 경험 혹은 경력사항 표, 직무관련 기타 활동, 사실 확인 서명란과 허위 작성 시 합격 취소 안내" loading="lazy"></a><figcaption><b>2 / 3</b> · 이력서 2쪽 · 경험·경력·기타 활동</figcaption></figure>
-        <figure class="fsl"><a href="img/moel_essay.jpg" target="_blank" rel="noopener" title="새 창에서 크게 보기"><img src="img/moel_essay.jpg" alt="고용노동부 직무 능력 중심 채용 입사지원서(자기소개서) 표준 양식: 지원동기, 전문성을 키운 교육·경험, 갈등 해결 경험(대인관계 능력), 가장 힘들었던 상황 해결(문제해결능력) 4문항" loading="lazy"></a><figcaption><b>3 / 3</b> · 자기소개서 · 4문항</figcaption></figure>
+    <div class="wslides form-ws" data-wslides>
+    <div class="ws-top"><span>📑 실제 회사 양식 미리 보기</span><span class="ws-count"></span></div>
+    <div class="ws-stage">
+      <section class="ws-slide on">
+        <h3 class="ws-title"><span class="ws-no">01</span><span>회사 양식, <em>뼈대는 거의 같아요</em></span></h3>
+        <div class="ws-map">
+          <div class="ws-card ws-dim"><div class="ws-ic">🪪</div><div class="ws-big">인적사항</div><p>오늘은 안 써요<br><small>(개인정보)</small></p></div>
+          <div class="ws-card"><div class="ws-ic">📚</div><div class="ws-big">교육사항</div><p>전공 실습·수업</p></div>
+          <div class="ws-card"><div class="ws-ic">🏅</div><div class="ws-big">자격사항</div><p>가진·준비 중인 자격증</p></div>
+          <div class="ws-card"><div class="ws-ic">🧩</div><div class="ws-big">경험·경력</div><p>알바·동아리·봉사·대회</p></div>
+          <div class="ws-card ws-hot"><div class="ws-ic">✍️</div><div class="ws-big">자기소개서</div><p>오늘의 문항 1·2</p></div>
         </div>
-        <div class="fsl-nav"><button type="button" class="btn ghost fsl-prev" aria-label="이전 쪽">◀ 이전</button><span class="fsl-dots"><i class="on"></i><i></i><i></i></span><button type="button" class="btn fsl-next" aria-label="다음 쪽">다음 ▶</button></div>
-      </div>
-      <p class="note">◀ ▶ 버튼(또는 키보드 ← →)으로 넘겨 보고, 그림을 누르면 새 창에서 크게 볼 수 있어요.</p>
-      <div class="tablewrap"><table>
-        <tr><th>표준 양식 자기소개서 문항</th><th>오늘 우리가 하는 것</th></tr>
-        <tr><td>1. 우리 회사와 지원 직무에 <b>지원한 동기</b></td><td>문항 1 · 지원동기 (A→B→C)</td></tr>
-        <tr><td>2. 전문성을 키우려고 한 <b>교육·경험·경력</b></td><td>맨 위 표에 적은 실습·자격증·알바</td></tr>
-        <tr><td>3. 팀 과제 중 <b>갈등</b>을 풀어 본 경험 <span class="note">(대인관계 능력)</span></td><td>모둠 활동·동아리 경험을 X-Y-Z로</td></tr>
-        <tr><td>4. 가장 <b>힘들었던 상황</b>과 해결 방법 <span class="note">(문제해결능력)</span></td><td>오늘 배운 <b>X-Y-Z</b> 그대로</td></tr>
-      </table></div>
-      <p>👀 이력서 2쪽 아래를 보세요. <b>"기재된 사항이 사실과 다르거나 허위로 작성된 경우에는 합격이 취소될 수 있습니다."</b> 그래서 오늘도 <b>내 경험만, 자격증·수상은 사실만</b> 써요.</p>
-      <p class="note">자료: 고용노동부 직무 능력 중심 채용 입사지원서(이력서·자기소개서) 표준 양식을 바탕으로 한 실제 지원서 (지원구분 칸은 기관마다 달라요)</p>
-      <details class="gdocs" style="margin-top:1rem"><summary>➕ 더 보기 · ② 공공기관 NCS 양식 (문항이 많아 보여도 괜찮아요)</summary>
-      <p>😮 문항이 많죠? <b>이걸 다 쓰는 게 아니에요.</b> 회사가 이 중에서 <b>필요한 몇 개만 골라서</b> 내요. 오늘 고를 회사들도 1~5문항이에요. 그리고 묻는 건 결국 위 표준 양식의 4문항과 비슷해요.</p>
-      <div class="fsample">
-        <a href="img/ncs_essay_sample.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/ncs_essay_sample.jpg" alt="NCS 양식: 공공기관 NCS 기반 자기소개서 예시. 문항마다 [자기개발능력], [문제해결능력], [대인관계능력], [조직이해능력], [의사소통능력], [직업윤리] 같은 능력 이름이 붙어 있다" loading="lazy"></a>
-        <div>
-          <p class="note" style="margin-top:0">🔍 그림을 누르면 크게 볼 수 있어요.</p>
-          <p><b>문항 앞 [ ] 안의 말</b>은 그 문항으로 <b>어떤 능력을 보는지</b>예요.</p>
-          <ul>
-            <li><b>[문제해결능력]</b> 계획대로 안 됐을 때 끝까지 해결한 경험 → 오늘 배운 <b>X-Y-Z</b>로 써요</li>
-            <li><b>[대인관계능력]</b> 약속과 원칙을 지켜 신뢰를 쌓은 경험</li>
-            <li><b>[조직이해능력]</b> 지원 동기와 입사 후 목표 → 오늘의 <b>A→B→C</b></li>
-            <li><b>[자기개발능력]</b> 스스로 목표를 세우고 노력한 경험</li>
-          </ul>
-          <p class="note">맨 아래 "회사 선택 양식"이라고 쓰인 것처럼, 회사는 이 중에서 필요한 문항을 골라 써요. 그래서 회사마다 문항이 달라도 <b>묻는 능력은 비슷해요.</b></p>
+        <p class="ws-take">👉 오늘 양식에 쓴 것을 나중에 <b>실제 양식 칸에 옮기면</b> 돼요</p>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">02</span><span><em>경력</em>과 <em>경험</em>은 달라요</span></h3>
+        <div class="ws-two">
+          <div class="ws-card"><div class="ws-ic">💰</div><div class="ws-big">경력</div><p class="ws-quote">돈(보수)을 받고 일한 것</p><p>예) 아르바이트</p></div>
+          <div class="ws-vs">VS</div>
+          <div class="ws-card ws-hot"><div class="ws-ic">🙋</div><div class="ws-big">경험</div><p class="ws-quote">돈을 받지 않고 직접 해 본 활동</p><p>예) 동아리 · 봉사 · 대회 · 학교 행사</p></div>
         </div>
-      </div>
-      </details>
-      <h4 style="margin:1rem 0 .4rem">🔗 직접 확인해 볼 자료 3가지</h4>
-      <div class="cogrid small">
-        <a class="cbtn" href="https://www.work.go.kr/empSpt/empGuide/joinSupStt/resume.do" target="_blank" rel="noopener"><h3>① 고용24 · NCS 기반 입사지원서 안내 ↗</h3><span class="meta">공식 · 입사지원서는 인적사항·교육사항·자격사항·경력사항으로 구성. 경력 = 돈을 받고 일한 것, 경험 = 돈을 받지 않고 한 활동. 입사지원서 예시와 작성 Tip도 있어요</span></a>
-        <a class="cbtn" href="https://www.catch.co.kr/Guide/NCSGuideAtoZ3" target="_blank" rel="noopener"><h3>② 캐치 · NCS 자기소개서는 어떻게 생겼나 ↗</h3><span class="meta">민간 취업 사이트 · 자기소개서는 내 일대기가 아니라 지원 동기, 회사와 맞는지(핵심가치·인재상), 일하는 기본 능력을 묻는 문항으로 구성. 오늘 쓰는 지원동기·직무 경험 문항이 이 유형이에요</span></a>
-        <a class="cbtn" href="https://www.moel.go.kr/local/seouldongbu/info/policydata/view.do?bbs_seq=20250601103" target="_blank" rel="noopener"><h3>③ 고용노동부 · 표준 이력서·자기소개서 양식 ↗</h3><span class="meta">공식 · 채용절차법 제5조에 따라 회사들이 쓰도록 권장하는 표준 양식(응시원서·이력서·자기소개서). 페이지 아래 첨부 파일의 '미리보기'를 누르면 한글 프로그램 없이도 볼 수 있어요</span></a>
-      </div>
-      <p class="note">출처: 고용24 이력서 작성 가이드 · 캐치 NCS 채용가이드 · 고용노동부 「기초심사자료 표준양식(채용절차법)」 (공정채용기반과, 2025.6.19)</p>
+        <p class="ws-take">👉 돈을 안 받았어도 <b>"경험"으로 당당하게</b> 쓸 수 있어요</p>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">03</span><span>고용노동부 표준 양식 · <em>이력서 1쪽</em></span></h3>
+        <div class="ws-pic">
+          <a href="img/moel_resume.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/moel_resume.jpg" alt="고용노동부 직무 능력 중심 채용 입사지원서(이력서) 표준 양식 1쪽: 인적사항, 교육사항, 자격사항, 어학사항" loading="lazy"></a>
+          <ul class="ws-pts"><li><b>교육사항</b> 직무와 관련된 과목</li><li><b>자격사항</b> 자격증명 · 발급기관 · 취득일</li><li><b>어학사항</b> 없으면 비워도 돼요</li></ul>
+        </div>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">04</span><span>이력서 2쪽 · <em>경험·경력</em> 표</span></h3>
+        <div class="ws-pic">
+          <a href="img/moel_resume2.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/moel_resume2.jpg" alt="이력서 2쪽: 경험 혹은 경력사항 표(구분, 소속조직, 역할, 활동기간, 활동내용), 직무관련 기타 활동, 허위 작성 시 합격 취소 안내" loading="lazy"></a>
+          <ul class="ws-pts"><li>칸은 5개: <b>구분 · 소속 · 역할 · 기간 · 내용</b></li><li>수상·자격 같은 실적은 <b>기타 활동</b>에</li><li class="ws-warn">⚠️ 사실과 다르게 쓰면 <b>합격이 취소</b>될 수 있어요</li></ul>
+        </div>
+        <p class="ws-take">👉 그래서 <b>내 경험만, 자격증·수상은 사실만</b> 써요</p>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">05</span><span>자기소개서는 <em>딱 4문항</em></span></h3>
+        <div class="ws-pic">
+          <a href="img/moel_essay.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/moel_essay.jpg" alt="고용노동부 직무 능력 중심 채용 입사지원서(자기소개서) 표준 양식: 지원동기, 전문성을 키운 교육·경험, 갈등 해결 경험, 가장 힘들었던 상황 해결 4문항" loading="lazy"></a>
+          <ul class="ws-pts ws-q4"><li><b>①</b> 지원 동기 <span>→ 오늘 문항 · A→B→C</span></li><li><b>②</b> 교육·경험 <span>→ 맨 위 표</span></li><li><b>③</b> 갈등 해결 <span>→ X-Y-Z</span></li><li><b>④</b> 힘들었던 일 해결 <span>→ X-Y-Z</span></li></ul>
+        </div>
+        <p class="ws-take">👉 오늘 배운 <b>A→B→C</b>와 <b>X-Y-Z</b>로 4문항을 다 쓸 수 있어요</p>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">06</span><span>문항이 많은 양식을 봐도 <em>놀라지 마요</em></span></h3>
+        <div class="ws-pic">
+          <a href="img/ncs_essay_sample.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/ncs_essay_sample.jpg" alt="공공기관 NCS 기반 자기소개서 양식 예시. 문항마다 [자기개발능력], [문제해결능력], [대인관계능력] 같은 능력 이름이 붙어 있다" loading="lazy"></a>
+          <ul class="ws-pts"><li>공공기관 <b>NCS 양식</b>은 문항이 많아 보여요</li><li>회사는 이 중 <b>필요한 몇 개만</b> 골라요</li><li>오늘 고를 회사들도 <b>1~5문항</b></li><li>[ ] 안의 말 = 그 문항으로 <b>보는 능력</b></li></ul>
+        </div>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">07</span><span>더 궁금하면 <em>여기서 확인</em></span></h3>
+        <div class="ws-links">
+          <a class="ws-card" href="https://www.work.go.kr/empSpt/empGuide/joinSupStt/resume.do" target="_blank" rel="noopener"><div class="ws-ic">🏛</div><div class="ws-big">고용24 ↗</div><p>입사지원서 예시와 작성 팁</p></a>
+          <a class="ws-card" href="https://www.catch.co.kr/Guide/NCSGuideAtoZ3" target="_blank" rel="noopener"><div class="ws-ic">🔎</div><div class="ws-big">캐치 ↗</div><p>NCS 자기소개서 문항 유형</p></a>
+          <a class="ws-card" href="https://www.moel.go.kr/local/seouldongbu/info/policydata/view.do?bbs_seq=20250601103" target="_blank" rel="noopener"><div class="ws-ic">📄</div><div class="ws-big">고용노동부 ↗</div><p>표준 이력서·자기소개서 양식<br><small>첨부 파일 '미리보기'로 열기</small></p></a>
+        </div>
+      </section>
+    </div>
+    <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
+    </div>
+    <p class="note">그림을 누르면 새 창에서 크게 볼 수 있어요. · 출처: 고용24 이력서 작성 가이드, 캐치 NCS 채용가이드, 고용노동부 「기초심사자료 표준양식(채용절차법)」(2025.6.19), 고용노동부 직무 능력 중심 채용 입사지원서 표준 양식을 바탕으로 한 실제 지원서</p>
     </details>
     <div class="followup"><h4>📋 내 정보 확인하기 <span class="note">1·2차시에서 고른 내용이 미리 들어가 있어요. <b>틀리면 고치고, 빈칸(빨간 깜빡임)은 채워요.</b> 여기 쓴 내용이 4단계 프롬프트에 <span class="filled">빨간 글씨</span>로 들어가요</span></h4>
       <div class="pickin fmy">
