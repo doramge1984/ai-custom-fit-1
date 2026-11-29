@@ -491,6 +491,11 @@ body.nbmode .docs-only{display:none!important}
 .ws-steps b{display:block;font-size:1.2rem;color:#0B3D2E}.ws-steps p{margin:.4rem 0 0;color:#4a5068;font-size:.93rem;line-height:1.55}
 @media (max-width:760px){.ws-flow,.ws-steps{grid-template-columns:1fr}.ws-arrow{text-align:center;transform:rotate(90deg)}}
 .ws-steps p b{display:inline;font-size:inherit;color:#0B3D2E}
+
+.modehint{margin:10px 0 0;background:#FFF4D6;border:2px solid #f2b705;border-radius:12px;padding:10px 14px;font-size:.95rem;animation:hintpulse 1.6s ease 2}
+@keyframes hintpulse{50%{box-shadow:0 0 0 6px rgba(242,183,5,.25)}}
+.pick.needpick{outline:3px solid #f2b705;outline-offset:4px;border-radius:16px}
+#fieldReq[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -760,9 +765,11 @@ body.nbmode .docs-only{display:none!important}
         </div>
         <div class="pick"><h4><span class="pn">②</span> 지금 내 마음과 가장 가까운 것은?</h4>
           <div class="cogrid small one" id="modeGrid"></div>
+          <p class="modehint" id="modeHint" hidden>👇 그럼 바로 아래 <b>③</b>에서 <b>가고 싶은 분야</b>를 골라요. 목록에 없으면 직접 써도 돼요.</p>
         </div>
-        <div class="pick" id="fieldPick"><h4><span class="pn">③</span> <span id="fieldTitle">끌리는 분야 (있으면 2개까지, 없으면 건너뛰어도 돼요)</span> <span class="note">"재미있겠다" 싶은 칸이 있으면 눌러요</span></h4>
+        <div class="pick" id="fieldPick"><h4><span class="pn">③</span> <span id="fieldTitle">끌리는 분야 (있으면 2개까지, 없으면 건너뛰어도 돼요)</span> <span class="reqbadge" id="fieldReq" hidden>필수</span> <span class="note">"재미있겠다" 싶은 칸이 있으면 눌러요</span></h4>
           <div class="cogrid small" id="fieldGrid"></div>
+          <div class="inputs" id="placeBox" hidden><label class="field">목록에 없으면 가고 싶은 곳 직접 쓰기<input id="iPlace" placeholder="예: 호텔, 항공사, 식품 대기업 공장"></label></div>
           <p class="note" id="mapSrc"></p>
           <details><summary>우리 학과 칸에 없는 분야가 궁금하면</summary><div class="inner"><div class="tabs" id="bigGrid"></div></div></details>
         </div>
@@ -1577,7 +1584,7 @@ const QS = [
 
 let st = { pins: [], sid: "", fields: [], mode: "none", exp: {}, qs: [0, 1, 3] };
 try { st = Object.assign(st, JSON.parse(localStorage.getItem("jaJikmu") || "{}")); } catch (e) {}
-let TEXT_IDS = ["iSchool", "iMajor", "iJob", "iPick", "iBiz", "iCert", "iChecked", "iNick"];
+let TEXT_IDS = ["iPlace", "iSchool", "iMajor", "iJob", "iPick", "iBiz", "iCert", "iChecked", "iNick"];
 const save = () => {
   const t = {}; TEXT_IDS.forEach((id) => { if ($(id)) t[id] = $(id).value; });
   try { localStorage.setItem("jaJikmu", JSON.stringify(Object.assign({}, st, { t }))); } catch (e) {}
@@ -1596,7 +1603,8 @@ const build = (parts, html) => parts.map((p) => {
   if (p.v) return html ? '<span class="filled">' + esc(p.v) + "</span>" : p.v;
   return html ? '<span class="fill">[' + esc(p.label) + "]</span>" : "[" + p.label + "]";
 }).join("");
-const fieldsList = () => st.fields.length ? st.fields.map((f) => "'" + f + "'").join(", ") : "";
+const fieldsList = () => { const a = st.fields.map((f) => "'" + f + "'"); const pl = st.mode === "field" && $("iPlace") ? $("iPlace").value.trim() : ""; if (pl) a.push("'" + pl + "'"); return a.join(", "); };
+const needField = () => { const on = st.mode === "field", empty = !fieldsList(); $("modeHint").hidden = !on; $("placeBox").hidden = !on; $("fieldPick").classList.toggle("needpick", on && empty); $("fieldReq").hidden = !on; };
 const expLine = () => {
   const arr = EXPS.filter((k) => st.exp[k] !== undefined).map((k) => k + (st.exp[k] ? "(" + st.exp[k] + ")" : ""));
   return arr.length ? arr.join(", ") : "";
@@ -1667,6 +1675,7 @@ function renderStatic() {
   $("jobPick").hidden = st.mode !== "job";
   $("fieldPick").hidden = st.mode === "job";
   $("fieldTitle").textContent = st.mode === "field" ? "가고 싶은 분야 고르기" : "끌리는 분야 (있으면 2개까지, 없으면 건너뛰어도 돼요)";
+  needField();
   $("expTabs").innerHTML = EXPS.map((k) => '<button class="tab" type="button" data-exp="' + k + '" aria-selected="' + (st.exp[k] !== undefined) + '">' + k + "</button>").join("");
   $("expInputs").innerHTML = EXPS.filter((k) => st.exp[k] !== undefined).map((k) => '<div class="expbox"><label class="field">' + k + ' (한 줄)<input data-expin="' + k + '" value="' + esc(st.exp[k]) + '" placeholder="예시를 누르거나 직접 써요"></label><div class="exchips">' + EX_CHIPS[k].map((x) => '<button class="exchip" type="button" data-exfill="' + k + "|" + esc(x) + '">' + esc(x) + "</button>").join("") + "</div></div>").join("");
   if ($("qGrid")) $("qGrid").innerHTML = QS.map((q, i) => '<button class="cbtn" type="button" data-q="' + i + '" aria-pressed="' + st.qs.includes(i) + '"><span class="meta">' + (st.qs.includes(i) ? "✔ " + (st.qs.indexOf(i) + 1) + "번 질문" : "질문 고르기") + "</span><h3>" + esc(q) + "</h3></button>").join("");
@@ -1696,6 +1705,7 @@ function renderExplore() {
   renderPins();
 }
 function renderPrompts() {
+  needField();
   const s = cur();
   $("curBox").innerHTML = "🏫 <b>" + esc(s ? (s.id === "etc" ? (school() + " " + major()).trim() || "직접 입력" : s.id === "open" ? "학과와 상관없이 찾기" : s.school + " " + s.major) : "학교를 골라 주세요") + "</b> · 분야: <b>" + esc(st.fields.join(", ") || "아직 없음") + "</b> · 고른 직무: <b>" + esc(pickJob() || "아직 없음") + "</b>";
   $("pTitle").textContent = "AI 직무 상담 · " + MODES.find((m) => m.id === st.mode).t;
