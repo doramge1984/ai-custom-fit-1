@@ -1683,21 +1683,21 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
   <div class="head" role="button" tabindex="0"><span class="num">3</span><h3>작업대: 회사 고르고 AI로 알아보기</h3><span class="badge must">8분</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
     <div class="teacher-only tpanel">
-      <h4>🧪 선생님 테스트: 가상 학생 고르기 <span class="note">1·2차시와 같은 번호예요. 누르면 학교·학과와 직무가 채워져요. 회사는 아래에서 골라요</span></h4>
+      <h4>🧪 선생님 테스트: 가상 학생 고르기 <span class="note">1·2차시와 같은 번호예요. 누르면 학과와 1·2차시 값이 채워지고, 아래 학교 탭이 그 학교로 바뀌어요</span></h4>
       <div class="cogrid small" id="t4Personas"></div>
     </div>
-    <div class="bench">
-      <div class="left">
-        <div class="pick"><h4><span class="pn">①</span> 내 학교·학과</h4><div class="tabs" data-schooltabs></div></div>
-        <div class="pick"><h4><span class="pn">②</span> 지원할 회사 고르기 <span class="note">우리 학과 선배들이 지원한 회사예요</span></h4><div class="cogrid small one" id="fCos"></div></div>
-        <div class="pick"><h4><span class="pn">③</span> 쓸 문항 2개 고르기 <span class="note">이 회사의 실제 자소서 문항이에요</span></h4><div id="fQPick"></div></div>
-      </div>
-      <div class="right">
-        <div class="prompt"><div class="prompt-head">노트북에서: 회사 알려 주기<button class="copy" type="button" data-copy="pf3">복사</button></div><pre id="pf3"></pre></div>
-        <p class="note">1차시 노트북을 열고 <b>새 대화</b>에 붙여 넣기 → 요약 확인 → "학습완료"가 나오면 화면 캡처</p>
-      </div>
-    </div>
-    <div class="tip"><b>요약이 내가 고른 그 회사가 맞나요?</b> 이름이 비슷한 다른 회사이거나 처음 보는 사업이 나오면 "다른 회사야. 이 회사 홈페이지는 ○○야"라고 알려 줘요. 이상하면 Gemini 일반 대화창에서 다시 해도 돼요.</div>
+    <p>우리 학교 탭에서 <b>지원해 볼 회사를 하나 눌러요</b>. 회사 이름, 직무, 연습용 채용공고가 아래 프롬프트에 빨간 글씨로 들어가요. 고른 회사와 직무를 양식의 <b>지원 회사, 지원 직무</b> 칸에도 적어요.</p>
+    <div class="tip" style="margin:0 0 10px"><b>아직 가고 싶은 회사를 모르겠어요?</b> 괜찮아요. 오늘은 회사를 정하는 날이 아니라, 고른 회사로 자기소개서를 <b>써 보는 연습</b>을 하는 날이에요. 1차시에서 찾은 직무와 가장 가까운 회사를 골라요.</div>
+    <div class="tabs" role="tablist" id="fSchTabs"></div>
+    <div class="cogrid small one" id="fCos" style="margin-top:10px"></div>
+    <details class="fown"><summary>다른 회사로 하고 싶다면</summary>
+      <div class="inputs" style="grid-template-columns:1fr 1fr"><label class="field">회사 이름<input id="fCoOwn" placeholder="예: 이랜드파크"></label><label class="field">지원 직무<input id="fJobOwn" placeholder="예: 서비스인턴 (F&amp;B·조리)"></label></div>
+      <p class="note">직접 쓴 회사는 채용공고의 업무 내용·지원 자격·우대 사항을 AI 대화에 직접 붙여 넣어요. 자소서 문항도 공고에서 찾아 양식에 적어요.</p>
+    </details>
+    <div class="pick" style="margin-top:14px"><h4><span class="pn">✓</span> 쓸 문항 2개 고르기 <span class="note">고른 회사의 실제 자소서 문항이에요</span></h4><div id="fQPick"></div></div>
+    <p style="margin-top:14px">1차시에 만든 노트북을 열고 <b>새 대화</b>에 아래를 보내요. <b>4단계도 이 대화에서</b> 이어서 해요.</p>
+    <div class="prompt"><div class="prompt-head">회사·직무 알아보기<button class="copy" type="button" data-copy="pf3">복사</button></div><pre id="pf3"></pre></div>
+    <div class="tip"><b>꼭 확인!</b> 요약을 읽고 <b>내가 고른 그 회사가 맞는지</b> 봐요. 이름이 비슷한 다른 회사일 수 있어요. 틀리면 "다른 회사야. 이 회사 홈페이지는 ○○야"라고 알려 줘요. 요약은 <b>캡처</b>해 두세요. 노트북에서 회사를 못 찾으면 Gemini 일반 대화창에서 다시 해도 돼요.</div>
   </div>
 </article>
 
@@ -2503,10 +2503,14 @@ const VOTES = [
 ];
 st.fCnt = st.fCnt || 0;
 JA.addText(["fFinal1", "fFinal2"]);
-const list = () => (JA.samples ? JA.samples() : []);
-const chosen = () => st.adMode === "sample" ? list()[st.adIdx] : null;
-const co = () => (chosen() ? chosen().name : "");
-const job = () => (chosen() && chosen().job) || (JA.certJob ? JA.certJob() : "") || JA.pickJob() || "";
+const COS = [{"id": "gyeongju", "name": "경주여자정보고 · 관광경영과", "companies": [{"name": "이랜드파크 서비스인턴 (켄싱턴호텔 등)", "job": "서비스인턴 (객실·F&B)", "meta": "객실(프런트)·F&B · 문항당 500자", "qs": [["지금까지 경험한 가장 큰 실패는 무엇이었고, 실패를 통해 배운 것은 무엇입니까?", 500], ["본인의 서비스로 상대방을 만족시킨 경험을 적어주십시오. (아르바이트, 봉사활동을 포함한 일상의 작은 사례도 가능)", 500], ["지원동기와 입사 후 포부를 적어 주십시오.", 500]], "ad": {"w": "호텔 프런트 체크인·체크아웃 안내, 객실 관리 지원, 레스토랑 주문·서빙과 고객 응대", "q": "고등학교 졸업(예정)자, 근무지에서 근무 가능한 사람", "p": "서비스 관련 자격증, 외국어 가능자, 서비스 아르바이트 경험"}}, {"name": "롯데리조트 L-CREW (체험형 인턴)", "job": "객실 프런트·워터파크 프런트", "meta": "객실 프런트·워터파크 프런트 · 학력무관 · 글자 수는 공고 확인", "qs": [["자신의 성장배경 및 지원동기에 대해 서술하시오.", 500], ["사회활동 경험과 특기(어학 등)에 대해 서술하시오.", 500], ["롯데호텔의 호텔리어가 되기 위해 특별히 준비한 내용을 서술하시오.", 500]], "ad": {"w": "리조트 객실 프런트와 워터파크 프런트에서 고객 안내, 예약 확인, 문의 응대", "q": "학력 무관, 정해진 기간 동안 근무 가능한 사람", "p": "외국어 가능자, 고객 응대 경험"}}, {"name": "호텔신라 TR부문 4급 (형식 참고)", "job": "TR부문 4급", "meta": "짧은 문항 형식 연습용", "qs": [["자기소개", 400], ["장점", 200], ["보완점", 200], ["지원동기 및 포부", 500]], "ad": {"w": "호텔 영업장 고객 서비스와 운영 지원", "q": "고등학교 졸업(예정)자", "p": "서비스 관련 자격증, 외국어 가능자"}}, {"name": "한국수력원자력 체험형 청년인턴 (형식 참고)", "job": "체험형 청년인턴 (본사)", "meta": "공기업 · 본사가 경주예요 · 1문항 · 고졸 지원 가능 여부와 글자 수는 공고 확인", "qs": [["체험형 청년인턴 지원 동기 및 입사 후 포부에 대해 작성해 주십시오.", 500]], "ad": {"w": "", "q": "", "p": ""}}]}, {"id": "suwon", "name": "수원농생명과학고 · 식품생명과학과", "companies": [{"name": "삼성전자 DS 청년희망배움터 (제과제빵기능사 등 과정)", "job": "청년희망배움터 교육과정", "meta": "교육과정 지원서 · 글자 수는 공고 확인", "qs": [["자기소개를 작성해 주세요.", 500], ["[지원동기] 교육과정에 기대하는 부분 (직무 이해도 향상, 자격증 취득, 삼성 인프라 체험 등)", 500], ["지원한 교육과정 수료 이후 계획", 500]], "ad": {"w": "(교육 내용) 제과제빵 실습, 기능사 자격증 준비, 현장 체험", "q": "고등학교 졸업(예정) 청년", "p": "관련 전공자, 자격증 취득 의지가 있는 사람"}}, {"name": "이랜드파크 서비스인턴 (F&B·조리)", "job": "서비스인턴 (F&B·조리)", "meta": "문항당 500자", "qs": [["지금까지 경험한 가장 큰 실패는 무엇이었고, 실패를 통해 배운 것은 무엇입니까?", 500], ["본인의 서비스로 상대방을 만족시킨 경험을 적어주십시오. (아르바이트, 봉사활동을 포함한 일상의 작은 사례도 가능)", 500], ["지원동기와 입사 후 포부를 적어 주십시오.", 500]], "ad": {"w": "레스토랑 음식 조리 보조, 재료 손질, 주문·서빙과 매장 위생 관리", "q": "고등학교 졸업(예정)자", "p": "조리·제과제빵 자격증, 음식점 아르바이트 경험"}}, {"name": "CJ제일제당 생산기술직", "job": "생산기술직", "meta": "생산·공무·품질분석 · 글자 수는 공고 확인", "qs": [["지원 직무를 잘 수행할 수 있다고 생각하는 이유와 해당 직무를 통해 이루고 싶은 비전", 500], ["살아오면서 갈등관계라 할 수 있는 경험과 해결 방법 (행동 중심)", 500], ["본인 성격의 장점과 단점, 단점을 보완하기 위한 노력", 500], ["가장 도전적이었던 시도와 그 과정을 통해 배운 점", 500]], "ad": {"w": "식품 생산 설비 운전, 생산 공정 관리, 품질 검사와 설비 점검 지원", "q": "고등학교 졸업(예정)자, 교대 근무 가능한 사람", "p": "식품·기계·전기 관련 자격증"}}, {"name": "aT 한국농수산식품유통공사", "job": "유통 지원", "meta": "농식품 공기업 · 문항당 500자", "qs": [["aT의 인재상 중 본인에게 가장 해당하는 것과 해당하지 않는 것, 그 사유", 500], ["공사 주요 사업 중 본인의 직무역량을 가장 잘 발휘할 수 있는 사업과 전문성 활용 방안", 500], ["공사의 핵심 고객을 특정하고, 불만 상황을 가정한 본인만의 소통 전략", 500], ["본인에게 맞지 않는 역할을 맡게 되었던 경험", 500]], "ad": {"w": "농수산식품 유통 지원, 수출·물류 업무 보조, 고객 상담", "q": "고등학교 졸업(예정)자", "p": "관련 자격증, 컴퓨터 활용 능력"}}, {"name": "매일유업 광주공장 생산팀 기능직 (계약직)", "job": "생산 기능직", "meta": "중견기업 · 고졸 이상 · 공고에 자소서 문항이 없어 연습용 공통 문항", "qs": [["지원한 직무를 위해 준비한 경험과 그 과정에서 키운 역량을 작성해 주세요. (연습용 공통 문항)", 500], ["지원동기와 입사 후 목표를 작성해 주세요. (연습용 공통 문항)", 500]], "ad": {"w": "생산 조유 작업 및 현장 관리 업무 (3교대 근무)", "q": "고등학교 졸업 이상, 전공 및 경력 무관", "p": "인근 거주하시는 분"}}]}, {"id": "hanbang", "name": "한국한방고 · 한방생명과학과", "companies": [{"name": "KT&G 생산직 (KGC인삼공사 모회사)", "job": "생산직", "meta": "1문항 · 500~1000자", "qs": [["KT&G와 지원 분야에 무엇을 기여할 수 있는지, 직무 관련 역량과 경험을 중심으로 구체적으로 기술", 1000]], "ad": {"w": "제품 생산 설비 운전, 포장 공정 관리, 품질 확인", "q": "고등학교 졸업(예정)자, 교대 근무 가능한 사람", "p": "기계·전기·식품 관련 자격증"}}, {"name": "삼성전자 DS 청년희망배움터 (제과제빵기능사 등 과정)", "job": "청년희망배움터 교육과정", "meta": "교육과정 지원서 · 글자 수는 공고 확인", "qs": [["자기소개를 작성해 주세요.", 500], ["[지원동기] 교육과정에 기대하는 부분 (직무 이해도 향상, 자격증 취득, 삼성 인프라 체험 등)", 500], ["지원한 교육과정 수료 이후 계획", 500]], "ad": {"w": "(교육 내용) 제과제빵 실습, 기능사 자격증 준비, 현장 체험", "q": "고등학교 졸업(예정) 청년", "p": "관련 전공자, 자격증 취득 의지가 있는 사람"}}, {"name": "aT 한국농수산식품유통공사", "job": "유통 지원", "meta": "농식품 공기업 · 문항당 500자", "qs": [["aT의 인재상 중 본인에게 가장 해당하는 것과 해당하지 않는 것, 그 사유", 500], ["공사 주요 사업 중 본인의 직무역량을 가장 잘 발휘할 수 있는 사업과 전문성 활용 방안", 500], ["공사의 핵심 고객을 특정하고, 불만 상황을 가정한 본인만의 소통 전략", 500], ["본인에게 맞지 않는 역할을 맡게 되었던 경험", 500]], "ad": {"w": "농수산식품 유통 지원, 수출·물류 업무 보조, 고객 상담", "q": "고등학교 졸업(예정)자", "p": "관련 자격증, 컴퓨터 활용 능력"}}]}];
+const SIDMAP = { gj: "gyeongju", sw: "suwon", hb: "hanbang" };
+JA.addText(["fCoOwn", "fJobOwn"]);
+const school = () => COS.find((x) => x.id === st.fSch) || COS.find((x) => x.id === SIDMAP[st.sid]) || COS[0];
+const chosen = () => { const s = school(); return st.fCoSch === s.id && st.fCoIdx >= 0 ? s.companies[st.fCoIdx] : null; };
+const co = () => v("fCoOwn") || (chosen() ? chosen().name : "");
+const job = () => v("fJobOwn") || (chosen() ? chosen().job : "");
+const own = () => !!v("fCoOwn");
 const defPick = (qs) => {
   if (qs.length <= 1) return qs.length ? [0] : [];
   const m = qs.findIndex((q) => /지원동기|지원 동기|기여/.test(q[0]));
@@ -2518,7 +2522,7 @@ const picks = () => {
   if (st.fPickCo !== c.name || !Array.isArray(st.fPick)) { st.fPickCo = c.name; st.fPick = defPick(c.qs); }
   return st.fPick.filter((i) => c.qs[i]);
 };
-const qs = () => (chosen() ? picks().map((i) => chosen().qs[i]) : []);
+const qs = () => (chosen() && !own() ? picks().map((i) => chosen().qs[i]) : []);
 const me = () => st.sid === "open" ? ["특성화고 2학년"] : [F(JA.school(), "학교"), " ", F(JA.major(), "학과"), " 2학년"];
 const mine = () => {
   const c = st.certs || {}, have = Object.keys(c).filter((k) => c[k] === "있음"), prep = Object.keys(c).filter((k) => c[k] && c[k] !== "있음");
@@ -2533,11 +2537,9 @@ const mine = () => {
 };
 const qLines = () => qs().length ? qs().map((q, i) => (i + 1) + ". " + q[0] + " (" + q[1] + "자 이내)").join("\n") : F("", "③에서 문항 고르기");
 const PF3 = () => {
-  const c = chosen();
-  return ["이제 자기소개서를 쓰려고 해. 이 노트북에 있는 1·2차시 대화(내 직무, 자격증)는 그대로 기억해 둬.\n나는 ", ...me(), "이야. 내가 지원할 회사는 '", F(co(), "회사 고르기"), "'이고, 지원 직무는 '", F(job(), "지원 직무"), "'야.\n\n",
-    "1. 이 회사가 하는 일, 주요 사업이나 제품·서비스, 인재상을 3~5줄로 요약해 줘. 확인되지 않는 내용은 지어내지 말고 '확인할 수 없음'이라고 써 줘. 어디서 찾았는지 출처도 붙여 줘.\n",
-    "2. 아래 채용공고를 읽고, 이 직무가 하는 일을 고등학생이 이해할 수 있는 말로 2줄 요약해 줘.\n- 하는 일: ", F(c ? c.ad.w : "", "하는 일"), "\n- 지원 자격: ", F(c ? c.ad.q : "", "지원 자격"), "\n- 우대 사항: ", F(c ? c.ad.p : "", "우대 사항"), "\n",
-    "3. 요약이 끝나면 '학습완료'라고 말해 줘. 아직 자기소개서는 쓰지 마."];
+  const c = own() ? null : chosen(), ad = c && c.ad && c.ad.w ? c.ad : null;
+  return ["지금부터 입사지원서를 쓰려고 해. 내가 지원할 회사는 '", F(co(), "회사 이름"), "'이고, 직무는 '", F(job(), "직무"), "'이야.\n아래 채용공고 내용" + (ad ? "(수업 연습용 예시)" : "") + "도 함께 학습해 줘.\n- 업무 내용: ", F(ad ? ad.w : "", "공고에서 붙여 넣기"), "\n- 지원 자격: ", F(ad ? ad.q : "", "공고에서 붙여 넣기"), "\n- 우대 사항: ", F(ad ? ad.p : "", "공고에서 붙여 넣기"),
+    "\n이 회사가 하는 일, 주요 사업이나 제품·서비스, 인재상, 이 직무가 하는 일을 고등학생이 이해할 수 있는 말로 5줄로 요약해 줘.\n확인되지 않는 내용은 지어내지 말고 '확인할 수 없음'이라고 써 줘. 요약이 끝나면 '학습완료'라고 말해 줘."];
 };
 const PF4 = () => ["방금 첨부한 파일은 내 자기소개서 양식이야. 아래는 내가 1·2차시 웹교안에서 직접 고른 내 정보야. 양식 맨 위 표에 내가 더 적은 게 있으면 그것도 사실로 읽어 줘.\n[내 정보]\n" + mine() + "\n\n이 양식으로 '", F(co(), "회사"), "' '", F(job(), "지원 직무"), "' 자기소개서를 함께 완성해 줘.\n\n[문항]\n", qLines(),
   "\n\n[진행 순서] 한 번에 한 단계씩 해 줘. 질문은 반드시 한 번에 하나씩만, 고등학생이 이해할 수 있는 쉬운 말로. 내가 답하기 전에는 다음으로 넘어가지 마.\n",
@@ -2556,9 +2558,11 @@ function renderStatic() {
     $("fVote").dataset.done = 1;
     $("fVote").innerHTML = VOTES.map((x, i) => '<div class="fv"><p class="fq"><b>' + (i + 1) + '.</b> "' + esc(x[0]) + '"</p><button class="chip" type="button" data-fvbtn="' + i + '">정답 보기</button><p class="fa ' + (x[1] ? "pass" : "fail") + '" hidden>' + (x[1] ? "⭕ 통과" : "❌ 탈락") + " · " + esc(x[2]) + "</p></div>").join("");
   }
-  const c = chosen();
-  $("fCos").innerHTML = list().map((s, i) => '<button class="cbtn" type="button" data-fco="' + i + '" aria-pressed="' + (c === s) + '"><h3>' + esc(s.name) + '</h3><span class="meta">' + esc(s.job || "직무는 공고에서 확인") + " · 문항 " + s.qs.length + "개</span></button>").join("");
-  if (!c) { $("fQPick").innerHTML = '<p class="note">②에서 회사를 고르면 실제 문항이 나와요.</p>'; }
+  const sc = school(), c = chosen();
+  $("fSchTabs").innerHTML = COS.map((x) => '<button class="tab" type="button" role="tab" data-fsch="' + x.id + '" aria-selected="' + (x.id === sc.id) + '">' + esc(x.name) + "</button>").join("");
+  $("fCos").innerHTML = sc.companies.map((x, i) => { const on = c === x && !own(); return '<button class="cbtn" type="button" data-fco="' + i + '" aria-pressed="' + on + '"><h3>' + esc(x.name) + '</h3><span class="meta">' + esc(x.meta) + " · " + (on ? "선택됨" : "눌러서 선택") + "</span></button>"; }).join("");
+  if (own()) { $("fQPick").innerHTML = '<p class="note">직접 쓴 회사는 공고에서 자소서 문항 2개를 찾아 양식에 적고, 4단계 프롬프트의 [문항] 자리에도 붙여 넣어요.</p>'; }
+  else if (!c) { $("fQPick").innerHTML = '<p class="note">위에서 회사를 고르면 실제 문항이 나와요.</p>'; }
   else {
     const p = picks();
     $("fQPick").innerHTML = '<div class="fqs">' + c.qs.map((q, i) => '<label class="fql"><input type="checkbox" data-fq="' + i + '"' + (p.includes(i) ? " checked" : "") + "> <span><b>" + esc(q[0]) + '</b> <span class="note">' + q[1] + "자</span></span></label>").join("") + "</div>" +
@@ -2589,9 +2593,10 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.dataset.fvbtn) { b.parentElement.querySelector(".fa").hidden = false; b.hidden = true; }
   else if (b.id === "fVoteReset" || b.id === "fVoteAll") { const show = b.id === "fVoteAll"; document.querySelectorAll("#fVote .fv").forEach((x) => { x.querySelector(".fa").hidden = !show; x.querySelector("[data-fvbtn]").hidden = show; }); }
-  else if (b.dataset.fco) { st.adMode = "sample"; st.adIdx = +b.dataset.fco; JA.rerender(); }
+  else if (b.dataset.fsch) { st.fSch = b.dataset.fsch; JA.rerender(); }
+  else if (b.dataset.fco) { const sc = school(); st.fSch = sc.id; st.fCoSch = sc.id; st.fCoIdx = +b.dataset.fco; JA.rerender(); }
   else if (b.dataset.fcnt) { st.fCnt = +b.dataset.fcnt; JA.rerender(); }
-  else if (b.dataset.sid) { JA.rerender(); }
+  else if (b.dataset.sid || b.dataset.p3) { if (SIDMAP[st.sid]) st.fSch = SIDMAP[st.sid]; JA.rerender(); }
 });
 document.addEventListener("change", (e) => {
   const x = e.target; if (!x.dataset || x.dataset.fq === undefined) return;
@@ -2599,7 +2604,7 @@ document.addEventListener("change", (e) => {
   if (x.checked) { p.push(i); if (p.length > 2) p.shift(); } else p = p.filter((k) => k !== i);
   st.fPick = p.sort((a, b) => a - b); JA.rerender();
 });
-document.addEventListener("input", (e) => { if (e.target.id === "fFinal1" || e.target.id === "fFinal2") count(); });
+document.addEventListener("input", (e) => { if (e.target.id === "fFinal1" || e.target.id === "fFinal2") count(); if (e.target.id === "fCoOwn" || e.target.id === "fJobOwn") JA.rerender(); });
 JA.rerender();
 }
 
