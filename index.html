@@ -516,6 +516,12 @@ details.gdocs .inner{background:transparent}
 #v-cert .stepcard{margin-bottom:7rem}#v-cert .halu-ws{margin-bottom:5rem}
 .slidobox{background:linear-gradient(135deg,#EEF7E6,#E8F6F0);border:2px solid #86BC25;border-radius:18px;padding:16px 20px;margin:0 0 2.4rem}.slidobox h4{margin:0 0 .4rem;color:#0B3D2E;font-size:1.1rem}.slidocode{display:inline-block;background:#0B3D2E;color:#B9E26A;font-weight:900;font-size:1.15rem;border-radius:10px;padding:2px 12px;letter-spacing:.04em}
 .cbtn .pnum{justify-self:start;align-self:start;width:max-content;font-size:.8rem;font-weight:900;color:#fff;background:#0B3D2E;border-radius:8px;padding:2px 9px;margin-bottom:4px}
+.ws-ladder{display:flex;flex-direction:column;gap:14px;max-width:760px;margin:0 auto}
+.ws-ladder .rung{position:relative;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 6px 18px rgba(11,61,46,.08);display:grid;gap:4px}
+.ws-ladder .rung b{font-size:1.2rem;color:#0B3D2E}.ws-ladder .rung span{color:#4a5068}
+.ws-ladder .r2{margin-left:18%;border-left:6px solid #1DB97C}.ws-ladder .r1{margin-right:18%;border-left:6px solid #86BC25}
+.ws-ladder .rung em{position:absolute;right:14px;top:14px;font-style:normal;font-weight:800;color:#1F7A3A;background:#EEF7E6;border-radius:999px;padding:2px 10px;font-size:.85rem}
+@media (max-width:760px){.ws-ladder .r1,.ws-ladder .r2{margin:0}.ws-ladder .rung em{position:static;justify-self:start}}
 </style>
 </head>
 <body>
@@ -1076,17 +1082,38 @@ details.gdocs .inner{background:transparent}
     <div class="notebook nbtip docs-only">📒 <b>이번 시간에도 중요한 답은 노트북에 모아요.</b> 1단계 자격증 지도, 2단계 채용 정보, 3단계 공고 비교 답을 각각 <b>⋯ → Docs로 내보내기</b> 한 뒤, '닉네임 · 취업 준비' 노트북에서 <b>소스 추가</b>로 넣어요. 문서 제목은 '닉네임 · 2차시 자격증 지도'처럼 무엇인지 알 수 있게 바꿔요.</div>
     <div class="tip gapb2">👀 <b>AI와 어떤 대화가 오가는지 먼저 봐요.</b> 자격증 지도를 받고, ★ 자격증 하나를 더 물어본 예시예요.
       <p style="margin:.5rem 0 0"><a class="linkbtn" href="https://share.gemini.google/UdkcLdklFxRz" target="_blank" rel="noopener">💬 예시 대화 보기 ↗</a></p></div>
-    <details class="tipbox" style="margin-bottom:1rem"><summary>📚 자격증 기초 3가지 (먼저 읽어 봐요)</summary><div class="inner">
-    <div class="tablewrap"><table>
-      <tr><th>종류</th><th>누가 만들었나</th><th>예</th></tr>
-      <tr><td><b>국가기술자격</b></td><td>나라가 만든, 산업 현장의 기술·기능·서비스 자격</td><td>제과기능사, 조주기능사, 컴퓨터활용능력 2급</td></tr>
-      <tr><td><b>국가전문자격</b></td><td>정부 부처가 법으로 따로 만든 자격</td><td>맞춤형화장품조제관리사 (식품의약품안전처, 화장품법)</td></tr>
-      <tr><td><b>민간자격</b></td><td>민간 기관이 만든 자격. 그중 일부는 국가공인</td><td>바리스타 등. 같은 이름이라도 <b>발급 기관</b>이 여러 곳일 수 있어요</td></tr>
-    </table></div>
-    <div class="say"><b>자격증 사다리.</b> 기능사는 나이·학력·경력과 관계없이 누구나 응시할 수 있어요. 산업기사부터는 관련 학력이나 실무 경력 같은 응시 조건이 붙어요. 그래서 고등학생 때는 <b>내 직무의 첫 칸 1~2개</b>를 제대로 따는 게 중요해요.</div>
-    <div class="tip"><b>개수보다 방향.</b> 회사가 보는 건 "몇 개"가 아니라 "이 직무와 이어지는가"예요. 공고의 '필수'와 '우대' 칸을 먼저 보고 정해요.</div>
-    <p class="note">응시 조건은 바뀔 수 있어요. 시험 보기 전에 큐넷의 <b>응시자격 자가진단</b>으로 꼭 확인해요.</p>
-  </div></details>
+    <div class="wslides" data-wslides style="margin-bottom:2rem">
+      <div class="ws-top"><span>📚 자격증 기초 3가지 (먼저 봐요)</span><span class="ws-count"></span></div>
+      <div class="ws-stage">
+        <section class="ws-slide on">
+          <h3 class="ws-title"><span class="ws-no">01</span><span>자격증은 <em>3종류</em>예요</span></h3>
+          <div class="ws-three">
+            <div class="ws-card"><div class="ws-ic">🏛️</div><div class="ws-big">국가기술자격</div><p>나라가 만든, 산업 현장의<br>기술·기능·서비스 자격</p><div class="ws-school">예) 제과기능사, 조주기능사, 컴퓨터활용능력 2급</div></div>
+            <div class="ws-card"><div class="ws-ic">📜</div><div class="ws-big">국가전문자격</div><p>정부 부처가<br><b>법으로 따로</b> 만든 자격</p><div class="ws-school">예) 맞춤형화장품조제관리사 (식품의약품안전처, 화장품법)</div></div>
+            <div class="ws-card"><div class="ws-ic">🏢</div><div class="ws-big">민간자격</div><p>민간 기관이 만든 자격<br>그중 일부는 <b>국가공인</b></p><div class="ws-school">예) 바리스타 등. 같은 이름이라도 발급 기관이 여러 곳일 수 있어요</div></div>
+          </div>
+          <p class="ws-take">👉 AI 표의 <b>'종류'</b> 칸이 이 셋 중 무엇인지 꼭 봐요</p>
+        </section>
+        <section class="ws-slide">
+          <h3 class="ws-title"><span class="ws-no">02</span><span>자격증 <em>사다리</em></span></h3>
+          <div class="ws-ladder">
+            <div class="rung r2"><b>산업기사부터</b><span>관련 학력이나 실무 경력 같은 <b>응시 조건</b>이 붙어요</span></div>
+            <div class="rung r1"><b>기능사</b><span>나이·학력·경력과 관계없이 <b>누구나</b> 응시할 수 있어요</span><em>👈 지금 여기!</em></div>
+          </div>
+          <p class="ws-take">👉 고등학생 때는 <b>내 직무의 첫 칸 1~2개</b>를 제대로 따는 게 중요해요</p>
+        </section>
+        <section class="ws-slide">
+          <h3 class="ws-title"><span class="ws-no">03</span><span><em>개수</em>보다 <em>방향</em></span></h3>
+          <div class="ws-two">
+            <div class="ws-card"><div class="ws-ic">🧭</div><div class="ws-big">이 직무와 이어지나요?</div><p>회사가 보는 건 "몇 개"가 아니라<br><b>"이 직무와 이어지는가"</b>예요<br>공고의 <b>'필수'</b>와 <b>'우대'</b> 칸을 먼저 보고 정해요</p></div>
+            <div class="ws-vs">+</div>
+            <div class="ws-card"><div class="ws-ic">✅</div><div class="ws-big">응시 조건은 바뀔 수 있어요</div><p>시험 보기 전에<br>큐넷의 <b>응시자격 자가진단</b>으로<br>꼭 확인해요</p></div>
+          </div>
+          <p class="ws-take">👉 이제 아래 작업대에서 <b>내 직무의 자격증 지도</b>를 만들어 봐요 ⬇️</p>
+        </section>
+      </div>
+      <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
+    </div>
     <div class="bench">
       <div class="left">
         <div class="pick"><h4><span class="pn">①</span> 내 학교·학과 <span class="note">1차시에서 골랐으면 이미 선택되어 있어요</span></h4>
