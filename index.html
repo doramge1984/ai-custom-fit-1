@@ -1947,11 +1947,11 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
       <div class="pickin fmy">
         <label class="field">학과<input id="fMy1" placeholder="예: 식품생명과학과"></label>
         <label class="field">지원 직무 <span class="note">3단계에서 고른 회사 직무</span><input id="fMy2" placeholder="예: 유통 지원"></label>
-        <label class="field">가진 자격증 (없으면 "없음")<input id="fMy3" placeholder="예: 컴퓨터활용능력 2급"></label>
-        <label class="field">준비 중인 자격증 (없으면 "없음")<input id="fMy4" placeholder="예: 제빵기능사"></label>
-        <label class="field">기억나는 경험 한 줄 (1단계에서 쓴 것)<input id="fMy5" placeholder="예: 2학년 제과제빵 실습"></label>
+        <label class="field">가진 자격증 <span class="note">여러 개면 쉼표(,)로 · 없으면 "없음"</span><input id="fMy3" placeholder="예: 컴퓨터활용능력 2급, 한식조리기능사"></label>
+        <label class="field">준비 중인 자격증 <span class="note">여러 개면 쉼표(,)로 · 없으면 "없음"</span><input id="fMy4" placeholder="예: 제빵기능사, 식품가공기능사"></label>
+        <label class="field">가장 자신 있는 경험 1개 <span class="note">1단계에서 쓴 것 · 다른 경험은 양식의 경험·경력 표에</span><input id="fMy5" placeholder="예: 2학년 제과제빵 실습에서 계량표를 만들었다"></label>
       </div>
-      <p class="note">사실만 써요. 생각 안 나면 비워 둬도 AI가 인터뷰에서 물어봐요.</p>
+      <p class="note">사실만 써요. 생각 안 나면 비워 둬도 AI가 인터뷰에서 물어봐요. <b>경험이 여러 개면</b> 여기엔 가장 자신 있는 1개만 쓰고, 나머지는 자기소개서 양식의 <b>3. 경험·경력 표</b>에 한 줄씩 적어요. AI가 표도 함께 읽어요.</p>
     </div>
     <ol class="steps">
       <li><b>같은 대화창</b>에서 <b>+ → Drive에서 파일 추가</b>를 눌러 내 <b>이름_자기소개서</b> 양식을 첨부해요.<details class="fimg"><summary>🖼 첨부하는 방법 그림으로 보기 (3장)</summary><div class="frename"><a href="img/gemini_drive_attach.jpg" target="_blank" rel="noopener"><img src="img/gemini_drive_attach.jpg" alt="Gemini 노트북 대화창에서 + 버튼을 누르면 나오는 메뉴 중 Drive에서 파일 추가" loading="lazy" style="max-width:560px"></a><span class="note">👆 빨간 네모: <b>Drive에서 파일 추가</b> → 내 <b>이름_자기소개서</b> 고르기</span></div><div class="frename"><a href="img/gemini_ws_connect.jpg" target="_blank" rel="noopener"><img src="img/gemini_ws_connect.jpg" alt="처음 Drive 파일을 추가할 때 뜨는 Google Workspace 연결 창, 연결 버튼" loading="lazy" style="max-width:560px"></a><span class="note">👆 처음이면 <b>"Google Workspace를 연결하시겠습니까?"</b> 창이 떠요. <b>연결</b>을 누르면 내 드라이브 파일을 고를 수 있어요.</span></div><div class="frename"><a href="img/gemini_drive_pick.jpg" target="_blank" rel="noopener"><img src="img/gemini_drive_pick.jpg" alt="Drive 파일 선택 창에서 백철수_자기소개서를 고르고 오른쪽 아래 삽입을 누르는 화면" loading="lazy" style="max-width:640px"></a><span class="note">👆 <b>최근 문서함</b>에서 내 <b>이름_자기소개서</b>를 누르고, 오른쪽 아래 <b>삽입</b>을 눌러요. 안 보이면 위 검색 칸에 "자기소개서"를 쳐요.</span></div></details></li>
@@ -2784,7 +2784,7 @@ const autoMine = () => {
     [have.join(", "), v("cOther")].filter(Boolean).join(" / "), prep.join(", "), v("fLine") || (JA.expLine ? JA.expLine() : "")];
 };
 const fillMine = () => { const a = autoMine(); MY.forEach((id, i) => { const el = $(id); if (el && !el.dataset.touched && a[i] && el.value !== a[i]) el.value = a[i]; }); };
-const MYL = ["학과", "지원 직무", "가진 자격증", "준비 중인 자격증", "기억나는 경험"];
+const MYL = ["학과", "지원 직무", "가진 자격증", "준비 중인 자격증", "가장 자신 있는 경험"];
 JA.addText(["fLine"]);
 const mineParts = () => MY.flatMap((id, i) => ["- " + MYL[i] + ": ", F(v(id), "아직 없음"), i < MY.length - 1 ? "\n" : ""]);
 const qLines = () => qs().length ? { v: qs().map((q, i) => (i + 1) + ". " + q[0] + " (" + q[1] + "자 이내)").join("\n"), cls: "qblue" } : F("", "3단계에서 문항 고르기");
@@ -2804,7 +2804,7 @@ const PF3 = () => {
 const PF4 = () => ["방금 첨부한 파일은 내 자기소개서 양식이야. 아래는 내가 직접 확인한 내 정보야. 양식의 자격사항·경험·경력 표에 내가 더 적은 게 있으면 그것도 사실로 읽어 줘. 회색 \"예)\" 줄은 예시니까 읽지 마.\n[내 정보]\n", ...mineParts(), "\n\n이 양식으로 '", F(co(), "회사"), "' '", F(job(), "지원 직무"), "' 자기소개서를 함께 완성해 줘.\n\n[문항]\n", qLines(),
   "\n\n[진행 순서] 한 번에 한 단계씩 해 줘. 질문은 반드시 한 번에 하나씩만, 고등학생이 이해할 수 있는 쉬운 말로. 내가 답하기 전에는 다음으로 넘어가지 마.\n",
   "① [내 정보], 양식의 표, 이 노트북의 1·2차시 대화를 먼저 읽어 줘. [아직 없음]은 없다는 뜻이니 지어내지 마.\n",
-  "② [내 정보]의 '기억나는 경험' 한 줄을 먼저 X-Y-Z 문장으로 바꾼 예를 보여 줘. 형식은 \"[Z 내가 한 행동]을 해서 [Y 숫자·전후 비교]만큼 [X 나아진 것]을 이뤘다\"야. 내가 말하지 않은 행동·숫자·결과는 지어내지 말고 [Z: ?] [Y: ?] [X: ?]처럼 비워 둔 뒤, 그 빈칸부터 하나씩 물어봐 줘.\n",
+  "② [내 정보]의 '가장 자신 있는 경험'을 먼저 X-Y-Z 문장으로 바꾼 예를 보여 줘. 형식은 \"[Z 내가 한 행동]을 해서 [Y 숫자·전후 비교]만큼 [X 나아진 것]을 이뤘다\"야. 내가 말하지 않은 행동·숫자·결과는 지어내지 말고 [Z: ?] [Y: ?] [X: ?]처럼 비워 둔 뒤, 그 빈칸부터 하나씩 물어봐 줘.\n",
   "③ 문항마다 쓸 경험이 있는지 표로 판단해 줘: 문항 / 쓸 수 있는 경험(어디서 나왔는지) / 부족한 것.\n",
   "④ 부족한 문항만 하나씩 물어봐 줘. 경험 질문은 이 3개야: \"무슨 일이 있었고, 뭘 해내고 싶었어?\" → \"너는 뭘 했어? 왜 그렇게 했어?\" → \"어떻게 됐어? 뭘 알게 됐어?\" 숫자가 빠지면 한 번만 더 물어봐 줘.\n",
   "⑤ 지원동기가 들어간 문항은 먼저 이 회사가 하는 일 2~3가지를 보여 주고 내가 관심 가는 것을 고르게 해 줘. 그다음 그 일과 관련해 학교에서 해 본 실습·수업·자격증 준비를 물어봐 줘.\n",
