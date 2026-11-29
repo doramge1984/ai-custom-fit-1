@@ -515,6 +515,7 @@ details.gdocs .inner{background:transparent}
 .halu-ws{max-width:1100px;margin:2rem auto;padding:0 22px}.ws-steps>div>span{font-size:1.2rem}
 #v-cert .stepcard{margin-bottom:7rem}#v-cert .halu-ws{margin-bottom:5rem}
 .slidobox{background:linear-gradient(135deg,#EEF7E6,#E8F6F0);border:2px solid #86BC25;border-radius:18px;padding:16px 20px;margin:0 0 2.4rem}.slidobox h4{margin:0 0 .4rem;color:#0B3D2E;font-size:1.1rem}.slidocode{display:inline-block;background:#0B3D2E;color:#B9E26A;font-weight:900;font-size:1.15rem;border-radius:10px;padding:2px 12px;letter-spacing:.04em}
+.cbtn .pnum{justify-self:start;align-self:start;width:max-content;font-size:.8rem;font-weight:900;color:#fff;background:#0B3D2E;border-radius:8px;padding:2px 9px;margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -2216,7 +2217,7 @@ const MODE_TAG = { none: "① 아직 모름", field: "② 가고 싶은 곳", jo
 let cur = "";
 function render() {
   const p = PERSONAS.find((x) => x.id === cur);
-  $("tPersonas").innerHTML = PERSONAS.map((x) => '<button class="cbtn" type="button" data-persona="' + x.id + '" aria-pressed="' + (x.id === cur) + '"><span class="mtag m-' + x.mode + '">' + MODE_TAG[x.mode] + (x.mode === "job" ? (x.job.includes(",") ? " · 여러 개" : " · 1개") : "") + '</span><h3>' + esc(x.name) + '</h3><span class="meta">근거: ' + esc(x.why) + "</span></button>").join("");
+  $("tPersonas").innerHTML = PERSONAS.map((x, i) => '<button class="cbtn" type="button" data-persona="' + x.id + '" aria-pressed="' + (x.id === cur) + '"><span class="pnum">' + (i + 1) + '번</span><span class="mtag m-' + x.mode + '">' + MODE_TAG[x.mode] + (x.mode === "job" ? (x.job.includes(",") ? " · 여러 개" : " · 1개") : "") + '</span><h3>' + esc(x.name) + '</h3><span class="meta">근거: ' + esc(x.why) + "</span></button>").join("");
   $("tAnswers").innerHTML = p ? '<p class="note">작업대가 이 학생처럼 채워졌어요. 오른쪽 프롬프트를 복사해 AI에 넣고, AI가 묻는 질문에 아래처럼 답해 보세요.</p>' +
     p.answers.map(([q, a], i) => '<div class="tans"><span>' + esc(q) + '</span><pre id="ta' + i + '">' + esc(a) + '</pre><button class="copy" type="button" data-copy="ta' + i + '">복사</button></div>').join("") +
     '<p class="note">AI가 추천을 마치면 → 4단계 \'고른 직무\'에 <b>' + esc(p.pick[0]) + "</b>, 회사 종류에 <b>" + esc(p.pick[1]) + '</b>를 넣는다고 가정해요. <button class="chip" type="button" data-tpick="1">이 값으로 채우기</button></p>' : "";
@@ -2271,7 +2272,7 @@ const STEPS = [
 let cur2 = "";
 function render2() {
   const box = $("t2Personas"); if (!box) return;
-  box.innerHTML = P2.map((x) => '<button class="cbtn" type="button" data-p2="' + x.id + '" aria-pressed="' + (x.id === cur2) + '"><h3>' + esc(x.name) + '</h3><span class="meta">' +
+  box.innerHTML = P2.map((x, i) => '<button class="cbtn" type="button" data-p2="' + x.id + '" aria-pressed="' + (x.id === cur2) + '"><span class="pnum">' + (i + 1) + '번</span><h3>' + esc(x.name) + '</h3><span class="meta">' +
     esc(Object.keys(x.certs).map((k) => k + " " + x.certs[k]).join(", ") || "가진 자격증 없음") + " · " + esc(x.region) + "</span></button>").join("");
   $("t2Guide").innerHTML = cur2 ? '<p class="note">작업대 1~3단계가 이 학생처럼 채워졌어요. 아래 순서대로 프롬프트를 넣어 보세요.</p>' +
     '<div class="tablewrap"><table><tr><th>단계</th><th>할 일</th><th>이런 답이 나오면 OK</th><th>확인할 것</th></tr>' +
