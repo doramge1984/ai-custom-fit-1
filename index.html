@@ -1065,7 +1065,7 @@ details.gdocs .inner{background:transparent}
   <div class="head" role="button" tabindex="0"><span class="num">1</span><h3>작업대: AI로 내 직무의 자격증 지도 만들기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
     <div class="teacher-only tpanel">
-      <h4>🧪 선생님 테스트: 2차시 가상 학생 고르기 <span class="note">선생님 모드에서만 보여요. 누르면 1~3단계 작업대가 한 번에 채워져요</span></h4>
+      <h4>🧪 선생님 테스트: 2차시 가상 학생 고르기 <span class="note">선생님 모드에서만 보여요. 1차시 가상 학생과 같은 학생들이에요. 누르면 1차시에서 고른 직무(→ 뒤)와 2차시 값으로 1~3단계 작업대가 한 번에 채워져요</span></h4>
       <p><button class="chip" type="button" id="t2Reset">🧹 테스트 값 모두 지우기 (새로 시작)</button></p>
       <div class="cogrid small" id="t2Personas"></div>
       <div id="t2Guide"></div>
@@ -2243,18 +2243,24 @@ render();
 const JA = window.JA;
 const { st, esc, $ } = JA;
 const P2 = [
-  { id: "u1", exp: { 봉사: "학교 축제 안내 도우미" }, name: "관광경영과 · 아직 모름 → 접객서비스", sid: "gj", job: "접객서비스", biz: "호텔·리조트", plan: "바로 취업",
+  { id: "u1", exp: { 봉사: "학교 축제 안내 도우미" }, name: "1차시 ① 관광경영과 · 아직 모름 → 접객서비스", sid: "gj", job: "접객서비스", biz: "호텔·리조트", plan: "바로 취업",
     certs: { "컴퓨터활용능력 2급": "있음" }, other: "", region: "경북 경주", wants: ["우리 지역 회사"] },
-  { id: "u2", exp: { 아르바이트: "카페 아르바이트" }, name: "관광경영과 · 호텔 객실관리", sid: "gj", job: "객실관리", biz: "호텔", plan: "바로 취업",
+  { id: "u2", exp: { 아르바이트: "카페 아르바이트" }, name: "1차시 ② 관광경영과 · 호텔에 가고 싶음 → 객실관리", sid: "gj", job: "객실관리", biz: "호텔", plan: "바로 취업",
     certs: { "컴퓨터활용능력 2급": "있음", "워드프로세서": "있음" }, other: "", region: "경북 경주, 부산", wants: ["대기업·중견기업 고졸 채용"] },
-  { id: "u3", exp: { 자격증: "바리스타 2급", 대회: "조주 대회 참가" }, name: "관광경영과 · 커피관리", sid: "gj", job: "커피관리", biz: "호텔 카페, 레스토랑", plan: "취업 후 진학",
+  { id: "u3", exp: { 자격증: "바리스타 2급", 대회: "조주 대회 참가" }, name: "1차시 ③ 관광경영과 · 커피 쪽 직무 → 커피관리", sid: "gj", job: "커피관리", biz: "호텔 카페, 레스토랑", plan: "취업 후 진학",
     certs: { "바리스타 (민간자격)": "있음", "조주기능사": "있음" }, other: "", region: "상관없음", wants: ["우리 지역 회사", "작아도 탄탄한 강소기업"] },
-  { id: "u4", exp: { 실습: "제과제빵 실습" }, name: "식품생명과학과 · 식품품질관리", sid: "sw", job: "식품품질관리", biz: "식품 공장", plan: "바로 취업",
+  { id: "u4", exp: { 실습: "제과제빵 실습" }, name: "1차시 ② 식품생명과학과 · 식품 대기업 생산직 → 식품품질관리", sid: "sw", job: "식품품질관리", biz: "식품 공장", plan: "바로 취업",
     certs: { "제과기능사": "있음", "ITQ": "있음" }, other: "", region: "경기 수원·화성", wants: ["대기업·중견기업 고졸 채용"] },
-  { id: "u5", exp: { 실습: "한방 원료 다루는 실습" }, name: "한방생명과학과 · 의약품품질관리", sid: "hb", job: "의약품품질관리", biz: "의약품 회사", plan: "취업 후 진학",
+  { id: "u5", exp: { 실습: "한방 원료 다루는 실습" }, name: "1차시 ② 한방생명과학과 · 의약품·건강식품 생산직 → 의약품품질관리", sid: "hb", job: "의약품품질관리", biz: "의약품 회사", plan: "취업 후 진학",
     certs: { "컴퓨터활용능력 2급": "있음", "식품가공기능사": "있음" }, other: "", region: "상관없음", wants: ["공기업·공공기관 고졸 채용", "대기업·중견기업 고졸 채용"] },
-  { id: "u6", exp: { 동아리: "방송반 행사 영상 편집" }, name: "학과와 상관없이 · 영상편집", sid: "open", job: "영상편집", biz: "방송·영상 제작사", plan: "아직 모름",
+  { id: "u6", exp: { 동아리: "방송반 행사 영상 편집" }, name: "1차시 ① 학과와 상관없이 · 디자인 → 영상편집", sid: "open", job: "영상편집", biz: "방송·영상 제작사", plan: "아직 모름",
     certs: { "ITQ": "있음", "GTQ": "있음" }, other: "", region: "서울·경기", wants: ["작아도 탄탄한 강소기업"] },
+  { id: "u7", exp: { 자격증: "제빵기능사 준비 중", 실습: "제과제빵 실습" }, name: "1차시 ③ 식품생명과학과 · 제빵 하나만 정함 → 제빵", sid: "sw", job: "제빵", biz: "베이커리·제과 회사", plan: "바로 취업",
+    certs: { "제과기능사": "있음" }, other: "제빵기능사 (준비 중)", region: "경기 수원", wants: ["우리 지역 회사"] },
+  { id: "u8", exp: {}, name: "1차시 ① 식품생명과학과 · 아직 모름 (경험도 잘 모르겠음) → 식품품질관리", sid: "sw", job: "식품품질관리", biz: "식품 공장", plan: "아직 모름",
+    certs: {}, other: "아직 없음", region: "상관없음", wants: ["대기업·중견기업 고졸 채용"] },
+  { id: "u9", exp: { 실습: "제과제빵 실습" }, name: "1차시 ① 식품생명과학과 · 아직 모름 (큰 회사는 가고 싶음) → 공정관리", sid: "sw", job: "공정관리", biz: "대기업 생산 공장", plan: "바로 취업",
+    certs: { "컴퓨터활용능력 2급": "있음" }, other: "", region: "경기 수원·화성", wants: ["대기업·중견기업 고졸 채용"] },
 ];
 const TODOS = ["12월까지 큐넷에서 ★ 자격증 시험 일정 확인하기", "1월까지 ★ 자격증 필기 원서 접수하기", "3월까지 고용24에 관심 공고 3개 저장하기"];
 const STEPS = [
@@ -2266,7 +2272,7 @@ let cur2 = "";
 function render2() {
   const box = $("t2Personas"); if (!box) return;
   box.innerHTML = P2.map((x) => '<button class="cbtn" type="button" data-p2="' + x.id + '" aria-pressed="' + (x.id === cur2) + '"><h3>' + esc(x.name) + '</h3><span class="meta">' +
-    esc(Object.keys(x.certs).map((k) => k + " " + x.certs[k]).join(", ")) + " · " + esc(x.region) + "</span></button>").join("");
+    esc(Object.keys(x.certs).map((k) => k + " " + x.certs[k]).join(", ") || "가진 자격증 없음") + " · " + esc(x.region) + "</span></button>").join("");
   $("t2Guide").innerHTML = cur2 ? '<p class="note">작업대 1~3단계가 이 학생처럼 채워졌어요. 아래 순서대로 프롬프트를 넣어 보세요.</p>' +
     '<div class="tablewrap"><table><tr><th>단계</th><th>할 일</th><th>이런 답이 나오면 OK</th><th>확인할 것</th></tr>' +
     STEPS.map((r) => "<tr>" + r.map((c, i) => "<td>" + (i === 0 ? "<b>" + esc(c) + "</b>" : esc(c)) + "</td>").join("") + "</tr>").join("") + "</table></div>" : "";
