@@ -617,6 +617,12 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .fwork-r{position:sticky;top:140px;max-height:calc(100vh - 160px);overflow:auto;padding-right:4px}
 .prompt.fqprev{margin-top:12px;background:#eef4ff!important;border:2px dashed #5b7cfa!important;border-radius:14px;padding:10px 14px}.fqprev h4{margin:0 0 .4rem;color:#2b3ea8;font-size:1rem}.fqprev pre{white-space:pre-wrap;margin:0;font-family:inherit}
 @media (max-width:980px){.fwork{grid-template-columns:1fr}.fwork-r{position:static;max-height:none;overflow:visible}}
+.fhow{margin:2.6em 0 2.6em}.fhow-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center}
+.fhow-c{position:relative;background:#fff;border-radius:16px;padding:16px 12px;text-align:center;box-shadow:0 6px 18px rgba(11,61,46,.08);border-top:5px solid #86BC25;font-size:1.02rem;color:#0B3D2E}
+.fhow-n{position:absolute;top:-12px;left:12px;background:#1F7A3A;color:#fff;border-radius:999px;width:26px;height:26px;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.fhow-ic{font-size:1.8rem;margin-bottom:4px}.fhow-ar{font-size:1.6rem;color:#86BC25;font-weight:900}
+.fhow-take{margin:14px 0 0;background:#0B3D2E;color:#fff;border-radius:14px;padding:12px 18px}.fhow-take b{color:#c9f07a}
+@media (max-width:760px){.fhow-steps{grid-template-columns:1fr}.fhow-ar{transform:rotate(90deg);text-align:center}}
 </style>
 </head>
 <body>
@@ -1930,8 +1936,16 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
       <h4>🧪 선생님 테스트: 가상 학생 고르기 <span class="note">1·2차시와 같은 번호예요. 누르면 학과와 1·2차시 값이 채워지고, 아래 학교 탭이 그 학교로 바뀌어요</span></h4>
       <div class="cogrid small" id="t4Personas"></div>
     </div>
-    <p>우리 학교 탭에서 <b>지원해 볼 회사를 하나 눌러요</b>. 회사 이름, 직무, 연습용 채용공고가 아래 프롬프트에 빨간 글씨로 들어가요. 고른 회사와 직무를 양식의 <b>지원 회사, 지원 직무</b> 칸에도 적어요.</p>
-    <div class="tip" style="margin:0 0 10px"><b>아직 가고 싶은 회사를 모르겠어요?</b> 괜찮아요. 오늘은 회사를 정하는 날이 아니라, 고른 회사로 자기소개서를 <b>써 보는 연습</b>을 하는 날이에요. 1차시에서 찾은 직무와 가장 가까운 회사를 골라요.</div>
+    <div class="fhow">
+      <div class="fhow-steps">
+        <div class="fhow-c"><span class="fhow-n">1</span><div class="fhow-ic">🏫</div><b>우리 학교 탭에서<br>회사 하나 누르기</b></div>
+        <div class="fhow-ar">➜</div>
+        <div class="fhow-c"><span class="fhow-n">2</span><div class="fhow-ic">🔴</div><b>회사·직무·공고가<br><span class="redtxt">빨간 글씨</span>로 쏙</b></div>
+        <div class="fhow-ar">➜</div>
+        <div class="fhow-c"><span class="fhow-n">3</span><div class="fhow-ic">📝</div><b>양식의 지원 회사·<br>지원 직무 칸에 적기</b></div>
+      </div>
+      <p class="fhow-take">🤔 <b>가고 싶은 회사를 모르겠어요?</b> 괜찮아요. 오늘은 <b>연습하는 날</b>! 1차시에서 찾은 직무와 <b>가장 가까운 회사</b>를 골라요.</p>
+    </div>
     <div class="fwork">
       <div class="fwork-l">
     <div class="tabs" role="tablist" id="fSchTabs"></div>
