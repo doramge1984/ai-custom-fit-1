@@ -613,6 +613,10 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .frename{margin:.6rem 0 .4rem}.frename img{width:100%;max-width:720px;border:1px solid #ddd;border-radius:10px;display:block}.frename .note{display:block;margin-top:4px}
 .fdeep{background:linear-gradient(160deg,#eef4ff,#e3ecff);border:2px solid #5b7cfa;border-radius:16px;padding:14px 18px;margin:1.2rem 0}.fdeep h4{margin:0 0 .4rem;color:#2b3ea8}
 .fsos{background:#fff5f4;border:2px dashed #e5484d;border-radius:16px;padding:14px 18px;margin:1.4rem 0}.fsos h4{margin:0 0 .4rem;color:#c5221f}
+.fwork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start;margin-top:12px}
+.fwork-r{position:sticky;top:140px;max-height:calc(100vh - 160px);overflow:auto;padding-right:4px}
+.prompt.fqprev{margin-top:12px;background:#eef4ff!important;border:2px dashed #5b7cfa!important;border-radius:14px;padding:10px 14px}.fqprev h4{margin:0 0 .4rem;color:#2b3ea8;font-size:1rem}.fqprev pre{white-space:pre-wrap;margin:0;font-family:inherit}
+@media (max-width:980px){.fwork{grid-template-columns:1fr}.fwork-r{position:static;max-height:none;overflow:visible}}
 </style>
 </head>
 <body>
@@ -1928,6 +1932,8 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
     </div>
     <p>우리 학교 탭에서 <b>지원해 볼 회사를 하나 눌러요</b>. 회사 이름, 직무, 연습용 채용공고가 아래 프롬프트에 빨간 글씨로 들어가요. 고른 회사와 직무를 양식의 <b>지원 회사, 지원 직무</b> 칸에도 적어요.</p>
     <div class="tip" style="margin:0 0 10px"><b>아직 가고 싶은 회사를 모르겠어요?</b> 괜찮아요. 오늘은 회사를 정하는 날이 아니라, 고른 회사로 자기소개서를 <b>써 보는 연습</b>을 하는 날이에요. 1차시에서 찾은 직무와 가장 가까운 회사를 골라요.</div>
+    <div class="fwork">
+      <div class="fwork-l">
     <div class="tabs" role="tablist" id="fSchTabs"></div>
     <div class="cogrid small one" id="fCos" style="margin-top:10px"></div>
     <details class="fown"><summary>🏢 다른 회사로 하고 싶다면 <span class="fown-sub">나중에 진짜 지원할 회사도 여기에 넣어요</span></summary>
@@ -1935,9 +1941,14 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
       <p class="note">직접 쓴 회사는 채용공고의 업무 내용·지원 자격·우대 사항을 AI 대화에 직접 붙여 넣어요. 자소서 문항도 공고에서 찾아 양식에 적어요.</p>
     </details>
     <div class="pick" style="margin-top:14px"><h4><span class="pn">✓</span> 쓸 문항 2개 고르기 <span class="note">고른 문항은 4단계 프롬프트에 <span class="filled qblue">파란 글씨</span>로 들어가요</span></h4><div id="fQPick"></div></div>
-    <p style="margin-top:14px">1차시에 만든 노트북을 열고 <b>새 대화</b>에 아래를 보내요. <b>4단계도 이 대화에서</b> 이어서 해요.</p>
+      </div>
+      <div class="fwork-r">
+    <p style="margin-top:0">1차시에 만든 노트북을 열고 <b>새 대화</b>에 아래를 보내요. <b>4단계도 이 대화에서</b> 이어서 해요.</p>
     <div class="prompt"><div class="prompt-head">회사·직무 알아보기<button class="copy" type="button" data-copy="pf3">복사</button></div><pre id="pf3"></pre></div>
     <details class="fimg"><summary>🖼 이렇게 붙여 넣고 보내요</summary><div class="frename"><a href="img/gemini_company_send.jpg" target="_blank" rel="noopener"><img src="img/gemini_company_send.jpg" alt="노트북 대화창에 회사·직무 알아보기 프롬프트를 붙여 넣고 오른쪽 아래 보내기 화살표를 누르는 화면" loading="lazy" style="max-width:640px"></a><span class="note">👆 노트북 대화창에 복사한 프롬프트를 붙여 넣고(빨간 네모), 오른쪽 아래 <b>↑ 보내기</b>를 눌러요. 4단계도 <b>이 대화에서</b> 이어서 해요.</span></div></details>
+        <div class="prompt fqprev"><h4>📎 4단계 프롬프트에 들어갈 문항 <span class="note">왼쪽에서 고르면 바로 바뀌어요</span></h4><pre id="pfq"></pre></div>
+      </div>
+    </div>
     <div class="fdeep">
       <h4>🔬 더 깊게 알아보고 싶다면: <b>Deep Research</b> <span class="note">수업 뒤나 시간이 남을 때</span></h4>
       <p>같은 프롬프트를 붙여 넣고, 보내기 전에 <b>+ → Deep Research</b>를 켜요. Gemini가 여러 웹사이트를 직접 찾아 읽고 <b>출처가 달린 긴 보고서</b>를 만들어 줘요. 대신 <b>몇 분</b> 걸리니 수업 중에는 위의 빠른 방법을 써요.</p>
@@ -2888,7 +2899,7 @@ function renderPrompts() {
   fillMine();
   { const lj = $("fLineJob"), m2 = $("fMy2"); if (lj && m2 && !lj.dataset.touched && document.activeElement !== lj && m2.value && lj.value !== m2.value) lj.value = m2.value; }
   $("fBox").innerHTML = "🏢 회사: <b>" + esc(co() || "아직 없음") + "</b> · 직무: <b>" + esc(job() || "아직 없음") + "</b> · 문항: <b>" + (qs().length ? qs().length + "개" : "아직 없음") + "</b>";
-  [["pfx1", PFX1], ["pfx2", PFX2], ["pfsos", PFSOS], ["pf3", PF3], ["pf4", PF4], ["pf6", PF6]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
+  [["pfx1", PFX1], ["pfx2", PFX2], ["pfsos", PFSOS], ["pfq", () => [qLines()]], ["pf3", PF3], ["pf4", PF4], ["pf6", PF6]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
   count();
 }
 JA.staticHooks.push(renderStatic);
