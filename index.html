@@ -837,6 +837,7 @@ body.nbmode .docs-only{display:none!important}
       <h3>🪪 내 추천 직무 1개 적기 <span class="reqbadge">필수</span></h3>
       <p>카드 3장 중에서 <b>가장 끌리는 직무 1개</b>를 골라 적어요. ⭐가 붙은 직무가 있으면 그걸 적으면 돼요. 여기 적은 직무가 <b>2차시(자격증·채용 정보)와 3차시(자기소개서)로 자동으로 이어져요.</b></p>
       <div class="inputs pickin"><label class="field">내 추천 직무<input id="iPick" placeholder="예: 영상편집 / 객실관리 / 식품품질관리"></label><label class="field">일하고 싶은 회사 종류<input id="iBiz" placeholder="예: 호텔, 식품 공장, 방송·영상 제작사"></label></div>
+      <p style="margin:-.4rem 0 .8rem"><button class="chip" type="button" id="pickClear">✖ 두 칸 비우기</button></p>
       <div class="exbox"><span class="note">예시로 넣어 보기 (우리 학과 직무를 눌러요)</span><div class="exgrp"><b>🏨 관광경영과</b><button class="chip" type="button" data-pickex="객실관리|호텔">객실관리 · 호텔</button> <button class="chip" type="button" data-pickex="항공객실서비스|항공사">항공객실서비스 · 항공사</button> <button class="chip" type="button" data-pickex="커피관리|카페·외식 업체">커피관리 · 카페·외식 업체</button> <button class="chip" type="button" data-pickex="전시기획|전시·행사 대행사">전시기획 · 전시·행사 대행사</button></div><div class="exgrp"><b>🍞 식품생명과학과</b><button class="chip" type="button" data-pickex="공정관리|대기업 생산 공장">공정관리 · 대기업 생산 공장</button> <button class="chip" type="button" data-pickex="식품품질관리|식품 공장">식품품질관리 · 식품 공장</button> <button class="chip" type="button" data-pickex="제빵|베이커리·제과 회사">제빵 · 베이커리·제과 회사</button> <button class="chip" type="button" data-pickex="건강기능식품제조가공|건강기능식품 회사">건강기능식품제조가공 · 건강기능식품 회사</button> <button class="chip" type="button" data-pickex="농산식품유통|식품 유통 회사">농산식품유통 · 식품 유통 회사</button></div><div class="exgrp"><b>🌿 한방생명과학과</b><button class="chip" type="button" data-pickex="QM/QC관리|대기업 생산 공장">QM/QC관리 · 대기업 생산 공장</button> <button class="chip" type="button" data-pickex="화장품품질관리|화장품 회사">화장품품질관리 · 화장품 회사</button> <button class="chip" type="button" data-pickex="의약품생산|의약품 제조 회사">의약품생산 · 의약품 제조 회사</button> <button class="chip" type="button" data-pickex="바이오의약품품질관리|바이오 회사">바이오의약품품질관리 · 바이오 회사</button> <button class="chip" type="button" data-pickex="병원행정|병원">병원행정 · 병원</button></div><div class="exgrp"><b>🌏 학과와 상관없이</b><button class="chip" type="button" data-pickex="영상편집|방송·영상 제작사">영상편집 · 방송·영상 제작사</button> <button class="chip" type="button" data-pickex="사무행정|중소·중견기업 사무실">사무행정 · 중소·중견기업 사무실</button></div></div>
       <p class="note">아직 하나를 못 고르겠으면 지금 가장 궁금한 직무를 적어도 괜찮아요. 2차시에서 바꿀 수 있어요.</p>
     </div>
@@ -1756,6 +1757,7 @@ document.addEventListener("click", (e) => {
     if (st.qs.includes(i)) st.qs = st.qs.filter((x) => x !== i); else { st.qs.push(i); if (st.qs.length > 3) st.qs.shift(); }
     renderStatic(); return;
   }
+  if (b.id === "pickClear") { $("iPick").value = ""; $("iBiz").value = ""; $("iPick").dispatchEvent(new Event("input", { bubbles: true })); return; }
   if (b.dataset.pickex) { const [j, z] = b.dataset.pickex.split("|"); $("iPick").value = j; $("iBiz").value = z; $("iPick").dispatchEvent(new Event("input", { bubbles: true })); return; }
   if (b.dataset.copy) {
     const pre = $(b.dataset.copy), text = pre.dataset.plain || pre.textContent;
