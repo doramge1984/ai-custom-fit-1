@@ -3594,6 +3594,7 @@ const show = () => {
 const tb = () => { const t = document.querySelector(".topbar"); document.documentElement.style.setProperty("--tb", (getComputedStyle(t).position === "sticky" ? t.offsetHeight : 0) + "px"); };
 window.addEventListener("resize", tb); tb();
 window.addEventListener("hashchange", show);
+document.querySelectorAll(".stepcard").forEach((c) => c.classList.add("collapsed")); /* 처음엔 모든 단계 닫힘 */
 document.querySelectorAll(".stepcard .head").forEach((h) => {
   const tog = (e) => { if (e.target.closest(".donebtn")) return; h.parentElement.classList.toggle("collapsed"); };
   h.addEventListener("click", tog);
