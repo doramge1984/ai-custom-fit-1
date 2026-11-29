@@ -682,6 +682,12 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .iv-table{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(11,61,46,.08)}
 .iv-table>div{background:#fff;padding:14px 12px;text-align:center;border:1px solid #e3ece0;font-size:1rem}.iv-table .iv-th{background:#0B3D2E;color:#fff;font-weight:800}
 @media (max-width:900px){.iv-flow{grid-template-columns:1fr}.iv-ar{transform:rotate(90deg);text-align:center}.iv-table{grid-template-columns:1fr 1fr}}
+.fcenter{text-align:center;margin:0 auto 2.4rem!important}.fcenter img{margin:0 auto;max-width:720px!important}.fcenter .note{display:block;max-width:720px;margin:6px auto 0;text-align:left}
+.prompt.pdark{background:#14181f!important;border:2px solid #2a2f3a!important}
+.prompt.pdark .prompt-head{color:#fff!important}
+.prompt.pdark pre{background:#0d1016!important;color:#f3f4f6!important;border:1px solid #2a2f3a;border-radius:10px;padding:12px 14px!important}
+.prompt.pdark .filled{color:#ff8f87!important}.prompt.pdark .filled.qblue{color:#8fb4ff!important}
+.prompt.pdark .fill{color:#ffd166!important;background:rgba(255,209,102,.12)!important}
 </style>
 </head>
 <body>
@@ -2118,6 +2124,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
     </div>
     <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
     </div>
+    <div class="frename fcenter"><a href="img/gemini_interview_send2.jpg" target="_blank" rel="noopener"><img src="img/gemini_interview_send2.jpg" alt="회사 조사 결과(학습완료) 바로 아래 같은 대화창에 백철수_자기소개서 파일이 첨부되고 인터뷰 프롬프트를 붙여 넣은 뒤 보내기를 누르는 화면" loading="lazy" style="max-width:640px"></a><span class="note">👆 회사 조사가 끝난 <b>같은 대화창</b>에서 ① 내 <b>이름_자기소개서</b> 파일이 붙었는지 확인하고 ② 프롬프트를 붙여 넣은 뒤 ③ <b>↑ 보내기</b>를 눌러요.</span></div>
     <div class="fwork">
       <div class="fwork-l">
     <div class="followup" style="margin-top:0"><h4>📋 내 정보 확인하기 <span class="note">1·2차시에서 고른 내용이 미리 들어가 있어요. <b>틀리면 고치고, 빈칸(빨간 깜빡임)은 채워요.</b> 여기 쓴 내용이 아래 프롬프트에 <span class="filled">빨간 글씨</span>로 들어가요</span></h4>
@@ -2132,15 +2139,15 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
     </div>
       </div>
       <div class="fwork-r">
-    <div class="frename" style="margin:0 0 1rem"><a href="img/gemini_interview_send2.jpg" target="_blank" rel="noopener"><img src="img/gemini_interview_send2.jpg" alt="회사 조사 결과(학습완료) 바로 아래 같은 대화창에 백철수_자기소개서 파일이 첨부되고 인터뷰 프롬프트를 붙여 넣은 뒤 보내기를 누르는 화면" loading="lazy" style="max-width:640px"></a><span class="note">👆 회사 조사가 끝난 <b>같은 대화창</b>에서 ① 내 <b>이름_자기소개서</b> 파일이 붙었는지 확인하고 ② 프롬프트를 붙여 넣은 뒤 ③ <b>↑ 보내기</b>를 눌러요.</span></div>
-    <div class="prompt"><div class="prompt-head">같은 노트북 대화에서: 양식 첨부 + 인터뷰<button class="copy" type="button" data-copy="pf4">복사</button></div><pre id="pf4"></pre></div>
+    
+    <div class="prompt pdark"><div class="prompt-head">같은 노트북 대화에서: 양식 첨부 + 인터뷰<button class="copy" type="button" data-copy="pf4">복사</button></div><pre id="pf4"></pre></div>
     
     
       </div>
     </div>
     <div class="fsos">
       <h4>🆘 내 경험이 문항과 안 맞을 때 <span class="note">같은 대화창에 붙여 넣어요</span></h4>
-      <div class="prompt"><div class="prompt-head">SOS 프롬프트<button class="copy" type="button" data-copy="pfsos">복사</button></div><pre id="pfsos"></pre></div>
+      <div class="prompt pdark"><div class="prompt-head">SOS 프롬프트<button class="copy" type="button" data-copy="pfsos">복사</button></div><pre id="pfsos"></pre></div>
     </div>
     <div class="ws-two fanswer">
       <div class="ws-card ws-left"><div class="ws-big">💬 이렇게 답해요</div><p>2~3줄이면 충분해요.<br><b>누가 + 무엇을 + 왜 + 숫자 하나</b><br>모르면 <b>"정확히는 모르고 ○○ 정도"</b>, 생각 안 나면 <b>"없어"</b></p></div>
