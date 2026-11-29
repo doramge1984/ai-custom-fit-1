@@ -1582,11 +1582,11 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
   <span class="eyebrow">🗺 OVERVIEW</span><h2 class="sec">한눈에 보기</h2>
   <p class="lead">우리 반이 가장 어렵다고 한 것은 <b>'경험을 글로 표현하기'</b>였어요. 오늘은 빈 종이에서 시작하지 않아요. 양식 칸을 하나씩 채워요.</p>
   <div class="ovgrid">
-    <a class="ov" href="#f1"><span class="n">1</span><div class="ic">🗳</div><h4>통과? 탈락?</h4><p>5분 · 장면 + X-Y-Z</p></a>
+    <a class="ov" href="#f1"><span class="n">1</span><div class="ic">🗳</div><h4>통과? 탈락?</h4><p>6분 · X-Y-Z + 내 경험 한 줄</p></a>
     <a class="ov" href="#f2"><span class="n">2</span><div class="ic">📄</div><h4>양식 받기</h4><p>3분 · 사본 만들기</p></a>
     <a class="ov" href="#f3"><span class="n">3</span><div class="ic">🏢</div><h4>회사 고르고 알아보기</h4><p>8분 · 학습완료</p></a>
     <a class="ov" href="#f4"><span class="n">4</span><div class="ic">🎤</div><h4>AI 인터뷰</h4><p>17분 · 부족한 것만</p></a>
-    <a class="ov" href="#f5"><span class="n">5</span><div class="ic">✏️</div><h4>고치고 담기</h4><p>12분 · 색칠 · 글자 수</p></a>
+    <a class="ov" href="#f5"><span class="n">5</span><div class="ic">✏️</div><h4>고치고 담기</h4><p>11분 · 색칠 · 글자 수</p></a>
     <a class="ov" href="#f6"><span class="n">6</span><div class="ic">🎯</div><h4>꼬리질문</h4><p>5분 · 오늘의 한 줄</p></a>
   </div>
   <div class="teacher-only tpanel"><h4>👩‍🏫 수업 전 확인 (선생님만 보여요)</h4>
@@ -1600,7 +1600,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
   <div class="cur-co" id="fBox"></div>
 
 <article class="stepcard" id="f1">
-  <div class="head" role="button" tabindex="0"><span class="num">1</span><h3>통과? 탈락? 심사관이 되어 봐요</h3><span class="badge must">5분</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="head" role="button" tabindex="0"><span class="num">1</span><h3>통과? 탈락? 심사관이 되어 봐요</h3><span class="badge must">6분</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
     <p class="lead" style="margin-top:0">회사 서류 심사관이라면 이 문장을 <b>통과</b>시킬까요? 손을 들거나 채팅에 O·X로 답한 뒤 정답을 열어요.</p>
     <div class="fvote" id="fVote"></div>
@@ -1664,6 +1664,11 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
     </div>
     <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
     </div>
+    <div class="followup fline" style="margin-top:1.4rem"><h4>✍️ 내 경험 한 줄 쓰기 <span class="note">1분 · AI 없이 내가 직접 써요</span></h4>
+      <p style="margin:.2rem 0 .6rem">X-Y-Z를 몰라도 괜찮아요. <b>언제, 무엇을 했는지</b>만 짧게 써요. 이 한 줄이 4단계에서 AI가 <b>X-Y-Z 문장으로 바꿔 주는 재료</b>가 돼요.</p>
+      <div class="pickin"><label class="field">내 경험 한 줄<input id="fLine" placeholder="예: 2학년 제과제빵 실습에서 계량표를 만들었다"></label></div>
+      <p class="note">예) 축제 카페에서 주문을 받았다 · 편의점 알바에서 진열을 맡았다 · 조별 과제에서 발표 자료를 만들었다</p>
+    </div>
   </div>
 </article>
 
@@ -1716,7 +1721,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
         <label class="field">1차시에서 찾은 직무<input id="fMy2" placeholder="예: 식품품질관리"></label>
         <label class="field">가진 자격증 (없으면 "없음")<input id="fMy3" placeholder="예: 컴퓨터활용능력 2급"></label>
         <label class="field">준비 중인 자격증 (없으면 "없음")<input id="fMy4" placeholder="예: 제빵기능사"></label>
-        <label class="field">기억나는 경험 한 줄<input id="fMy5" placeholder="예: 2학년 제과제빵 실습"></label>
+        <label class="field">기억나는 경험 한 줄 (1단계에서 쓴 것)<input id="fMy5" placeholder="예: 2학년 제과제빵 실습"></label>
       </div>
       <p class="note">사실만 써요. 생각 안 나면 비워 둬도 AI가 인터뷰에서 물어봐요.</p>
     </div>
@@ -1764,7 +1769,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 </article>
 
 <article class="stepcard" id="f5">
-  <div class="head" role="button" tabindex="0"><span class="num">5</span><h3>AI가 쓴 글 고치고 양식에 담기</h3><span class="badge must">12분</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="head" role="button" tabindex="0"><span class="num">5</span><h3>AI가 쓴 글 고치고 양식에 담기</h3><span class="badge must">11분</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
     <div class="ws-flow fbefore">
       <div class="ws-card ws-dim ws-left"><div class="ws-lv">AI가 쓴 문장</div><p class="ws-sent">"주문 담당 <mark class="my">팀장으로서 팀원 6명을 이끌어</mark> 주문 실수를 줄이고 대기 시간을 <mark class="my">50% 단축</mark>했습니다."</p></div>
@@ -2574,10 +2579,11 @@ JA.addText(MY);
 const autoMine = () => {
   const c = st.certs || {}, have = Object.keys(c).filter((k) => c[k] === "있음"), prep = Object.keys(c).filter((k) => c[k] && c[k] !== "있음");
   return [st.sid === "open" ? "학과와 상관없이 찾는 중" : ((JA.school() || "") + " " + (JA.major() || "")).trim(), JA.pickJob() || "",
-    [have.join(", "), v("cOther")].filter(Boolean).join(" / "), prep.join(", "), JA.expLine ? JA.expLine() : ""];
+    [have.join(", "), v("cOther")].filter(Boolean).join(" / "), prep.join(", "), v("fLine") || (JA.expLine ? JA.expLine() : "")];
 };
 const fillMine = () => { const a = autoMine(); MY.forEach((id, i) => { const el = $(id); if (el && !el.dataset.touched && a[i] && el.value !== a[i]) el.value = a[i]; }); };
 const MYL = ["학과", "1차시에서 찾은 직무", "가진 자격증", "준비 중인 자격증", "기억나는 경험"];
+JA.addText(["fLine"]);
 const mineParts = () => MY.flatMap((id, i) => ["- " + MYL[i] + ": ", F(v(id), "아직 없음"), i < MY.length - 1 ? "\n" : ""]);
 const qLines = () => qs().length ? { v: qs().map((q, i) => (i + 1) + ". " + q[0] + " (" + q[1] + "자 이내)").join("\n"), cls: "qblue" } : F("", "3단계에서 문항 고르기");
 const PF3 = () => {
@@ -2588,11 +2594,12 @@ const PF3 = () => {
 const PF4 = () => ["방금 첨부한 파일은 내 자기소개서 양식이야. 아래는 내가 직접 확인한 내 정보야. 양식 맨 위 표에 내가 더 적은 게 있으면 그것도 사실로 읽어 줘.\n[내 정보]\n", ...mineParts(), "\n\n이 양식으로 '", F(co(), "회사"), "' '", F(job(), "지원 직무"), "' 자기소개서를 함께 완성해 줘.\n\n[문항]\n", qLines(),
   "\n\n[진행 순서] 한 번에 한 단계씩 해 줘. 질문은 반드시 한 번에 하나씩만, 고등학생이 이해할 수 있는 쉬운 말로. 내가 답하기 전에는 다음으로 넘어가지 마.\n",
   "① [내 정보], 양식의 표, 이 노트북의 1·2차시 대화를 먼저 읽어 줘. [아직 없음]은 없다는 뜻이니 지어내지 마.\n",
-  "② 문항마다 쓸 경험이 있는지 표로 판단해 줘: 문항 / 쓸 수 있는 경험(어디서 나왔는지) / 부족한 것.\n",
-  "③ 부족한 문항만 하나씩 물어봐 줘. 경험 질문은 이 3개야: \"무슨 일이 있었고, 뭘 해내고 싶었어?\" → \"너는 뭘 했어? 왜 그렇게 했어?\" → \"어떻게 됐어? 뭘 알게 됐어?\" 숫자가 빠지면 한 번만 더 물어봐 줘.\n",
-  "④ 지원동기가 들어간 문항은 먼저 이 회사가 하는 일 2~3가지를 보여 주고 내가 관심 가는 것을 고르게 해 줘. 그다음 그 일과 관련해 학교에서 해 본 실습·수업·자격증 준비를 물어봐 줘.\n",
-  "⑤ 문항마다 글자 수 안에서 답을 써 줘.\n- 경험을 쓰는 문장에는 [내가 한 행동] → [숫자나 전후 비교] → [나아진 것]이 들어가게.\n- 지원동기는 회사가 하는 일 → 지원 직무 → 내 경험과 배운 점 → 기여하고 싶은 방향 순서로.\n- 한 경험을 두 문항에 겹쳐 쓰지 말고, 답마다 끝에 공백 포함 글자 수를 적어 줘.\n",
-  "⑥ 다 쓰면 내 답보다 부풀려졌을 수 있는 문장(숫자, 역할, 결과)을 목록으로 보여 주고 하나씩 \"실제와 맞나요?\"라고 물어봐 줘.\n\n",
+  "② [내 정보]의 '기억나는 경험' 한 줄을 먼저 X-Y-Z 문장으로 바꾼 예를 보여 줘. 형식은 \"[Z 내가 한 행동]을 해서 [Y 숫자·전후 비교]만큼 [X 나아진 것]을 이뤘다\"야. 내가 말하지 않은 행동·숫자·결과는 지어내지 말고 [Z: ?] [Y: ?] [X: ?]처럼 비워 둔 뒤, 그 빈칸부터 하나씩 물어봐 줘.\n",
+  "③ 문항마다 쓸 경험이 있는지 표로 판단해 줘: 문항 / 쓸 수 있는 경험(어디서 나왔는지) / 부족한 것.\n",
+  "④ 부족한 문항만 하나씩 물어봐 줘. 경험 질문은 이 3개야: \"무슨 일이 있었고, 뭘 해내고 싶었어?\" → \"너는 뭘 했어? 왜 그렇게 했어?\" → \"어떻게 됐어? 뭘 알게 됐어?\" 숫자가 빠지면 한 번만 더 물어봐 줘.\n",
+  "⑤ 지원동기가 들어간 문항은 먼저 이 회사가 하는 일 2~3가지를 보여 주고 내가 관심 가는 것을 고르게 해 줘. 그다음 그 일과 관련해 학교에서 해 본 실습·수업·자격증 준비를 물어봐 줘.\n",
+  "⑥ 문항마다 글자 수 안에서 답을 써 줘.\n- 경험을 쓰는 문장에는 [내가 한 행동] → [숫자나 전후 비교] → [나아진 것]이 들어가게.\n- 지원동기는 회사가 하는 일 → 지원 직무 → 내 경험과 배운 점 → 기여하고 싶은 방향 순서로.\n- 한 경험을 두 문항에 겹쳐 쓰지 말고, 답마다 끝에 공백 포함 글자 수를 적어 줘.\n",
+  "⑦ 다 쓰면 내 답보다 부풀려졌을 수 있는 문장(숫자, 역할, 결과)을 목록으로 보여 주고 하나씩 \"실제와 맞나요?\"라고 물어봐 줘.\n\n",
   "[규칙]\n- 내가 말하지 않은 경험, 자격증, 숫자, 역할은 지어내지 말고 [여기에 ○○ 추가]로 남겨 줘.\n- 회사 정보는 앞에서 요약한 것과 내가 말한 것만 써 줘.\n- \"최선을 다하겠습니다\", \"고졸이지만·부족하지만\", \"안정적이라서\"처럼 뻔하거나 나를 낮추는 말은 쓰지 마.\n- 고등학생다운 솔직한 말투로. 내 이름, 학교 이름은 넣지 마."];
 const PF6 = () => ["너는 '", F(co(), "회사"), "' '", F(job(), "지원 직무"), "' 면접관이야. 아래는 내가 고친 자기소개서야.\n- 꼬리질문을 한 번에 하나씩, 2개 해 줘. 숫자·역할·결과가 들어간 문장부터 물어봐 줘.\n- 내가 답할 때마다 좋은 점 1개와 보완할 점 1개를 짧게 알려 줘. 대신 고쳐 쓰지는 마.\n\n[고친 자기소개서 붙여 넣기]"];
 
@@ -2648,7 +2655,7 @@ document.addEventListener("change", (e) => {
   if (x.checked) { p.push(i); if (p.length > 2) p.shift(); } else p = p.filter((k) => k !== i);
   st.fPick = p.sort((a, b) => a - b); JA.rerender();
 });
-document.addEventListener("input", (e) => { if (MY.includes(e.target.id)) { e.target.dataset.touched = 1; JA.refresh(); } if (e.target.id === "fFinal1" || e.target.id === "fFinal2") count(); if (e.target.id === "fCoOwn" || e.target.id === "fJobOwn") JA.rerender(); });
+document.addEventListener("input", (e) => { if (e.target.id === "fLine") { const m = $("fMy5"); if (m) { m.value = e.target.value; m.dataset.touched = 1; } JA.refresh(); } if (e.target.id === "fMy5" && $("fLine")) $("fLine").value = e.target.value; if (MY.includes(e.target.id)) { e.target.dataset.touched = 1; JA.refresh(); } if (e.target.id === "fFinal1" || e.target.id === "fFinal2") count(); if (e.target.id === "fCoOwn" || e.target.id === "fJobOwn") JA.rerender(); });
 JA.rerender();
 }
 
