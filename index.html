@@ -557,6 +557,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .fanswer{margin-top:1.2rem}.fbefore{margin-bottom:.4rem}
 .fmine{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-family:inherit;font-size:.95rem;margin:.4rem 0}
 .fvbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.filled.qblue{color:#1a56c4!important;background:#e8f0fe!important;border-radius:4px}
 </style>
 </head>
 <body>
@@ -1714,7 +1715,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
       <div class="inputs" style="grid-template-columns:1fr 1fr"><label class="field">회사 이름<input id="fCoOwn" placeholder="예: 이랜드파크"></label><label class="field">지원 직무<input id="fJobOwn" placeholder="예: 서비스인턴 (F&amp;B·조리)"></label></div>
       <p class="note">직접 쓴 회사는 채용공고의 업무 내용·지원 자격·우대 사항을 AI 대화에 직접 붙여 넣어요. 자소서 문항도 공고에서 찾아 양식에 적어요.</p>
     </details>
-    <div class="pick" style="margin-top:14px"><h4><span class="pn">✓</span> 쓸 문항 2개 고르기 <span class="note">고른 회사의 실제 자소서 문항이에요</span></h4><div id="fQPick"></div></div>
+    <div class="pick" style="margin-top:14px"><h4><span class="pn">✓</span> 쓸 문항 2개 고르기 <span class="note">고른 문항은 4단계 프롬프트에 <span class="filled qblue">파란 글씨</span>로 들어가요</span></h4><div id="fQPick"></div></div>
     <p style="margin-top:14px">1차시에 만든 노트북을 열고 <b>새 대화</b>에 아래를 보내요. <b>4단계도 이 대화에서</b> 이어서 해요.</p>
     <div class="prompt"><div class="prompt-head">회사·직무 알아보기<button class="copy" type="button" data-copy="pf3">복사</button></div><pre id="pf3"></pre></div>
     <div class="tip"><b>꼭 확인!</b> 요약을 읽고 <b>내가 고른 그 회사가 맞는지</b> 봐요. 이름이 비슷한 다른 회사일 수 있어요. 틀리면 "다른 회사야. 이 회사 홈페이지는 ○○야"라고 알려 줘요. 요약은 <b>캡처</b>해 두세요. 노트북에서 회사를 못 찾으면 Gemini 일반 대화창에서 다시 해도 돼요.</div>
@@ -1726,7 +1727,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
   <div class="m-body">
     <ol class="steps">
       <li><b>같은 대화창</b>에서 <b>+ → 파일 추가 → Drive</b>로 내 <b>이름_자기소개서</b> 양식을 첨부해요.</li>
-      <li>아래 프롬프트를 붙여 넣어요. 1·2차시에서 고른 내 정보가 들어 있어요. AI가 그걸 먼저 읽고, <b>쓸 경험이 부족한 문항만</b> 하나씩 물어봐요.</li>
+      <li>아래 프롬프트의 <span class="filled qblue">파란 글씨</span>가 3단계에서 고른 문항이 맞는지 확인하고 붙여 넣어요. 1·2차시에서 고른 내 정보도 들어 있어요. AI가 그걸 먼저 읽고, <b>쓸 경험이 부족한 문항만</b> 하나씩 물어봐요.</li>
       <li>짧게 답해요. 마이크 버튼으로 말로 답해도 돼요.</li>
     </ol>
     <div class="prompt"><div class="prompt-head">같은 노트북 대화에서: 양식 첨부 + 인터뷰<button class="copy" type="button" data-copy="pf4">복사</button></div><pre id="pf4"></pre></div>
@@ -2101,7 +2102,7 @@ const major = () => { const s = cur(); if (s && s.id === "open") return ""; retu
 const F = (val, label) => ({ v: val, label });
 const build = (parts, html) => parts.map((p) => {
   if (typeof p === "string") return html ? esc(p) : p;
-  if (p.v) return html ? '<span class="filled">' + esc(p.v) + "</span>" : p.v;
+  if (p.v) return html ? '<span class="filled' + (p.cls ? " " + p.cls : "") + '">' + esc(p.v) + "</span>" : p.v;
   return html ? '<span class="fill">[' + esc(p.label) + "]</span>" : "[" + p.label + "]";
 }).join("");
 const fieldsList = () => { const a = st.fields.map((f) => "'" + f + "'"); const pl = st.mode === "field" && $("iPlace") ? $("iPlace").value.trim() : ""; if (pl) a.push("'" + pl + "'"); return a.join(", "); };
@@ -2555,7 +2556,7 @@ const mine = () => {
     "- 1차시에 적은 경험: " + (exp || "(아직 없음)"),
   ].join("\n");
 };
-const qLines = () => qs().length ? qs().map((q, i) => (i + 1) + ". " + q[0] + " (" + q[1] + "자 이내)").join("\n") : F("", "③에서 문항 고르기");
+const qLines = () => qs().length ? { v: qs().map((q, i) => (i + 1) + ". " + q[0] + " (" + q[1] + "자 이내)").join("\n"), cls: "qblue" } : F("", "3단계에서 문항 고르기");
 const PF3 = () => {
   const c = own() ? null : chosen(), ad = c && c.ad && c.ad.w ? c.ad : null;
   return ["지금부터 입사지원서를 쓰려고 해. 내가 지원할 회사는 '", F(co(), "회사 이름"), "'이고, 직무는 '", F(job(), "직무"), "'이야.\n아래 채용공고 내용" + (ad ? "(수업 연습용 예시)" : "") + "도 함께 학습해 줘.\n- 업무 내용: ", F(ad ? ad.w : "", "공고에서 붙여 넣기"), "\n- 지원 자격: ", F(ad ? ad.q : "", "공고에서 붙여 넣기"), "\n- 우대 사항: ", F(ad ? ad.p : "", "공고에서 붙여 넣기"),
