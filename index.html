@@ -576,7 +576,9 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .fxyz summary .note{color:#dff2c8}
 .fxyz-intro{margin:2.4em 0 2.4em!important}
 .fx2{margin-bottom:1.4em}.fx2 .prompt{overflow:hidden}
-.fex-note{margin:2.4em 0!important}
+.fex-note{margin:2.4em 0!important}.fjobline{margin-top:0!important}
+.fx1{margin-bottom:1.4em}.fx1 pre{max-height:340px;overflow:auto}
+.fjobline{margin-top:-.4rem}.fjobline .field .note{font-weight:600}
 </style>
 </head>
 <body>
@@ -1685,13 +1687,17 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
       <div class="pickin"><label class="field">내 경험 한 줄<input id="fLine" placeholder="예: 2학년 제과제빵 실습에서 계량표를 만들었다"></label></div>
       <div class="fexs"><span class="note">💡 예시 눌러 보기</span><button class="chip" type="button" data-fex="축제 카페에서 주문을 받았다">축제 카페에서 주문을 받았다</button><button class="chip" type="button" data-fex="편의점 알바에서 진열을 맡았다">편의점 알바에서 진열을 맡았다</button><button class="chip" type="button" data-fex="조별 과제에서 발표 자료를 만들었다">조별 과제에서 발표 자료를 만들었다</button><button class="chip" type="button" data-fex="제과제빵 실습에서 반죽 무게를 쟀다">제과제빵 실습에서 반죽 무게를 쟀다</button><button class="chip" type="button" data-fex="호텔 실습에서 손님 체크인을 도왔다">호텔 실습에서 손님 체크인을 도왔다</button><button class="chip" type="button" data-fex="한방 실습에서 약초를 분류했다">한방 실습에서 약초를 분류했다</button></div>
       <p class="note fex-note">예시를 누르면 칸에 들어가요. <b>꼭 내가 실제로 한 일로 고쳐 써요.</b> 비슷한 경험이 없으면 지우고 내 경험을 써요.</p>
-      <details class="gdocs fxyz"><summary>🧰 내 경험을 X-Y-Z로 바꾸는 프롬프트 2개 <span class="note">수업 뒤에도 계속 써요</span></summary>
-        <p class="fxyz-intro">수업 중에는 <b>4단계 AI 인터뷰</b>에서 이 한 줄을 X-Y-Z로 바꿔 줘요. 아래 두 프롬프트는 <b>다른 경험도 바꾸고 싶을 때</b> 꺼내 쓰는 도구예요. 위에 쓴 한 줄이 <b class="redtxt">빨간 글자</b>로 들어가요.</p>
+      <div class="pickin fjobline"><label class="field">지원 직무 <span class="note">1차시에서 찾은 직무 · 아직 모르면 비워 둬요</span><input id="fLineJob" placeholder="예: 식품 품질관리, 호텔 프런트, 한방 제품 생산"></label></div>
+      <details class="gdocs fxyz"><summary>🧰 내 경험을 X-Y-Z로 바꾸는 프롬프트 3개 <span class="note">수업 뒤에도 계속 써요</span></summary>
+        <p class="fxyz-intro">수업 중에는 <b>4단계 AI 인터뷰</b>에서 이 한 줄을 X-Y-Z로 바꿔 줘요. 아래 프롬프트들은 <b>다른 경험도 바꾸고 싶을 때</b> 꺼내 쓰는 도구예요. 위에 쓴 한 줄이 <b class="redtxt">빨간 글자</b>로 들어가요.</p>
         <div class="fx2">
           <div class="prompt"><div class="prompt-head">① 빠르게: 완성 예시 보고 고칠 곳 찾기<button class="copy" type="button" data-copy="pfx1">복사</button></div><pre id="pfx1"></pre></div>
-          <div class="prompt"><div class="prompt-head">② 제대로: 질문 받고 길게 바꾸기<button class="copy" type="button" data-copy="pfx2">복사</button></div><pre id="pfx2"></pre></div>
+          <div class="prompt"><div class="prompt-head">② 이어서: 나에게 묻고 다시 쓰기 <span class="note">①과 같은 대화창</span><button class="copy" type="button" data-copy="pfx3">복사</button></div><pre id="pfx3"></pre></div>
         </div>
-        <p class="note">①은 완성 예시로 "이렇게 바뀌는구나" 감을 잡고 <b>굵은 글씨(지어낸 부분)를 내 경험으로 바꿀 때</b>, ②는 자기소개서에 넣을 문단을 만들 때 써요. 어느 쪽이든 <b>내가 실제로 한 것만</b> 남겨요.</p>
+        <div class="fx1">
+          <div class="prompt"><div class="prompt-head">③ 제대로: 질문 받고 길게 바꾸기 <span class="note">자소서 문단 만들 때</span><button class="copy" type="button" data-copy="pfx2">복사</button></div><pre id="pfx2"></pre></div>
+        </div>
+        <p class="note"><b>①→②</b>는 예시로 감을 잡고 내 경험으로 바로 바꿀 때(5분), <b>③</b>은 자기소개서에 넣을 문단을 만들 때 써요. 어느 쪽이든 <b>내가 실제로 한 것만</b> 남겨요.</p>
       </details>
     </div>
   </div>
@@ -2675,17 +2681,23 @@ const PF4 = () => ["방금 첨부한 파일은 내 자기소개서 양식이야.
   "[규칙]\n- 내가 말하지 않은 경험, 자격증, 숫자, 역할은 지어내지 말고 [여기에 ○○ 추가]로 남겨 줘.\n- 회사 정보는 앞에서 요약한 것과 내가 말한 것만 써 줘.\n- \"최선을 다하겠습니다\", \"고졸이지만·부족하지만\", \"안정적이라서\"처럼 뻔하거나 나를 낮추는 말은 쓰지 마.\n- 고등학생다운 솔직한 말투로. 내 이름, 학교 이름은 넣지 마."];
 const PF6 = () => ["너는 '", F(co(), "회사"), "' '", F(job(), "지원 직무"), "' 면접관이야. 아래는 내가 고친 자기소개서야.\n- 꼬리질문을 한 번에 하나씩, 2개 해 줘. 숫자·역할·결과가 들어간 문장부터 물어봐 줘.\n- 내가 답할 때마다 좋은 점 1개와 보완할 점 1개를 짧게 알려 줘. 대신 고쳐 쓰지는 마.\n\n[고친 자기소개서 붙여 넣기]"];
 
-const PFX1 = () => ["아래는 내가 짧게 쓴 경험 한 줄이야.\n[내 경험] ", F(v("fLine"), "내 경험 한 줄"), "\n\n",
+const xJob = () => v("fLineJob") || v("fMy2") || job();
+const PFX1 = () => ["아래는 내가 짧게 쓴 경험 한 줄이야.\n[내 경험] ", F(v("fLine"), "내 경험 한 줄"), "\n[지원 직무] ", F(xJob(), "지원 직무"), "\n\n",
   "이 한 줄을 X-Y-Z 공식(Z 내가 한 행동 → Y 숫자·전후 비교 → X 나아진 것)으로 바꿔 줘. 아래 순서로 보여 줘.\n\n",
   "맨 위에 \"⚠️ 아래 예시는 진짜가 아니에요. 굵은 글씨는 꼭 내 경험으로 바꾸거나 지워요.\"라고 한 줄 써 줘.\n\n",
-  "① 완성 예시 문장 2개\n- 이 경험이 이렇게까지 바뀔 수 있다는 걸 보여 주는 완성된 문장으로 써 줘.\n- 내가 말하지 않은 숫자, 역할, 결과를 넣었다면 그 부분은 **굵게** 표시해 줘.\n- 문장마다 Z, Y, X가 어느 부분인지 표시해 줘.\n\n",
+  "① 완성 예시 문장 2개\n- 이 경험이 이렇게까지 바뀔 수 있다는 걸 보여 주는 완성된 문장으로 써 줘. 지원 직무에 필요한 능력이 드러나게 써 줘.\n- 내가 말하지 않은 숫자, 역할, 결과를 넣었다면 그 부분은 **굵게** 표시해 줘.\n- 문장마다 Z, Y, X가 어느 부분인지 표시해 줘.\n\n",
   "② 내가 고쳐야 할 부분\n- 예시에서 굵게 표시한 부분을 표로 정리해 줘. 칸: 예시에 넣은 말 | 내가 떠올려 볼 질문 (예: 실제로 몇 개였나요?)\n\n",
-  "③ 빈칸 문장 1개\n- 굵게 표시한 부분을 [몇 개?], [몇 분?]처럼 빈칸으로 바꾼 문장을 보여 줘. 내가 이 빈칸을 채워서 쓸게.\n\n",
   "- 고등학생다운 솔직한 말투로, 한 문장에 60~100자."];
-const PFX2 = () => ["너는 내 자기소개서 코치야. 아래 경험 한 줄을 X-Y-Z 문단으로 키우고 싶어.\n[내 경험] ", F(v("fLine"), "내 경험 한 줄"), "\n\n",
-  "- 한 번에 질문 하나씩, 모두 5개까지만 물어봐 줘. 순서: ① 언제·어디서 있었던 일인지 ② 무엇이 문제였는지 ③ 내가 한 행동(Z) ④ 숫자나 전후 비교(Y) ⑤ 무엇이 나아졌는지, 누가 좋아했는지(X)\n",
+const PFX3 = () => ["방금 보여 준 예시는 내 진짜 경험이 아니야. 이제 내 실제 경험으로 다시 쓰고 싶어.\n[내 경험] ", F(v("fLine"), "내 경험 한 줄"), "\n[지원 직무] ", F(xJob(), "지원 직무"), "\n\n",
+  "- 먼저 \"두 예시 중 내 경험에 더 가까운 건 몇 번인가요? 둘 다 아니면 '없음'이라고 해 주세요.\"라고 물어봐 줘.\n",
+  "- 그다음 내 실제 경험을 알 수 있게 질문을 한 번에 하나씩, 3개만 해 줘. 순서: 내가 한 행동(Z) → 숫자·전후 비교(Y) → 나아진 것(X)\n",
+  "- 예시 문장의 내용은 쓰지 말고, 내 대답만으로 X-Y-Z 문장 1개(60~100자)를 다시 써 줘. Z, Y, X 부분도 표시해 줘.\n- 마지막에 이 경험이 지원 직무와 어떻게 이어지는지 한 문장으로 알려 줘.\n",
+  "- 내가 \"기억 안 나\"라고 한 부분은 지어내지 말고 빼고 써 줘.\n",
+  "- 고등학생다운 솔직한 말투로."];
+const PFX2 = () => ["너는 내 자기소개서 코치야. 아래 경험 한 줄을 X-Y-Z 문단으로 키우고 싶어.\n[내 경험] ", F(v("fLine"), "내 경험 한 줄"), "\n[지원 직무] ", F(xJob(), "지원 직무"), "\n\n",
+  "- 한 번에 질문 하나씩, 모두 6개까지만 물어봐 줘. 순서: ① 언제·어디서 있었던 일인지 ② 무엇이 문제였는지 ③ 내가 한 행동(Z) ④ 숫자나 전후 비교(Y) ⑤ 무엇이 나아졌는지, 누가 좋아했는지(X) ⑥ 이 경험에서 배운 것이 지원 직무에서 어떻게 쓰일지\n",
   "- 내가 \"모르겠어\"라고 하면 떠올리기 쉬운 보기 3개를 줘. 나는 실제로 있었던 것만 고를게.\n",
-  "- 질문이 끝나면 내 답만으로 3~4문장(200자 안팎) 경험 문단을 써 주고, Z·Y·X 부분을 표시해 줘.\n",
+  "- 질문이 끝나면 내 답만으로 3~4문장(200자 안팎) 경험 문단을 써 주고, Z·Y·X 부분을 표시해 줘. 문단 마지막 문장은 ⑥의 내 답으로 지원 직무와 이어 줘.\n",
   "- 내가 말하지 않은 숫자, 역할, 결과는 지어내지 마.\n",
   "- 마지막에 이 문단에서 실제와 다를 수 있는 부분을 하나씩 물어봐 줘."];
 
@@ -2720,8 +2732,9 @@ function count() {
 function renderPrompts() {
   if (!$("pf3")) return;
   fillMine();
+  { const lj = $("fLineJob"), m2 = $("fMy2"); if (lj && m2 && !lj.dataset.touched && document.activeElement !== lj && m2.value && lj.value !== m2.value) lj.value = m2.value; }
   $("fBox").innerHTML = "🏢 회사: <b>" + esc(co() || "아직 없음") + "</b> · 직무: <b>" + esc(job() || "아직 없음") + "</b> · 문항: <b>" + (qs().length ? qs().length + "개" : "아직 없음") + "</b>";
-  [["pfx1", PFX1], ["pfx2", PFX2], ["pf3", PF3], ["pf4", PF4], ["pf6", PF6]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
+  [["pfx1", PFX1], ["pfx3", PFX3], ["pfx2", PFX2], ["pf3", PF3], ["pf4", PF4], ["pf6", PF6]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
   count();
 }
 JA.staticHooks.push(renderStatic);
@@ -2744,7 +2757,7 @@ document.addEventListener("change", (e) => {
   if (x.checked) { p.push(i); if (p.length > 2) p.shift(); } else p = p.filter((k) => k !== i);
   st.fPick = p.sort((a, b) => a - b); JA.rerender();
 });
-document.addEventListener("input", (e) => { if (e.target.id === "fLine") { const m = $("fMy5"); if (m) { m.value = e.target.value; m.dataset.touched = 1; } JA.refresh(); } if (e.target.id === "fMy5" && $("fLine")) $("fLine").value = e.target.value; if (MY.includes(e.target.id)) { e.target.dataset.touched = 1; JA.refresh(); } if (e.target.id === "fFinal1" || e.target.id === "fFinal2") count(); if (e.target.id === "fCoOwn" || e.target.id === "fJobOwn") JA.rerender(); });
+document.addEventListener("input", (e) => { if (e.target.id === "fLineJob") { e.target.dataset.touched = 1; const m = $("fMy2"); if (m) { m.value = e.target.value; m.dataset.touched = 1; } JA.refresh(); } if (e.target.id === "fMy2" && $("fLineJob")) $("fLineJob").value = e.target.value; if (e.target.id === "fLine") { const m = $("fMy5"); if (m) { m.value = e.target.value; m.dataset.touched = 1; } JA.refresh(); } if (e.target.id === "fMy5" && $("fLine")) $("fLine").value = e.target.value; if (MY.includes(e.target.id)) { e.target.dataset.touched = 1; JA.refresh(); } if (e.target.id === "fFinal1" || e.target.id === "fFinal2") count(); if (e.target.id === "fCoOwn" || e.target.id === "fJobOwn") JA.rerender(); });
 JA.rerender();
 }
 
