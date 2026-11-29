@@ -582,6 +582,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .fjobs .chip .note{font-size:.75rem;margin-right:2px}
 .fjobbox{background:#fff;border:2px dashed #e5484d;border-radius:14px;padding:14px 16px 4px;margin:0 0 1em}.fjobbox .fex-note{margin:1.2em 0!important}
 .fx2 pre,.fx1 pre{max-height:none!important;overflow:visible!important}.fx2 .prompt{overflow:visible!important}
+.fxyz-open{margin-top:1.6rem;background:#f4faef;border:2px solid #86BC25;border-radius:16px;padding:16px 18px}.fxyz-h{margin:0;color:#0B3D2E;font-size:1.15rem}.fxyz-h .note{color:#5a6b5a!important;font-weight:600}.fxyz-open .fxyz-intro{margin:1em 0 1.4em!important}
 </style>
 </head>
 <body>
@@ -1690,7 +1691,8 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
       <div class="pickin"><label class="field">내 경험 한 줄<input id="fLine" placeholder="예: 2학년 제과제빵 실습에서 계량표를 만들었다"></label></div>
       <div class="fexs"><span class="note">💡 예시 눌러 보기</span><button class="chip" type="button" data-fex="축제 카페에서 주문을 받았다">축제 카페에서 주문을 받았다</button><button class="chip" type="button" data-fex="편의점 알바에서 진열을 맡았다">편의점 알바에서 진열을 맡았다</button><button class="chip" type="button" data-fex="조별 과제에서 발표 자료를 만들었다">조별 과제에서 발표 자료를 만들었다</button><button class="chip" type="button" data-fex="제과제빵 실습에서 반죽 무게를 쟀다">제과제빵 실습에서 반죽 무게를 쟀다</button><button class="chip" type="button" data-fex="호텔 실습에서 손님 체크인을 도왔다">호텔 실습에서 손님 체크인을 도왔다</button><button class="chip" type="button" data-fex="한방 실습에서 약초를 분류했다">한방 실습에서 약초를 분류했다</button></div>
       <p class="note fex-note">예시를 누르면 칸에 들어가요. <b>꼭 내가 실제로 한 일로 고쳐 써요.</b> 비슷한 경험이 없으면 지우고 내 경험을 써요.</p>
-      <details class="gdocs fxyz"><summary>🧰 내 경험을 X-Y-Z로 바꾸는 프롬프트 3개 <span class="note">수업 뒤에도 계속 써요</span></summary>
+      <div class="fxyz fxyz-open">
+        <h4 class="fxyz-h">🧰 내 경험을 X-Y-Z로 바꾸는 프롬프트 3개 <span class="note">수업 뒤에도 계속 써요</span></h4>
         <p class="fxyz-intro">수업 중에는 <b>4단계 AI 인터뷰</b>에서 이 한 줄을 X-Y-Z로 바꿔 줘요. 아래 프롬프트들은 <b>다른 경험도 바꾸고 싶을 때</b> 꺼내 쓰는 도구예요. 위에 쓴 한 줄이 <b class="redtxt">빨간 글자</b>로 들어가요. ①·②는 경험만, ③은 <b>지원 직무</b>까지 넣어서 자기소개서 문단으로 만들어요.</p>
         <div class="fx2">
           <div class="prompt"><div class="prompt-head">① 빠르게: 완성 예시 보고 고칠 곳 찾기<button class="copy" type="button" data-copy="pfx1">복사</button></div><pre id="pfx1"></pre></div>
@@ -1705,7 +1707,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
           <div class="prompt"><div class="prompt-head">③ 제대로: 질문 받고 길게 바꾸기 <span class="note">자소서 문단 만들 때 · 직무까지 연결</span><button class="copy" type="button" data-copy="pfx2">복사</button></div><pre id="pfx2"></pre></div>
         </div>
         <p class="note"><b>①→②</b>는 예시로 감을 잡고 내 경험으로 바로 바꿀 때(5분), <b>③</b>은 자기소개서에 넣을 문단을 만들 때 써요. 어느 쪽이든 <b>내가 실제로 한 것만</b> 남겨요.</p>
-      </details>
+      </div>
     </div>
   </div>
 </article>
