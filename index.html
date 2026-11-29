@@ -632,6 +632,11 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .fhow-n{top:-14px!important;width:30px!important;height:30px!important;font-size:.95rem!important;box-shadow:0 3px 8px rgba(11,61,46,.25)}
 .fhow-ar{font-size:2rem!important}
 .fhow-take{margin:24px 0 0!important;padding:14px 20px!important;font-size:1.05rem;line-height:1.6}
+.fsec{background:#fff;border:2px solid #dfe9dc;border-radius:16px;padding:14px 16px 16px;margin:0 0 18px;box-shadow:0 4px 14px rgba(11,61,46,.05)}
+.fsec-h{margin:0 0 .7rem!important;display:flex;align-items:center;gap:8px;color:#0B3D2E;font-size:1.08rem}
+.fsec-n{background:#1F7A3A;color:#fff;border-radius:999px;width:28px;height:28px;display:inline-grid;place-items:center;font-size:.9rem;font-weight:800;flex:none}
+.fsec .fown{margin-top:14px}#v-essay2 .fsec #fCos{margin-top:0!important}
+.fsec-q .pick{background:none!important;padding:0!important;border:0!important}
 </style>
 </head>
 <body>
@@ -1960,13 +1965,19 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
     </div>
     <div class="fwork">
       <div class="fwork-l">
+    <section class="fsec"><h4 class="fsec-h"><span class="fsec-n">1</span> 우리 학교 고르기</h4>
     <div class="tabs" role="tablist" id="fSchTabs"></div>
+    </section>
+    <section class="fsec"><h4 class="fsec-h"><span class="fsec-n">2</span> 지원해 볼 회사 고르기 <span class="note">하나만 눌러요</span></h4>
     <div class="cogrid small one" id="fCos" style="margin-top:10px"></div>
     <details class="fown"><summary>🏢 다른 회사로 하고 싶다면 <span class="fown-sub">나중에 진짜 지원할 회사도 여기에 넣어요</span></summary>
       <div class="inputs" style="grid-template-columns:1fr 1fr"><label class="field">회사 이름<input id="fCoOwn" placeholder="예: 이랜드파크"></label><label class="field">지원 직무<input id="fJobOwn" placeholder="예: 서비스인턴 (F&amp;B·조리)"></label></div>
       <p class="note">직접 쓴 회사는 채용공고의 업무 내용·지원 자격·우대 사항을 AI 대화에 직접 붙여 넣어요. 자소서 문항도 공고에서 찾아 양식에 적어요.</p>
     </details>
-    <div class="pick" style="margin-top:14px"><h4><span class="pn">✓</span> 쓸 문항 2개 고르기 <span class="note">고른 문항은 4단계 프롬프트에 <span class="filled qblue">파란 글씨</span>로 들어가요</span></h4><div id="fQPick"></div></div>
+    </section>
+    <section class="fsec fsec-q">
+    <div class="pick" style="margin-top:0"><h4 class="fsec-h"><span class="fsec-n">3</span> 쓸 문항 2개 고르기 <span class="note">고른 문항은 4단계 프롬프트에 <span class="filled qblue">파란 글씨</span>로 들어가요</span></h4><div id="fQPick"></div></div>
+    </section>
       </div>
       <div class="fwork-r">
     <p style="margin-top:0">1차시에 만든 노트북을 열고 <b>새 대화</b>에 아래를 보내요. <b>4단계도 이 대화에서</b> 이어서 해요.</p>
