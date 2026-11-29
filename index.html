@@ -608,6 +608,8 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .prompt.bling1{background:linear-gradient(160deg,#fff3cf,#ffe6a8) padding-box,linear-gradient(120deg,#f2b705,#86BC25,#1DB97C,#f2b705) border-box!important;background-size:100% 100%,300% 300%!important}
 .prompt.bling2{background:linear-gradient(160deg,#ffe6dd,#ffd0c2) padding-box,linear-gradient(120deg,#f2b705,#e5484d,#86BC25,#f2b705) border-box!important;background-size:100% 100%,300% 300%!important}
 .prompt.bling pre{background:rgba(255,255,255,.55)!important;border-radius:12px;padding:12px 14px!important}
+.fown{margin-top:12px;border:2px solid #e5484d;border-radius:14px;background:#fff5f4;padding:0}.fown>summary{cursor:pointer;color:#c5221f;font-weight:900;font-size:1.08rem;padding:12px 16px;list-style:none;animation:redbling 1.6s ease-in-out infinite;border-radius:12px}.fown>summary::-webkit-details-marker{display:none}.fown>summary::before{content:"＋ "}.fown[open]>summary::before{content:"－ "}.fown[open]>summary{animation:none}.fown .fown-sub{font-size:.85rem;font-weight:700;color:#e5484d;margin-left:6px}.fown>*:not(summary){margin:0 16px 12px}@media (prefers-reduced-motion:reduce){.fown>summary{animation:none}}
+#v-essay2 .fown>summary{color:#c5221f!important}
 </style>
 </head>
 <body>
@@ -1925,7 +1927,7 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
     <div class="tip" style="margin:0 0 10px"><b>아직 가고 싶은 회사를 모르겠어요?</b> 괜찮아요. 오늘은 회사를 정하는 날이 아니라, 고른 회사로 자기소개서를 <b>써 보는 연습</b>을 하는 날이에요. 1차시에서 찾은 직무와 가장 가까운 회사를 골라요.</div>
     <div class="tabs" role="tablist" id="fSchTabs"></div>
     <div class="cogrid small one" id="fCos" style="margin-top:10px"></div>
-    <details class="fown"><summary>다른 회사로 하고 싶다면</summary>
+    <details class="fown"><summary>🏢 다른 회사로 하고 싶다면 <span class="fown-sub">나중에 진짜 지원할 회사도 여기에 넣어요</span></summary>
       <div class="inputs" style="grid-template-columns:1fr 1fr"><label class="field">회사 이름<input id="fCoOwn" placeholder="예: 이랜드파크"></label><label class="field">지원 직무<input id="fJobOwn" placeholder="예: 서비스인턴 (F&amp;B·조리)"></label></div>
       <p class="note">직접 쓴 회사는 채용공고의 업무 내용·지원 자격·우대 사항을 AI 대화에 직접 붙여 넣어요. 자소서 문항도 공고에서 찾아 양식에 적어요.</p>
     </details>
