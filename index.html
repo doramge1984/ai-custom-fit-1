@@ -512,6 +512,7 @@ details.gdocs{background:linear-gradient(135deg,#EEF7E6,#E2F3EA);border:2px soli
 details.gdocs>summary{background:#1F7A3A;color:#fff;border-radius:13px;padding:12px 16px;font-weight:800}
 details.gdocs[open]>summary{border-radius:13px 13px 0 0}
 details.gdocs .inner{background:transparent}
+.halu-ws{max-width:1100px;margin:2rem auto;padding:0 22px}.ws-steps>div>span{font-size:1.2rem}
 </style>
 </head>
 <body>
@@ -1010,23 +1011,39 @@ details.gdocs .inner{background:transparent}
   <p class="lead"><b>작업대</b>에서는 왼쪽에서 고르면 오른쪽 프롬프트의 <span class="filled">빨간 글씨</span>가 바뀌고 잠깐 반짝여요. 노란 <span class="fill">[칸]</span>은 아직 비어 있는 곳이에요.</p>
   <div class="cur-co" id="cBox"></div>
 
-<section class="halu" id="chalu">
-  <h3>📌 시작 전에: AI가 그럴듯하게 틀리는 것, <b>할루시네이션</b></h3>
-  <div class="halugrid">
-    <div><h4>무엇이냐면</h4><p>AI가 사실이 아닌 내용을 <b>자신 있게, 진짜처럼</b> 말하는 것이에요.</p></div>
-    <div><h4>왜 생기냐면</h4><p>AI는 "다음에 올 그럴듯한 말"을 이어 붙여 답을 만들어요. 그래서 <b>이름이 비슷한 것을 섞거나</b>, 없는 이름을 만들어 내기도 해요.</p></div>
-  </div>
-  <h4>이번 수업을 준비하면서 실제로 나온 예</h4>
-  <ul class="halulist">
-    <li><b>식품가공기능사</b>를 물었는데 AI가 <b>식육처리기능사</b> 내용을 섞어 답했어요. 출처를 눌러 보니 다른 자격증 페이지였어요.</li>
-    <li>직무 이름을 NCS에 없는 <b>"전시기기획"</b>으로 바꿔 썼어요. (직무 지도에는 "전시기획")</li>
-    <li>자격증의 <b>종류</b>(국가기술·국가전문·민간)를 다르게 적었어요.</li>
-  </ul>
-  <h4>잡아내는 법 3가지</h4>
-  <div class="halugrid three">
-    <div>🔗 <b>출처 열기</b><br><span>AI 답 옆 출처를 눌러 페이지 제목이 내가 물은 것과 같은지</span></div>
-    <div>🔍 <b>공식 사이트 검색</b><br><span>큐넷 등에서 이름을 글자 그대로 검색</span></div>
-    <div>📄 <b>원문 직접 읽기</b><br><span>숫자·날짜·응시 조건은 AI 말 말고 원문에서</span></div>
+<section class="halu-ws" id="chalu">
+  <div class="wslides" data-wslides>
+    <div class="ws-top"><span>📌 시작 전에: AI가 그럴듯하게 틀리는 것</span><span class="ws-count"></span></div>
+    <div class="ws-stage">
+      <section class="ws-slide on">
+        <h3 class="ws-title"><span class="ws-no">01</span><span><em>할루시네이션</em>이 뭐예요?</span></h3>
+        <div class="ws-two">
+          <div class="ws-card"><div class="ws-ic">🤥</div><div class="ws-big">무엇이냐면</div><p>AI가 사실이 아닌 내용을<br><b>자신 있게, 진짜처럼</b> 말하는 것</p></div>
+          <div class="ws-vs">WHY</div>
+          <div class="ws-card"><div class="ws-ic">🧩</div><div class="ws-big">왜 생기냐면</div><p>AI는 "다음에 올 그럴듯한 말"을 이어 붙여 답을 만들어요.<br>그래서 <b>이름이 비슷한 것을 섞거나</b>, 없는 이름을 만들어 내기도 해요</p></div>
+        </div>
+        <p class="ws-take">👉 AI 답은 <b>틀릴 수 있다</b>는 걸 알고 읽어요</p>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">02</span><span>수업 준비 중 <em>실제로 나온 예</em></span></h3>
+        <div class="ws-three">
+          <div class="ws-card"><div class="ws-ic">🔀</div><div class="ws-big">섞어서 답하기</div><p><b>식품가공기능사</b>를 물었는데 <b>식육처리기능사</b> 내용을 섞어 답했어요. 출처를 눌러 보니 다른 자격증 페이지였어요</p></div>
+          <div class="ws-card"><div class="ws-ic">✏️</div><div class="ws-big">없는 이름 만들기</div><p>직무 이름을 NCS에 없는 <b>"전시기기획"</b>으로 바꿔 썼어요<br>(직무 지도에는 "전시기획")</p></div>
+          <div class="ws-card"><div class="ws-ic">🏷️</div><div class="ws-big">종류 틀리기</div><p>자격증의 <b>종류</b><br>(국가기술·국가전문·민간)를<br>다르게 적었어요</p></div>
+        </div>
+        <p class="ws-take">👉 이름이 <b>한 글자만 달라도</b> 다른 자격증·직무예요</p>
+      </section>
+      <section class="ws-slide">
+        <h3 class="ws-title"><span class="ws-no">03</span><span>잡아내는 법 <em>3가지</em></span></h3>
+        <div class="ws-steps">
+          <div><span>🔗</span><b>출처 열기</b><p>AI 답 옆 출처를 눌러<br>페이지 제목이 <b>내가 물은 것</b>과 같은지</p></div>
+          <div><span>🔍</span><b>공식 사이트 검색</b><p>큐넷 등에서 이름을<br><b>글자 그대로</b> 검색</p></div>
+          <div><span>📄</span><b>원문 직접 읽기</b><p>숫자·날짜·응시 조건은<br>AI 말 말고 <b>원문</b>에서</p></div>
+        </div>
+        <p class="ws-take">👉 오늘 자격증·채용 정보를 찾을 때 <b>이 3가지</b>로 확인해요</p>
+      </section>
+    </div>
+    <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
   </div>
 </section>
 
