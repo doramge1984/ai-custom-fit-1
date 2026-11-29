@@ -570,6 +570,8 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 .ws-links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.ws-links a{text-decoration:none;color:inherit}.ws-links a:hover{transform:translateY(-2px)}
 @media (max-width:760px){.form-ws .ws-map{grid-template-columns:1fr 1fr}.ws-pic{grid-template-columns:1fr}.ws-links{grid-template-columns:1fr}}
 .fxyz{margin-top:.8rem}.fxyz>.note{margin-top:.8rem}.fx2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fx2 pre{max-height:340px;overflow:auto}.redtxt{color:#c5221f}@media (max-width:860px){.fx2{grid-template-columns:1fr}}
+.freal-h{margin:.2rem 0 .8rem;color:#0B3D2E}
+.fget-wrap{margin:.4rem 0 .8rem}.nextbtn.fget{background:#e5484d!important;color:#fff!important;border-color:#e5484d!important;font-size:1.08rem;animation:redbling 1.2s ease-in-out infinite}.nextbtn.fget:hover{background:#c5221f!important}@media (prefers-reduced-motion:reduce){.nextbtn.fget{animation:none}}
 </style>
 </head>
 <body>
@@ -1692,12 +1694,8 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
 <article class="stepcard" id="f2">
   <div class="head" role="button" tabindex="0"><span class="num">2</span><h3>양식 받기</h3><span class="badge must">3분</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
-    <p><a class="nextbtn" href="https://docs.google.com/document/d/1ZtbDal1BWpMfZAVO9_ccjAlqB9_qrYy1O098jtQ7enA/copy" target="_blank" rel="noopener">📄 자기소개서 양식 받기 (내 드라이브에 사본 만들기)</a></p>
-    <ol class="steps">
-      <li><b>사본 만들기</b>를 누르고, 왼쪽 위 제목을 <b>이름_자기소개서</b>로 바꿔요. (예: 백철수_자기소개서)</li>
-      <li>자소서 칸은 비워 둬요. 문항은 다음 단계에서 회사를 고르면 정해져요.</li>
-    </ol>
-    <details class="gdocs freal"><summary>📑 실제 회사 양식은 어떻게 생겼을까?</summary>
+    <div class="freal">
+    <h3 class="freal-h">📑 실제 회사 양식은 어떻게 생겼을까?</h3>
     <h4 style="margin:.6rem 0 .4rem">📄 고용노동부 직무능력중심 표준 양식 <span class="note">실제 양식 그대로 · 이력서 2쪽 + 자기소개서 1쪽</span></h4>
     <div class="fslider" data-i="0">
       <div class="fsl-stage">
@@ -1773,7 +1771,13 @@ mark.mz{background:#DDF2C9;padding:1px 2px;border-radius:4px}mark.my{background:
     <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
     </div>
     <p class="note">그림을 누르면 새 창에서 크게 볼 수 있어요. · 출처: 고용24 이력서 작성 가이드, 캐치 NCS 채용가이드, 고용노동부 「기초심사자료 표준양식(채용절차법)」(2025.6.19), 고용노동부 직무 능력 중심 채용 입사지원서 표준 양식을 바탕으로 한 실제 지원서</p>
-    </details>
+    </div>
+    <h4 style="margin:1.4rem 0 .4rem">👇 이제 내 양식을 받아요</h4>
+    <p class="fget-wrap"><a class="nextbtn fget" href="https://docs.google.com/document/d/1ZtbDal1BWpMfZAVO9_ccjAlqB9_qrYy1O098jtQ7enA/copy" target="_blank" rel="noopener">📄 자기소개서 양식 받기 (내 드라이브에 사본 만들기)</a></p>
+    <ol class="steps">
+      <li><b>사본 만들기</b>를 누르고, 왼쪽 위 제목을 <b>이름_자기소개서</b>로 바꿔요. (예: 백철수_자기소개서)</li>
+      <li>자소서 칸은 비워 둬요. 문항은 다음 단계에서 회사를 고르면 정해져요.</li>
+    </ol>
     <div class="tip"><b>양식의 2. 자격사항, 3. 경험·경력 표는 한두 줄만 채워도 돼요.</b> 쉬는 시간에 채워 두면 4단계 AI가 함께 읽어요. 회색 "예)" 줄은 예시라서 지우고 내 것을 써요. 남이 쓴 예시를 붙여 넣지는 않아요. 내가 하지 않은 일은 면접에서 들통나요.</div>
   </div>
 </article>
