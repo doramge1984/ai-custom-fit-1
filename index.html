@@ -794,6 +794,8 @@ body.talkmode .tk-nav{padding-right:70px}
 body:not(.teacher) .pp-ws .ws-nav,body:not(.teacher) .pp-ws .ws-count,body:not(.teacher) .pp-ws .ws-fs{display:none!important}
 body:not(.teacher) .pp-ws .ws-imgslide a{pointer-events:none}
 .pp-lock{display:none}body:not(.teacher) .pp-ws .pp-lock{display:inline-block;margin-left:auto;font-size:.85rem;font-weight:700;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 12px}
+.tk-where{background:#0B3D2E;color:#fff;border-radius:12px;padding:9px 14px;margin:0 0 12px;font-weight:700;font-size:1rem;line-height:1.5}
+.tk-main:not(:has(.tk-thumb)){grid-template-columns:1fr!important}
 </style>
 </head>
 <body>
@@ -4400,6 +4402,50 @@ window.TALK = [
   next: "(마지막 인사) 마지막으로 한마디만 할게요. **내비게이션처럼 길을 다 알고 출발하는 사람은 없어요. 걷다 보면 길이 생겨요.** 오늘 여러분은 그 첫걸음을 뗐어요.\n오늘 정말 수고 많았어요! 오늘 만든 노트북과 자기소개서는 여러분 거예요. 내가 쓴 문장은 내가 설명할 수 있게, 앞으로도 **AI는 도구, 주인공은 나**! 감사합니다. 👋" },
 ];
 
+/* 📍 화면 위치: 단계(deck)별 기본값 — 카드에 where가 있으면 그걸 써요 */
+window.TALK_WHERE = {
+  "▶ 시작 전에 · 꿈 대신 점을 잇다": "1차시 탭 → 맨 위 '▶ 시작 전에' 슬라이드",
+  "1단계 · 🧩 직무가 뭐예요?": "1차시 탭 → 1단계 '직무가 뭐예요?' 펼치기 → 슬라이드",
+  "2단계 · 💡 알아 두면 좋은 것": "1차시 탭 → 2단계 '우리 학과 직무 지도' 펼치기 → 위쪽 슬라이드",
+  "2단계 · 우리 학과 직무 지도": "1차시 탭 → 2단계 → 슬라이드 아래 직무 지도",
+  "3단계 · 🛠 작업대 사용법": "1차시 탭 → 3단계 'AI 직무 상담 받기' 펼치기 → 위쪽 슬라이드",
+  "3단계 · AI 직무 상담 받기": "1차시 탭 → 3단계 → 슬라이드 아래 왼쪽 고르기 칸 + 오른쪽 프롬프트",
+  "4단계 · 나의 직무 후보 카드": "1차시 탭 → 4단계 '나의 직무 후보 카드' 펼치기",
+  "5단계 · 내 취업 준비 노트북": "1차시 탭 → 5단계 '내 취업 준비 노트북' 펼치기",
+  "▶ 시작 전에 · 자격증은 방향": "2차시 탭 → 맨 위 '▶ 시작 전에' 슬라이드",
+  "📌 AI가 그럴듯하게 틀리는 것": "2차시 탭 → '▶ 시작 전에' 아래 '📌 AI가 그럴듯하게 틀리는 것' 슬라이드",
+  "1단계 · 자격증 지도": "2차시 탭 → 1단계 '자격증 지도 만들기' 펼치기",
+  "1단계 · 📚 자격증 기초 3가지": "2차시 탭 → 1단계 펼치기 → '📚 자격증 기초 3가지' 슬라이드",
+  "2단계 · 회사와 채용 공고": "2차시 탭 → 2단계 '회사와 채용 공고 찾기' 펼치기",
+  "3단계 · 공고 읽고 비교하기": "2차시 탭 → 3단계 '채용 공고 읽고 비교하기' 펼치기",
+  "▶ 시작 전에 · 사소한 경험이 무기": "3차시 탭 → 맨 위 '▶ 시작 전에' 슬라이드",
+  "1단계 · 심사관이 되어 봐요": "3차시 탭 → 1단계 '심사관이 되어 봐요' 펼치기 → 문장 5개 + 정답 보기 버튼",
+  "1단계 · 📐 X-Y-Z 공식": "3차시 탭 → 1단계 → 문장 5개 아래 '📐 X-Y-Z 공식' 슬라이드",
+  "1단계 · 내 경험 한 줄": "3차시 탭 → 1단계 맨 아래 '✍️ 내 경험 한 줄' 칸",
+  "1+ · 💎 경험 펼치기": "3차시 탭 → '💎 내 경험을 자소서 문장으로 펼치기' 펼치기 → 자라는 그림 + ①② 프롬프트",
+  "1+ · 🤔 왜 쓰나요?": "3차시 탭 → 💎 단계 아래 '🤔 이 프롬프트, 왜 쓰나요?' 펼치기 → 슬라이드",
+  "2단계 · 📑 실제 회사 양식": "3차시 탭 → 2단계 '양식 받기' 펼치기 → '📑 실제 회사 양식 미리 보기' 슬라이드",
+  "2단계 · 양식 받기": "3차시 탭 → 2단계 → 슬라이드 아래 빨간 '양식 받기' 버튼",
+  "3단계 · 회사 고르고 알아보기": "3차시 탭 → 3단계 '회사 고르고 AI로 알아보기' 펼치기",
+  "4단계 · 🎤 AI 인터뷰 흐름": "3차시 탭 → 4단계 'AI에게 인터뷰 받기' 펼치기 → 맨 위 슬라이드",
+  "4단계 · AI 인터뷰 받기": "3차시 탭 → 4단계 → 슬라이드 아래 '📋 내 정보' + 검은 프롬프트 (맨 아래 🆘 SOS)",
+  "5단계 · 양식에 담고 공유": "3차시 탭 → 5단계 '양식에 담고 공유하기' 펼치기",
+  "6단계 · 🎤 면접 들어가기 전에": "3차시 탭 → 6단계 '면접 꼬리질문' 펼치기 → 마이크 그림 아래 슬라이드",
+  "6단계 · 면접 꼬리질문": "3차시 탭 → 6단계 → 슬라이드 아래 프롬프트",
+  "🎓 오늘의 마무리": "3차시 탭 → 맨 아래 '🎓 오늘의 마무리' 슬라이드 (3차시 완료 상자 바로 위)"
+};
+window.TALK_WHERE_TITLE = {
+  "인사 · 강사 소개": "홈 탭 (화면 공유 시작)",
+  "Zoom 약속 3가지": "홈 탭",
+  "웹교안 주소 열기": "홈 탭 → 가운데 '📌 오늘 수업 주소' 상자 (맨 위 왼쪽 🔗에도 있어요)",
+  "실습 계정 로그인 · Gemini 열기": "Gemini 창 (gemini.google.com) · 웹교안은 잠시 옆으로",
+  "오늘의 흐름 (홈 화면)": "홈 탭 → 아래 흐름 카드",
+  "2차시 시작 · 1차시 되짚기": "2차시 탭 맨 위 (슬라이드 넘기기 전)",
+  "노트북 안에서 시작해요": "2차시 탭 → 1단계 펼치기 → 맨 위 '📒 노트북 안에서 시작해요' 안내 + Gemini 노트북 화면",
+  "작업대: AI로 자격증 지도 만들기": "2차시 탭 → 1단계 → 슬라이드 아래 고르기 칸 + 프롬프트 → 🔍 확인 사이트",
+  "3차시 시작 · 2차시 질문의 답": "3차시 탭 맨 위 (슬라이드 넘기기 전)"
+};
+
 /* 🎤 발표자 모드: 폰에서 대본을 넘겨 보며 진행 (선생님 모드 전용) */
 (function () {
   const D = window.TALK || [];
@@ -4449,11 +4495,10 @@ window.TALK = [
     const sec = secOf(i).name;
     decksEl.innerHTML = decksIn(sec).map((d) => `<button type="button" data-tkgo="${d.at}" class="${c.deck === d.name ? "on" : ""}">${esc(d.name)}</button>`).join("");
     const onD = decksEl.querySelector(".on"); if (onD) onD.scrollIntoView({ inline: "center", block: "nearest" });
-    const thumb = c.img
-      ? `<div class="tk-thumb"><img src="${c.img}" alt=""></div>`
-      : c.title ? `<div class="tk-thumb tk-txt"><span>${esc(c.kind === "act" ? "🛠" : c.kind === "talk" ? "👋" : "🖼")}</span>${esc(c.title)}</div>` : "";
+    const thumb = c.img ? `<div class="tk-thumb"><img src="${c.img}" alt=""></div>` : "";
     card.innerHTML = `
       <div class="tk-head"><span class="tk-kind k-${c.kind || "slide"}">${KIND[c.kind || "slide"]}${c.no ? " · " + esc(c.no) : ""}</span>${c.time ? `<span class="tk-time">⏱ ${esc(c.time)}</span>` : ""}</div>
+      ${where(c) ? `<div class="tk-where">📍 ${esc(where(c))}</div>` : ""}
       <div class="tk-main">${thumb}<div class="tk-text">
         <h3 class="tk-title">${esc(c.title || "")}</h3>
         ${block("b-q", "❓ 먼저 물어보기", c.q)}
@@ -4466,6 +4511,7 @@ window.TALK = [
     card.scrollTop = 0; window.scrollTo(0, root.offsetTop - 8);
     try { localStorage.setItem(KEY, i); } catch (e) {}
   }
+  function where(c) { return c.where || (window.TALK_WHERE_TITLE || {})[c.title] || (window.TALK_WHERE || {})[c.deck] || ""; }
   const go = (n) => { i = Math.max(0, Math.min(D.length - 1, n)); showToc(false); render(); };
   root.addEventListener("click", (e) => {
     const b = e.target.closest("[data-tk]"); if (b) go(i + +b.dataset.tk);
