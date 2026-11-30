@@ -3121,7 +3121,7 @@ const certUrl = (q) => /기능사$|호텔서비스사|국내여행안내사|관�
   : /바리스타/.test(q) ? "https://www.pqi.or.kr/indexMain.do"
   : "https://search.naver.com/search.naver?query=" + encodeURIComponent(q + " 자격증");
 const followName = () => v("cFollow") || st.follow || "";
-const PFOLLOW = () => [F(followName(), "자격증 이름"), " 자격증의 시험 과목, 응시 자격과 접수할 때 필요한 서류, 그리고 특성화고 학생 맞춤 공부 방법을 자세히 알려 줘.\n",
+const PFOLLOW = () => [F(followName(), "자격증 이름"), " 자격증의 ", { v: "시험 과목, 응시 자격과 접수할 때 필요한 서류, 그리고 특성화고 학생 맞춤 공부 방법을 자세히 알려 줘.", cls: "qblue" }, "\n",
   "\n",
   "1. 시험 과목: 필기와 실기를 나눠서 표로 (과목 / 무엇을 보는지 / 시험 방식)\n",
   "2. 응시 자격과 서류: 고등학생이 응시할 수 있는지, 접수할 때 필요한 것\n",
