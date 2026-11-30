@@ -734,6 +734,40 @@ body.ws-lock{overflow:hidden}
 .pe-fig{margin:1.2rem auto 1.6rem!important}.pe-fig img{border-radius:12px;border:1px solid #dfe9dc}
 .pe-ex2{margin:1rem 0}.pe-ex2 summary{cursor:pointer;font-weight:800;color:#1F7A3A}.pe-exin{margin-top:.8rem}
 @media (max-width:760px){.pe-cmp2{grid-template-columns:1fr}}
+/* 🎤 발표자 모드 */
+body.teacher .tk-locked{display:none}.tk-locked{text-align:center;padding:3rem 0;color:#5a6178}
+body.talkmode .topbar{position:static}
+body.talkmode .tk-wrap{padding-top:.6rem!important}
+#talkApp{max-width:1100px;margin:0 auto;padding-bottom:96px}
+.tk-bar{position:sticky;top:0;z-index:20;background:#0B3D2E;color:#fff;border-radius:16px;padding:10px 12px 8px;margin-bottom:12px}
+.tk-secs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.tk-secs::-webkit-scrollbar{display:none}
+.tk-secs button{flex:none;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:.95rem;cursor:pointer}
+.tk-secs button.on{background:#B9E26A;color:#0B3D2E;border-color:#B9E26A}
+.tk-sub{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:.92rem;opacity:.92}.tk-count{font-weight:800;color:#B9E26A;white-space:nowrap}
+.tk-prog{height:4px;background:rgba(255,255,255,.2);border-radius:4px;margin-top:6px;overflow:hidden}.tk-prog i{display:block;height:100%;background:#B9E26A;transition:width .25s}
+.tk-card{background:#fff;border-radius:18px;box-shadow:0 8px 26px rgba(11,61,46,.10);padding:16px 18px 20px}
+.tk-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.tk-kind{font-weight:800;font-size:.9rem;border-radius:999px;padding:4px 12px;background:#EEF2FF;color:#3343a8}.tk-kind.k-act{background:#FFF1E0;color:#a4570e}.tk-kind.k-talk{background:#EEF7E6;color:#1F7A3A}
+.tk-time{font-weight:700;color:#5a6178}
+.tk-main{display:grid;grid-template-columns:1fr;gap:14px}
+.tk-thumb img{width:100%;border-radius:12px;border:1px solid #e3ece0;display:block}
+.tk-thumb.tk-txt{background:linear-gradient(135deg,#0B3D2E,#1F7A3A);color:#fff;border-radius:12px;padding:22px 18px;font-weight:800;font-size:1.25rem;line-height:1.4;display:flex;gap:10px;align-items:center}
+.tk-thumb.tk-txt span{font-size:1.6rem}
+.tk-title{font-size:1.35rem;margin:0 0 10px;color:#0B3D2E;line-height:1.35}
+.tk-b{border-radius:14px;padding:10px 14px;margin:10px 0;font-size:1.12rem;line-height:1.7}
+.tk-b p{margin:0}.tk-b ul{margin:0;padding-left:1.2em}.tk-b li{margin:.2em 0}
+.tk-l{font-weight:800;font-size:.88rem;margin-bottom:4px;opacity:.85}
+.b-q{background:#FFF8E6;border-left:6px solid #D4A21B;font-size:1.22rem}
+.b-a{background:#EEF2FF;border-left:6px solid #5566d6}
+.b-say{background:#F6F8F5;border-left:6px solid #9fb59a}
+.b-do{background:#FFF1E0;border-left:6px solid #E28A2B}
+.b-tip{background:#FFF1F0;border-left:6px solid #E24B4B;font-size:1rem}
+.b-next{background:#E8F7EC;border-left:6px solid #1F7A3A;font-size:1.2rem}
+.tk-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.tk-btn{flex:1;height:58px;border-radius:14px;border:2px solid #0B3D2E;background:#fff;color:#0B3D2E;font-size:1.15rem;font-weight:800;cursor:pointer}
+.tk-btn.tk-next{flex:1.6;background:#0B3D2E;color:#fff}
+@media (min-width:820px){.tk-main{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:start}.tk-thumb{position:sticky;top:130px}}
+body.talkmode .tk-nav{padding-right:70px}
 </style>
 </head>
 <body>
@@ -746,6 +780,7 @@ body.ws-lock{overflow:hidden}
     <a class="gtab" data-go="essay2" href="#essay2">3차시<span class="sub">자기소개서</span></a>
     <a class="gtab" data-go="prompt" href="#prompt">🧠 프롬프트<span class="sub">비밀 · 진단기</span></a>
     <a class="gtab" data-go="gift" href="#gift">🎁 선물<span class="sub">가져가기</span></a>
+    <a class="gtab teacher-only" data-go="talk" href="#talk">🎤 발표자<span class="sub">멘트 보기</span></a>
   </nav>
 </header>
 <main class="view" data-view="home" id="v-home">
@@ -2632,6 +2667,12 @@ ToT 기법으로 각자 좋은 점과 걱정되는 점을 말하고,
 </div></section>
 <footer>2026 딜로이트·JA Korea AI Custom-Fit · 1회차 · 선물</footer>
 </main>
+<main class="view" data-view="talk" id="v-talk">
+<section class="block tk-wrap"><div class="wrap">
+  <div class="teacher-only"><div id="talkApp"></div></div>
+  <p class="tk-locked">🔒 선생님 모드에서만 볼 수 있어요.</p>
+</div></section>
+</main>
 <div class="tbar"><button id="tLock" type="button" title="선생님 모드">🔒</button><div id="tForm" hidden><input id="tPin" type="tel" inputmode="numeric" autocomplete="off" style="-webkit-text-security:disc" placeholder="선생님 비밀번호" aria-label="선생님 비밀번호"><button type="button" id="tOk">확인</button></div><div id="tOn" hidden><span>👩‍🏫 선생님 모드</span><button type="button" id="tOff">끄기</button></div><span id="tMsg" role="status"></span></div>
 <script>
 {
@@ -3803,8 +3844,234 @@ out.addEventListener("click", (e) => {
 });
 })();
 
+/* 🎤 발표자 대본 데이터 — 수업 순서대로 */
+window.TALK = [
+/* ───────────── 1차시 ───────────── */
+{ sec: "1차시", deck: "들어가며", kind: "talk", title: "인사 · 강사 소개",
+  say: "안녕하세요, 여러분! 반가워요. 오늘 AI 수업을 함께할 **[강사 이름]**이에요.\n(한 줄 소개: 하는 일 / 오늘 왜 왔는지)\n오늘은 경주여자정보고, 수원농생명과학고, 한국한방고 친구들이 같이 들어와 있어요. 다른 학교 친구들한테 손 한번 흔들어 줄까요? 👋",
+  next: "채팅창에 **학교 이름 + 오늘 기분 이모지** 하나만 쳐 볼까요? 예: '한방고 😀'\n(몇 개 읽어 주고) 좋아요! 시작 전에 Zoom 약속 세 가지만 정하고 갈게요." },
+
+{ sec: "1차시", deck: "들어가며", kind: "talk", title: "Zoom 약속 3가지",
+  say: "① **질문은 언제든 채팅**으로. 선생님이 안 보면 운영 선생님이 대신 봐 줘요.\n② **막히면 숨기지 말고 '🆘'** 하나만 채팅에. 바로 도와줄게요.\n③ 오늘은 **듣는 수업이 아니라 하는 수업**이에요. PC 화면은 웹교안과 Gemini 두 개를 왔다 갔다 할 거예요.",
+  tip: ["듀얼 화면이 아니면: 내 화면(Zoom)과 웹교안을 창 나란히 놓기 안내", "운영진 2명에게 채팅 담당 부탁하기"],
+  next: "그럼 오늘 쓸 웹교안부터 열어 볼게요. 주소 받아 적을 준비!" },
+
+{ sec: "1차시", deck: "들어가며", kind: "talk", title: "웹교안 주소 열기",
+  say: "인터넷 주소창에 **joo.is/20261212** 를 쳐 주세요. 채팅에도 올려 줄게요.\n열리면 맨 위에 **홈 · 1차시 · 2차시 · 3차시 · 프롬프트 · 선물** 탭이 보여요. 오늘은 이 순서대로 가요.",
+  do: ["주소창에 joo.is/20261212 입력", "홈 화면이 보이면 채팅에 '⭕'"],
+  tip: ["주소를 채팅에 꼭 같이 올리기 (숫자 1212 헷갈림 주의)", "선생님 모드 비밀번호는 화면 공유 중에 입력하지 않기"],
+  next: "다 열렸으면, 이제 AI를 쓸 계정으로 로그인해 볼게요." },
+
+{ sec: "1차시", deck: "들어가며", kind: "talk", title: "실습 계정 로그인 · Gemini 열기",
+  say: "미리 나눠 준 **실습용 아이디**로 로그인할 거예요. 학교 계정 말고, 받은 아이디로 해 주세요.\n로그인이 되면 **gemini.google.com** 을 열어 두세요. 오늘 AI는 계속 이 Gemini를 써요.",
+  do: ["크롬 오른쪽 위 프로필 → 받은 실습용 아이디로 로그인", "gemini.google.com 열기 → 아무 말이나 '안녕' 보내 보기"],
+  tip: ["인증 화면이 뜨면 → 채팅에 아이디 남기기, 운영진이 '10분 인증 끄기' 처리", "다른 계정이 이미 로그인된 PC → 시크릿 창으로 열기"],
+  next: "Gemini가 '안녕하세요'라고 답했으면 채팅에 '🤖'! 다 됐으면 오늘 뭘 할지 한눈에 볼게요." },
+
+{ sec: "1차시", deck: "들어가며", kind: "talk", title: "오늘의 흐름 (홈 화면)",
+  say: "오늘은 세 단계예요.\n**1차시** 나에게 맞는 **직무** 찾기\n**2차시** 그 직무에 필요한 **자격증**과 **채용 공고** 찾기\n**3차시** 내 경험으로 **자기소개서** 쓰고 면접 질문까지\n끝나면 여러분 손에 **'나만의 취업 준비 노트북'**과 **'자기소개서 한 장'**이 남아요.",
+  q: "시작 전에 질문 하나. 지금 '내 꿈이 확실하다!' 하는 사람? 채팅에 ⭕ ❌ 로 답해 주세요.",
+  next: "생각보다 ❌가 많죠? 1차시 탭을 눌러 주세요. 시작할게요." },
+
+{ sec: "1차시", deck: "▶ 시작 전에 · 꿈 대신 점을 잇다", no: "1/9", img: "img/ppt2_1.jpg", title: "뭘 하고 싶은지 모르겠어요",
+  q: "방금 ❌ 누른 사람 많죠? 괜찮아요. 오히려 정상이에요.",
+  say: "오늘 네 사람을 만날 거예요. 이 사람들도 **여러분 나이 때 자기 길을 전혀 몰랐어요.** 그런데 지금은 세계에서 제일 유명한 사람들이 됐죠.",
+  next: "첫 번째 사람 퀴즈! 여러분 주머니에 있을 수도 있는 물건, **아이폰을 만든 사람**은 누굴까요? 아는 사람 채팅!" },
+
+{ sec: "1차시", deck: "▶ 시작 전에 · 꿈 대신 점을 잇다", no: "2/9", img: "img/ppt2_2.jpg", title: "스티브 잡스: 점은 나중에 이어져요",
+  a: "정답, **스티브 잡스**예요!",
+  say: "잡스는 대학에 들어가서 **6개월 만에 그만뒀어요.** 그러고는 학교에 몰래 남아서 학점도 안 나오는 **글씨 쓰기(캘리그래피) 수업**을 들었어요. 그냥 예뻐서요.\n그런데 10년 뒤, 매킨토시 컴퓨터를 만들 때 그 수업이 떠올라서 **컴퓨터에 예쁜 글꼴**을 처음으로 넣었어요. 지금 우리가 쓰는 글꼴 고르기, 그 시작이 여기예요.\n잡스가 한 말: \"**앞을 보면서 점을 이을 수는 없다. 뒤돌아볼 때만 이을 수 있다.**\"",
+  next: "여러분이 지금 배우는 조리 실습, 관광 영어, 한방 수업… '이거 어디 쓰지?' 싶은 거 있죠? 그것도 나중에 이어질 점이에요.\n자, 두 번째 사람. **흑백요리사** 본 사람? 거기 심사위원 중에 미쉐린 3스타 셰프는 누구였죠?" },
+
+{ sec: "1차시", deck: "▶ 시작 전에 · 꿈 대신 점을 잇다", no: "3/9", img: "img/ppt2_3.jpg", title: "안성재 셰프: 꿈이 바뀐 사람",
+  a: "**안성재 셰프**예요! 우리나라에서 미쉐린 3스타를 받은 셰프죠.",
+  q: "그럼 이분의 원래 꿈은 뭐였을까요? 셰프? 아니에요. 그림 보고 맞혀 보세요. 렌치랑 칼이 붙어 있죠?",
+  say: "원래 꿈은 **포르쉐 자동차 정비사**였어요. 그런데 우연히 셰프들을 만났고, '취업 100% 보장'이라는 요리학교에 들어갔어요. 거창한 이유가 아니었죠.\n이걸 **'계획된 우연'**이라고 해요. 진로는 우연한 만남에서 시작되기도 하고, 꿈은 중간에 바뀌어도 돼요. '취업이 잘 돼서'라는 현실적인 이유로 시작해도 괜찮아요.",
+  next: "세 번째 사람은 요리를 처음 배운 나이가 특이해요. 몇 살에 처음 요리학교에 갔을까요? ① 17살 ② 27살 ③ 37살, 채팅으로 번호!" },
+
+{ sec: "1차시", deck: "▶ 시작 전에 · 꿈 대신 점을 잇다", no: "4/9", img: "img/ppt2_4.jpg", title: "줄리아 차일드: 37살에 처음 칼을 잡은 전설",
+  a: "정답 ③ **37살!**",
+  say: "미국 사람 **줄리아 차일드**는 37살에 프랑스 요리학교 '르 코르동 블루'에 들어갔어요. 남자들만 가득한 반에서 혼자 이방인이었죠. 첫 요리 시험은 **떨어졌어요.** 그래도 다시 도전해서 미국에서 프랑스 요리를 대표하는 전설이 됐어요.\n스탠퍼드 연구(2018)에서도 이렇게 말해요. **열정은 '찾는' 게 아니라 해 보면서 '키우는' 거래요.**",
+  next: "열여덟 살에 꿈이 없다고 늦었을까요? 37살에 시작해서 시험에 떨어진 사람도 전설이 됐어요.\n마지막 사람. **야구장에서 직업을 정한 사람**이 있어요. 야구장에서 뭘 하기로 했을까요? 야구 선수? 심판? 맞혀 보세요!" },
+
+{ sec: "1차시", deck: "▶ 시작 전에 · 꿈 대신 점을 잇다", no: "5/9", img: "img/ppt2_5.jpg", title: "무라카미 하루키: 야구장에서 결정한 소설가",
+  a: "정답은 **소설가**예요!",
+  say: "일본 작가 **무라카미 하루키**는 29살 때 **재즈바 사장**이었어요. 일하면서 쉬는 날 야구장에 갔는데, 타자가 2루타를 치는 순간 갑자기 '**아, 나 소설 쓸 수 있겠다**'는 생각이 들었대요. 아무 이유 없이요.\n그날 밤부터 가게 일 끝나고 부엌 식탁에서 새벽까지 썼고, 그 소설로 작가가 됐어요.\n**일하면서도 새로운 길은 언제든 열려요.** 먼저 취업하고 나중에 공부하는 '선취업 후진학'도 이런 길이에요.",
+  next: "자, 네 사람의 공통점이 뭘까요? 잡스, 안성재, 줄리아 차일드, 무라카미. 한 단어로 채팅해 볼까요?" },
+
+{ sec: "1차시", deck: "▶ 시작 전에 · 꿈 대신 점을 잇다", no: "6/9", img: "img/ppt2_6.jpg", title: "흩어진 점들의 공통점",
+  a: "다 **'우연'**에서 시작했어요. 그리고 **'일단 해 봤다'**는 거예요.",
+  say: "중퇴생 → 우연히 들은 수업\n정비사 지망생 → 우연히 만난 셰프들\n요리 못하는 37살 → 프랑스 음식 한 끼\n재즈바 사장 → 야구장의 2루타\n**처음부터 꿈이 있던 사람은 아무도 없어요.**",
+  next: "그럼 꿈은 언제 생길까요? 다음 장에 답이 있어요." },
+
+{ sec: "1차시", deck: "▶ 시작 전에 · 꿈 대신 점을 잇다", no: "7/9", img: "img/ppt2_7.jpg", title: "꿈은 해 보는 사람에게 생겨요",
+  say: "\"**꿈은 찾아오는 게 아니라, 해 보는 사람에게 생겨요.**\"\n완벽한 정답을 찾으려고 멈춰 있지 말고, 일단 작은 점 하나를 먼저 찍어 보는 거예요. 오늘 AI랑 하는 활동이 바로 그 첫 번째 점이에요.",
+  next: "그럼 여러분의 다음 점은 뭘까요? 빈칸을 같이 채워 봐요." },
+
+{ sec: "1차시", deck: "▶ 시작 전에 · 꿈 대신 점을 잇다", no: "8/9", img: "img/ppt2_9.jpg", title: "당신의 다음 점은 무엇입니까?",
+  q: "\"나는 아직 잘 모르지만, [  ]은/는 해 보고 싶다.\" 빈칸에 들어갈 말, 채팅에 하나씩 써 볼까요? 진짜 작은 것도 좋아요. '카페 알바', '호텔 구경' 이런 것도요.",
+  say: "(채팅 몇 개 읽어 주기) 좋아요! 방금 쓴 그게 여러분의 다음 점이에요.",
+  next: "그런데 '해 보고 싶은 일'을 회사에서는 뭐라고 부를까요? 회사? 직업? 아니면…? 다음 장에서 알려 줄게요." },
+
+{ sec: "1차시", deck: "▶ 시작 전에 · 꿈 대신 점을 잇다", no: "9/9", img: "img/ppt6_3.jpg", title: "회사보다 '직무'를 먼저 정해야 하는 이유",
+  say: "회사에서 내가 실제로 맡는 일을 **'직무'**라고 해요.\n같은 CJ제일제당에 들어가도 생산을 하는 사람, 품질을 검사하는 사람, 영업하는 사람은 **하루가 완전히 달라요.** 그래서 회사보다 직무를 먼저 정해야 해요.\n직무를 좁히는 질문 3개: ① 누구와 일할 때 편한가 (사람·기계·서류) ② 어떤 환경이 좋은가 (매장·주방·공장·사무실) ③ 어떤 순간에 빠져들었나 (실습·알바·동아리)",
+  next: "여러분은 사람이랑 일하는 게 편해요, 기계랑 일하는 게 편해요? 채팅으로 '사람' 또는 '기계'!" },
+
+{ sec: "1차시", deck: "1단계 · 🧩 직무가 뭐예요?", no: "1/4", kind: "slide", title: "회사 · 직업 · 직무",
+  q: "우리 학교로 바꿔 볼게요. 우리 학교는 **회사**로 치면 어떤 회사일까요? 그리고 선생님의 **직업**은? **직무**는?",
+  a: "회사(업종) = 교육 / 직업 = 선생님 / 직무 = 수업, 담임, 행정 업무",
+  say: "**직업 = 업종 + 직무**예요. 선생님이라는 직업 안에도 수업하는 일, 담임 일, 행정 일이 따로 있죠.",
+  next: "그럼 호텔 하나 안에는 직무가 몇 개나 있을까요? 생각나는 거 채팅으로 아무거나!" },
+
+{ sec: "1차시", deck: "1단계 · 🧩 직무가 뭐예요?", no: "2/4", kind: "slide", title: "같은 회사, 다른 직무",
+  a: "객실관리, 접객서비스, 연회관리… 이것 말고도 요리, 마케팅, 회계도 있어요.",
+  say: "같은 호텔 안에서도 **하는 일이 완전히 달라요.** 손님을 맞는 사람, 방을 정리하는 사람, 결혼식·행사를 준비하는 사람.",
+  next: "반대로, 직무 이름이 똑같으면 하는 일도 똑같을까요? 예를 들어 '인사 담당자'가 마트 회사에 있을 때랑 인터넷 회사에 있을 때, 같을까요 다를까요?" },
+
+{ sec: "1차시", deck: "1단계 · 🧩 직무가 뭐예요?", no: "3/4", kind: "slide", title: "같은 직무, 다른 회사",
+  a: "**달라요!**",
+  say: "마트 회사 인사 담당자는 매장 직원을 많이 뽑고, 인터넷 회사 인사 담당자는 개발자를 뽑아요. 직무 이름은 같아도 **뽑는 사람과 하는 일이 회사마다 달라요.**",
+  next: "그리고 '인사'라는 직무도 또 쪼개져요. 몇 개로 쪼개질까요?" },
+
+{ sec: "1차시", deck: "1단계 · 🧩 직무가 뭐예요?", no: "4/4", kind: "slide", title: "직무는 또 쪼개져요",
+  say: "'인사' 안에도 **사람을 뽑고 평가하는 일(인적자원관리)**과 **교육하고 키우는 일(인적자원개발)**이 따로 있어요.\n그래서 직무 이름만 보고 고르지 말고, **하루에 실제로 하는 일**을 봐야 해요.",
+  next: "이렇게 직무가 많으면 어디서 다 찾아보죠? 우리 학과 직무만 모아 둔 지도가 있어요. 같이 볼까요?" },
+
+{ sec: "1차시", deck: "2단계 · 💡 알아 두면 좋은 것", no: "1/2", kind: "slide", title: "분류가 두 가지예요",
+  q: "채용 공고 찾아볼 때 어디서 찾아봤어요? 사람인? 잡코리아? 고용24?",
+  say: "공고를 **찾을 때**는 그 사이트가 나눈 분류를 쓰고, 공공기관 공고를 **읽을 때**는 **NCS(국가직무능력표준)** 분류를 봐요. 나라에서 정한 직무 이름이에요.\n**찾을 때는 사이트 분류, 읽을 때는 NCS.** 이것만 기억해요.",
+  next: "그럼 한 사람이 직무를 딱 하나만 맡을까요? 공공기관 '영양사' 공고를 보면 직무가 몇 개 적혀 있을까요?" },
+
+{ sec: "1차시", deck: "2단계 · 💡 알아 두면 좋은 것", no: "2/2", kind: "slide", title: "한 자리 = 직무 여러 개",
+  a: "3개예요! 지역사회위생관리, 외식운영관리, **사무행정**까지.",
+  say: "영양사인데 사무 일도 해요. 한 사람이 직무 하나만 맡기도 하고, **여러 개를 함께** 맡기도 해요. 공고의 직무기술서를 꼭 읽어야 하는 이유예요.",
+  next: "이제 우리 학과 직무 지도를 펼쳐 볼게요. 그중에 '어? 이거 재밌겠다' 싶은 칸을 하나만 찾아보세요." },
+
+{ sec: "1차시", deck: "2단계 · 우리 학과 직무 지도", kind: "act", title: "우리 학과 직무 지도 살펴보기",
+  do: ["화면을 내려서 **우리 학과 직무 지도**를 봐요.", "재밌어 보이는 칸 하나를 골라 채팅에 직무 이름을 써요."],
+  say: "칸 아래 작은 글씨가 **NCS 직무 이름**이에요. 나중에 공고 읽을 때 이 이름이 그대로 나와요.",
+  next: "직무가 너무 많아서 고르기 어렵죠? 그래서 AI 상담 선생님을 불러올 거예요. AI한테 상담받으려면 글을 길게 써야 할까요?" },
+
+{ sec: "1차시", deck: "3단계 · 🛠 작업대 사용법", no: "1/5", kind: "slide", title: "왼쪽에서 고르면, 오른쪽이 완성돼요",
+  a: "아니요! **버튼만 고르면 돼요.**",
+  say: "왼쪽에서 ① 학교·학과 ② 지금 내 마음 ③ 가고 싶은 분야 ④ 내 경험을 고르면, 오른쪽 프롬프트에 **빨간 글씨**로 쏙쏙 들어가요. 노란 [칸]은 아직 안 고른 곳이에요.",
+  next: "'지금 내 마음'에는 버튼이 3개 있어요. 여러분은 어느 쪽일 것 같아요? '아직 모르겠다' / '가고 싶은 곳이 있다' / '하고 싶은 일이 있다'" },
+
+{ sec: "1차시", deck: "3단계 · 🛠 작업대 사용법", no: "2/5", kind: "slide", title: "② 지금 내 마음 고르기",
+  say: "🤔 **아직 모르겠어요** → AI가 질문하고, 내가 답하면 후보 3개 추천\n🏨 **가고 싶은 곳이 있어요** → 그곳 직무 5개를 보고 3개로 좁히기\n☕ **하고 싶은 일이 있어요** → 나랑 맞는지, 비슷한 직무까지\n어느 걸 골라도 끝에는 **후보 3개 + ⭐ 1개**가 나와요. '모르겠어요'를 골라도 전혀 손해 아니에요!",
+  next: "③번 분야 고를 때 팁이 있어요. 뭘 기준으로 누르면 될까요?" },
+
+{ sec: "1차시", deck: "3단계 · 🛠 작업대 사용법", no: "3/5", kind: "slide", title: "③ 분야 · ④ 경험 고르기",
+  a: "**'재미있겠다'** 싶은 칸! 그게 기준이에요.",
+  say: "④ 경험은 선택이에요. 알바, 실습, 동아리처럼 **있는 것만** 누르고, 예시 버튼으로 한 줄 채워도 돼요. 경험이 들어가면 AI가 **나한테 딱 맞춘** 추천을 해 줘요.",
+  next: "다 골랐어요. 그다음엔 뭘 해야 할까요? 힌트: 세 단어예요. 복사, 붙여 넣기, 그리고…?" },
+
+{ sec: "1차시", deck: "3단계 · 🛠 작업대 사용법", no: "4/5", kind: "slide", title: "복사 → 붙여 넣기 → 말하듯 답하기",
+  a: "**말하듯 답하기!**",
+  say: "① 오른쪽 위 **복사** ② Gemini **새 대화창**에 붙여 넣기 ③ AI가 질문하면 **하나씩, 짧게, 솔직하게** 답하기.\n모르면 \"모르겠어\", 추천이 별로면 \"다른 직무 3개 더\"라고 해도 돼요. AI는 화 안 내요 😄",
+  next: "결과가 나오면 바로 끝일까요? 꼭 확인할 칸이 하나 있어요. 어떤 칸일까요?" },
+
+{ sec: "1차시", deck: "3단계 · 🛠 작업대 사용법", no: "5/5", kind: "slide", title: "결과가 나오면 이렇게 해요",
+  a: "**'내 대답 중 근거'** 칸이에요!",
+  say: "AI가 왜 이 직무를 추천했는지, **내가 한 말 중 어디서** 그렇게 생각했는지 적혀 있어요. 근거가 약하면 지워도 돼요.\n끌리는 직무가 있으면 \"나는 ○○가 제일 끌려\"라고 말해 두고, **대화창은 절대 닫지 마세요!** 다음 단계에서 이어서 써요.",
+  next: "자, 이제 직접 해 볼 시간! 준비됐으면 채팅에 '🙋'!" },
+
+{ sec: "1차시", deck: "3단계 · AI 직무 상담 받기", kind: "act", title: "작업대: AI 직무 상담 받기",
+  do: ["① 학교·학과 → ② 지금 내 마음 → ③ 분야 → ④ 경험(선택) 고르기", "프롬프트 **복사** → Gemini 새 대화창에 **붙여 넣기**", "AI 질문에 짧게 솔직하게 답하기 → 후보 3개 + ⭐ 확인", "끌리는 직무 말해 두기, **대화창 닫지 않기**"],
+  tip: ["로그인이 막힌 학생 → 운영진에게 Zoom 채팅으로", "AI가 질문 없이 바로 결과를 주면 → \"나한테 먼저 질문해 줘\"라고 다시 보내기", "다 한 학생 → 구글 문서로 내보내기(아래 안내)를 먼저 해 보게 하기"],
+  next: "후보 3개 나온 사람 채팅에 ⭐ 붙은 직무 이름 써 볼까요? 이제 이걸 **멋진 카드**로 만들어 볼 거예요." },
+
+{ sec: "1차시", deck: "4단계 · 나의 직무 후보 카드", kind: "act", title: "직무 후보 카드 만들기: 대화를 웹페이지로",
+  q: "방금 AI랑 나눈 대화가 **웹페이지 카드**로 바뀐다면? 먼저 예시 카드부터 구경해요.",
+  do: ["**같은 대화창**에서 Gemini 도구 → **Canvas** 켜기", "오른쪽 프롬프트 복사 → 붙여 넣기 (닉네임 쓰기, 실명 ❌)", "카드에 **내가 안 한 말**이 있으면 \"○○는 내가 안 한 말이야. 빼 줘\"", "카드 3장 중 가장 끌리는 직무 1개를 **내 추천 직무** 칸에 적기"],
+  tip: ["새 대화창에서 하면 AI가 내 이야기를 몰라요 → 꼭 같은 대화창", "여기 적은 직무가 2차시·3차시로 **자동으로 이어져요**"],
+  next: "카드 보니까 어때요? AI가 내가 안 한 말을 넣은 사람 있어요? (있다면) 그게 바로 다음 시간에 배울 **'AI가 그럴듯하게 틀리는 것'**이에요." },
+
+{ sec: "1차시", deck: "5단계 · 내 취업 준비 노트북", kind: "act", title: "내 취업 준비 노트북 만들기",
+  q: "오늘 대화, 내일이면 어디 있는지 못 찾겠죠? 그래서 **노트북**에 모아 둘 거예요.",
+  do: ["Gemini 왼쪽 메뉴 **노트북 → + 새 노트북** → 이름 '이름_취업노트북'", "오늘 상담한 대화 열기 → 오른쪽 위 **⋮ → 노트북에 추가**", "Gemini Notebook에서 열어 **출처에 채팅 1개**가 있으면 성공!"],
+  say: "이 노트북에 2차시, 3차시 대화도 차곡차곡 넣어요. 3차시에 자기소개서를 쓸 때 **AI가 내 이야기를 이미 알고 시작**해요.",
+  next: "1차시 끝! 채팅에 오늘 찾은 직무 하나 남기고, 다음 시간엔 그 직무에 필요한 **자격증**을 찾아볼게요. 자격증, 많이 따면 무조건 좋을까요? 다음 시간에 답 알려 줄게요." },
+];
+
+/* 🎤 발표자 모드: 폰에서 대본을 넘겨 보며 진행 (선생님 모드 전용) */
+(function () {
+  const D = window.TALK || [];
+  const root = document.getElementById("talkApp");
+  if (!root || !D.length) return;
+  const KEY = "jaTalkPos";
+  let i = 0;
+  try { i = Math.min(D.length - 1, Math.max(0, +localStorage.getItem(KEY) || 0)); } catch (e) {}
+  const secs = [];
+  D.forEach((c, k) => { if (!secs.find((s) => s.name === c.sec)) secs.push({ name: c.sec, at: k }); });
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const fmt = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+  const KIND = { slide: "🖼 슬라이드", act: "🛠 활동", talk: "👋 말하기" };
+  root.innerHTML = `
+    <div class="tk-bar">
+      <div class="tk-secs">${secs.map((s) => `<button type="button" data-tksec="${s.at}">${esc(s.name)}</button>`).join("")}</div>
+      <div class="tk-sub"><span class="tk-deck"></span><span class="tk-count"></span></div>
+      <div class="tk-prog"><i></i></div>
+    </div>
+    <div class="tk-card"></div>
+    <div class="tk-nav"><button type="button" class="tk-btn" data-tk="-1">◀ 이전</button><button type="button" class="tk-btn tk-next" data-tk="1">다음 ▶</button></div>`;
+  const card = root.querySelector(".tk-card");
+  function block(cls, label, val) {
+    if (!val) return "";
+    const body = Array.isArray(val) ? "<ul>" + val.map((x) => `<li>${fmt(x)}</li>`).join("") + "</ul>" : `<p>${fmt(val)}</p>`;
+    return `<div class="tk-b ${cls}"><div class="tk-l">${label}</div>${body}</div>`;
+  }
+  function render() {
+    const c = D[i];
+    root.querySelector(".tk-deck").textContent = c.deck || "";
+    root.querySelector(".tk-count").textContent = `${i + 1} / ${D.length}`;
+    root.querySelector(".tk-prog i").style.width = ((i + 1) / D.length) * 100 + "%";
+    root.querySelectorAll("[data-tksec]").forEach((b) => {
+      const at = +b.dataset.tksec, nx = secs.find((s) => s.at > at);
+      b.classList.toggle("on", i >= at && (!nx || i < nx.at));
+    });
+    const thumb = c.img
+      ? `<div class="tk-thumb"><img src="${c.img}" alt=""></div>`
+      : c.title ? `<div class="tk-thumb tk-txt"><span>${esc(c.kind === "act" ? "🛠" : c.kind === "talk" ? "👋" : "🖼")}</span>${esc(c.title)}</div>` : "";
+    card.innerHTML = `
+      <div class="tk-head"><span class="tk-kind k-${c.kind || "slide"}">${KIND[c.kind || "slide"]}${c.no ? " · " + esc(c.no) : ""}</span>${c.time ? `<span class="tk-time">⏱ ${esc(c.time)}</span>` : ""}</div>
+      <div class="tk-main">${thumb}<div class="tk-text">
+        <h3 class="tk-title">${esc(c.title || "")}</h3>
+        ${block("b-q", "❓ 먼저 물어보기", c.q)}
+        ${block("b-a", "💬 답이 안 나오면", c.a)}
+        ${block("b-say", "📖 설명하기", c.say)}
+        ${block("b-do", "👉 학생이 할 일", c.do)}
+        ${block("b-tip", "⚠️ 막히는 곳", c.tip)}
+        ${block("b-next", "➡️ 넘기기 전에 질문", c.next)}
+      </div></div>`;
+    card.scrollTop = 0; window.scrollTo(0, root.offsetTop - 8);
+    try { localStorage.setItem(KEY, i); } catch (e) {}
+  }
+  const go = (n) => { i = Math.max(0, Math.min(D.length - 1, n)); render(); };
+  root.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tk]"); if (b) go(i + +b.dataset.tk);
+    const s = e.target.closest("[data-tksec]"); if (s) go(+s.dataset.tksec);
+  });
+  let x0 = null, y0 = null;
+  card.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  card.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(i + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (location.hash.replace("#", "") !== "talk" || e.target.closest("input,textarea")) return;
+    if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); go(i + 1); }
+    if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(i - 1); }
+  });
+  const mode = () => document.body.classList.toggle("talkmode", location.hash.replace("#", "") === "talk");
+  window.addEventListener("hashchange", mode); mode();
+  render();
+})();
+
 {
-const VIEWS = ["home", "jikmu", "cert", "essay", "essay2", "prompt", "gift"];
+const VIEWS = ["home", "jikmu", "cert", "essay", "essay2", "prompt", "gift", "talk"];
 const show = () => {
   const h = location.hash.slice(1);
   let view = VIEWS.includes(h) ? h : null, target = null;
