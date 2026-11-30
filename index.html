@@ -884,6 +884,17 @@ details.tpdet .tpin{display:grid;gap:10px;margin-top:12px}
 /* 시간 없으면 넘기기 표시 (선생님만) */
 body.teacher span.teacher-only.skiptag{display:inline-block}
 .skiptag{margin-left:8px;font-size:.72rem;font-weight:800;color:#5b3fd1;background:#efeaff;border:1.5px dashed #8b6cf0;border-radius:999px;padding:2px 10px;white-space:nowrap;vertical-align:middle}
+
+/* 🎁 PART 결과물 미리 보기 */
+.goalbox{padding-top:1.2rem;padding-bottom:1.2rem}
+.goal{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:linear-gradient(135deg,#fffaf0,#f3fbf3);border:2px solid #f2c94c;border-radius:22px;padding:24px 26px}
+.goal .sec{margin:.2rem 0 1rem}
+.goal-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.goal-list li{display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.goal-list .gl-ic{font-size:1.6rem;line-height:1}
+.goal-list b{display:block;font-size:1.05rem}.goal-list p{margin:.15rem 0 0;color:#555;font-size:.92rem}
+.goal-img img{width:100%;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:block}
+@media (max-width:760px){.goal{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -969,6 +980,8 @@ body.teacher span.teacher-only.skiptag{display:inline-block}
   <p class="sub">AI가 정답을 정해 주는 게 아니에요. AI가 나에게 묻고, 후보를 내놓으면, 내가 공식 사이트에서 확인해서 고르는 거예요. 왼쪽에서 고르면 오른쪽 프롬프트가 바로 바뀌어요.</p>
   <div class="pills"><span class="pill">도구 · <b>ChatGPT 또는 Gemini</b></span><span class="pill">결과물 · <b>나의 직무 카드</b></span></div>
 </div></section>
+<section class="block goalbox"><div class="wrap"><div class="goal"><div class="goal-txt"><span class="eyebrow">🎁 GOAL</span><h2 class="sec">PART 1이 끝나면 이게 생겨요</h2><ul class="goal-list"><li><span class="gl-ic">🪪</span><div><b>나의 직무 후보 카드</b><p>AI와 대화해서 찾은 직무 후보 3개가 웹페이지 카드로 남아요</p></div></li><li><span class="gl-ic">📒</span><div><b>내 취업 준비 노트북</b><p>오늘 대화가 노트북에 모여서 PART 2·3에서 계속 써요</p></div></li></ul></div><a class="goal-img" href="img/card_example.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/card_example.jpg" alt="직무 후보 카드 웹페이지 예시" loading="lazy"></a></div></div></section>
+
 <section class="block pp-block"><div class="wrap">
     <div class="wslides pp-ws" data-wslides>
     <div class="ws-top"><span>▶ 시작 전에 · 꿈 대신 점을 잇다</span><span class="pp-lock">👀 선생님 화면을 함께 봐요</span><span class="ws-count"></span></div>
@@ -1375,6 +1388,8 @@ body.teacher span.teacher-only.skiptag{display:inline-block}
   <p class="sub">AI로 내 직무에 필요한 자격증을 정리하고, 나를 뽑는 회사와 채용 공고를 찾고, 그 공고를 읽어 내 준비와 비교해요. 중요한 것만 공식 사이트에서 한 번 더 확인해요.</p>
   <div class="pills"><span class="pill">도구 · <b>Gemini 노트북 · 큐넷 · 고용24</b></span><span class="pill">결과물 · <b>나의 취업 준비 지도</b></span><span class="pill">흐름 · <b>찾기 → 정리 → 비교 → 계획</b></span></div>
 </div></section>
+<section class="block goalbox"><div class="wrap"><div class="goal"><div class="goal-txt"><span class="eyebrow">🎁 GOAL</span><h2 class="sec">PART 2가 끝나면 이게 생겨요</h2><ul class="goal-list"><li><span class="gl-ic">🗺</span><div><b>내 직무 자격증 지도</b><p>꼭 필요한 자격증을 큐넷에서 직접 확인한 표</p></div></li><li><span class="gl-ic">🌐</span><div><b>내 취업 준비 웹사이트</b><p>자격증 지도와 앞으로 할 일이 담긴 한 장짜리 웹사이트</p></div></li><li><span class="gl-ic">📰</span><div><b>공고 ○△× 비교</b><p>채용 공고와 내 준비를 비교한 표</p></div></li></ul></div><a class="goal-img" href="img/cert_site_example.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/cert_site_example.jpg" alt="취업 준비 웹사이트 예시" loading="lazy"></a></div></div></section>
+
 <section class="block" id="cWarm"><div class="wrap">
     <div class="slidobox">
       <h4>☁️ 먼저 해 봐요: 우리 반 자격증 워드클라우드</h4>
@@ -1910,6 +1925,8 @@ body.teacher span.teacher-only.skiptag{display:inline-block}
   <p class="sub">지원할 회사를 고르고 → AI가 나를 <b>인터뷰</b>하고 → <b>내 답으로</b> 자기소개서를 완성한 뒤 → <b>면접 꼬리질문</b>에 말로 답해 봐요.</p>
   <div class="pills"><span class="pill">도구 · <b>Gemini 노트북 · 구글 문서</b></span><span class="pill">결과물 · <b>고른 회사 문항 2개를 채운 자기소개서</b></span></div>
 </div></section>
+<section class="block goalbox"><div class="wrap"><div class="goal"><div class="goal-txt"><span class="eyebrow">🎁 GOAL</span><h2 class="sec">PART 3이 끝나면 이게 생겨요</h2><ul class="goal-list"><li><span class="gl-ic">📄</span><div><b>내 말로 쓴 자기소개서</b><p>고른 회사 문항 2개를 내 경험으로 채운 양식</p></div></li><li><span class="gl-ic">🎤</span><div><b>면접 꼬리질문 연습</b><p>내가 쓴 문장을 내 말로 설명해 보기</p></div></li></ul></div><a class="goal-img" href="img/docs_filled_essay.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/docs_filled_essay.jpg" alt="문항을 채운 자기소개서 양식 예시" loading="lazy"></a></div></div></section>
+
 <section class="block pp-block"><div class="wrap">
     <div class="wslides pp-ws" data-wslides>
     <div class="ws-top"><span>▶ 시작 전에 · 사소한 경험이 무기가 돼요</span><span class="pp-lock">👀 선생님 화면을 함께 봐요</span><span class="ws-count"></span></div>
@@ -3948,6 +3965,10 @@ window.TALK = [
 { sec: "PART 1", deck: "들어가며", kind: "talk", title: "오늘의 흐름 (홈 화면)", img: "img/talk_c0.jpg",
   say: "홈 화면의 **'오늘 연수에서는?'**을 같이 볼게요.\n\n🎯 **[QUEST]** 오늘 우리의 목표는 딱 하나예요. **AI로 내 진짜 이야기를 꺼내서, 취업 준비를 시작해 보는 것.** 아래 다섯 칸이 오늘 하나씩 직접 만들어 갈 결과물이에요.\n\n🧭 **[STEP 1] 내 직무 찾기** '뭘 하고 싶은지 모르겠어요' 해도 괜찮아요. AI가 여러분에게 질문하고 여러분은 답만 하면, 나한테 맞는 **직무 후보 3개**가 이런 카드로 나와요.\n\n🏅 **[STEP 2] 자격증 지도** 자격증, 많이 딴다고 좋은 게 아니에요. 내 직무에 맞는 것만 골라 졸업까지 지도를 그려요. 그리고 AI가 틀린 건 **우리가 직접 잡아낼** 거예요.\n\n🏢 **[STEP 3] 회사·채용 공고** 나를 뽑는 회사가 어디 있는지 찾고, 진짜 채용 공고를 AI랑 같이 읽어 봐요. '나는 지금 뭐가 준비됐고, 뭐가 부족하지?'\n\n✍️ **[STEP 4] AI 인터뷰 자기소개서** 오늘의 하이라이트! AI가 대신 써 주는 게 아니라, **AI가 기자처럼 나를 인터뷰**해요. 내가 답한 진짜 경험으로 회사 양식을 채워요.\n\n🎤 **[STEP 5] 면접 꼬리질문** 마지막 보스! 내가 쓴 자기소개서를 보고 AI 면접관이 꼬리질문을 던져요. '그거 어떻게 했어요?'에 내 말로 답할 수 있으면 클리어!\n\n🎁 **[오늘 남는 것]** 오늘 끝나면 이 **다섯 개가 내 구글 계정에** 남아요. 직무 카드, 자격증 지도, 공고 비교표, 자기소개서, 면접 연습까지.\n\n💡 그리고 오늘 꼭 기억할 한 가지! **AI가 대신 써 주는 게 아니에요.** 지어낸 이야기가 아니라 **내 진짜 정보와 경험**을 AI로 잘 꺼내고 정리하는 방법을 배우는 거예요. 재료는 100% 여러분이에요.",
   next: "자, 그럼 **PART 1 탭**을 눌러 주세요. 본격적으로 시작할게요!" },
+{ sec: "PART 1", deck: "들어가며", kind: "talk", title: "🎁 PART 1이 끝나면 이게 생겨요", img: "img/talk_goal1.jpg",
+  where: "PART 1 탭 → 맨 위 제목 바로 아래 '🎁 GOAL' 상자",
+  say: "시작하기 전에, 이번 PART가 끝나면 여러분 손에 뭐가 남는지 먼저 볼게요.\n🪪 **나의 직무 후보 카드**: AI와 대화해서 찾은 직무 후보 3개가 이렇게 **웹페이지 카드**로 남아요.\n📒 **내 취업 준비 노트북**: 오늘 대화가 노트북에 모여서 PART 2·3에서도 계속 써요.\n오른쪽 그림이 선배(가상 학생)가 만든 카드예요. 여러분도 이걸 하나씩 갖고 가요!",
+  next: "이걸 만들러 가기 전에, 질문 하나 할게요!" },
 { sec: "PART 1", deck: "▶ 시작 전에 · 꿈 대신 점을 잇다", no: "1/8", img: "img/ppt2_1.jpg", title: "뭘 하고 싶은지 모르겠어요",
   q: "본격적인 연수에 들어가기 앞서서 여러분께 질문을 좀 해 볼게요. **내 꿈이 지금 확실하다** 하는 친구는 **1번**, **아니다** 하는 친구는 **2번**, 채팅창에 보내 주세요.",
   a: "(채팅 보고) **2번**(아직 잘 모르겠다) 보낸 친구들 많죠? 괜찮아요. 오히려 정상이에요.",
@@ -4106,7 +4127,11 @@ window.TALK = [
 { sec: "PART 2", deck: "들어가며", kind: "talk", title: "PART 2 시작 · PART 1 되짚기", img: "img/talk_c33.jpg",
   say: "다시 반가워요! PART 1에 우리 뭐 만들었죠? **내 직무 후보 카드**랑 **취업 준비 노트북**!\nPART 2는 그 직무에 필요한 **자격증**과 나를 뽑는 **회사·채용 공고**를 찾아볼 거예요. 그리고 오늘은 PART 1에 만든 **노트북 안에서** 대화를 할 거예요.",
   q: "PART 1에 고른 내 추천 직무, 채팅에 다시 한번 써 볼까요?",
-  next: "좋아요. 본격적으로 시작하기 전에, 우리 반이 어떤 자격증을 갖고 있는지 먼저 모아 볼게요. 화면 위쪽 '☁️ 슬라이도 열기'를 눌러 주세요!" },
+  next: "좋아요. 그럼 PART 2가 끝나면 뭐가 생기는지 먼저 볼게요." },
+{ sec: "PART 2", deck: "들어가며", kind: "talk", title: "🎁 PART 2가 끝나면 이게 생겨요", img: "img/talk_goal2.jpg",
+  where: "PART 2 탭 → 맨 위 제목 바로 아래 '🎁 GOAL' 상자",
+  say: "PART 2가 끝나면 이 세 가지가 생겨요.\n🗺 **내 직무 자격증 지도**: 꼭 필요한 자격증을 **큐넷에서 직접 확인한** 표\n🌐 **내 취업 준비 웹사이트**: 그 내용을 이렇게 **한 장짜리 웹사이트**로\n📰 **공고 ○△× 비교**: 채용 공고와 내 준비를 비교한 표",
+  next: "본격적으로 시작하기 전에, 우리 반이 어떤 자격증을 갖고 있는지 먼저 모아 볼게요. 화면 위쪽 '☁️ 슬라이도 열기'를 눌러 주세요!" },
 
 { sec: "PART 2", deck: "들어가며", kind: "act", title: "☁️ 우리 반 자격증 워드클라우드", img: "img/talk_slido.jpg",
   where: "PART 2 탭 → 맨 위 제목 바로 아래 '☁️ 먼저 해 봐요' 상자 (PPT보다 먼저)",
@@ -4205,6 +4230,10 @@ window.TALK = [
 { sec: "PART 3", deck: "들어가며", kind: "talk", title: "PART 3 시작 · PART 2 질문의 답", img: "img/talk_c52.jpg",
   q: "PART 2 끝에 물어봤죠? 공고에 'AI로 쓴 자기소개서는 불이익'이라고 써 있으면, AI를 쓰면 안 될까요?",
   say: "회사가 싫어하는 건 **AI가 지어낸, 다 비슷한 자기소개서**예요. 오늘 우리는 AI한테 써 달라고 하는 게 아니라, **AI가 나를 인터뷰해서 내 진짜 경험을 꺼내게** 할 거예요. 재료는 **100% 나**예요.",
+  next: "그럼 PART 3이 끝나면 뭐가 생기는지 먼저 볼게요." },
+{ sec: "PART 3", deck: "들어가며", kind: "talk", title: "🎁 PART 3이 끝나면 이게 생겨요", img: "img/talk_goal3.jpg",
+  where: "PART 3 탭 → 맨 위 제목 바로 아래 '🎁 GOAL' 상자",
+  say: "PART 3이 끝나면 이게 생겨요.\n📄 **내 말로 쓴 자기소개서**: 고른 회사 문항 2개를 **내 경험으로** 채운 양식이에요. 오른쪽처럼 구글 문서에 남아요.\n🎤 **면접 꼬리질문 연습**: 내가 쓴 문장을 **내 말로 설명**해 봐요.\n빈 종이에서 시작하지 않아요. AI가 묻고, 내가 답하면서 한 칸씩 채워요.",
   next: "그런데 다들 이런 말 하죠. '저는 쓸 경험이 없어요.' 정말 그럴까요? 같이 볼게요." },
 
 { sec: "PART 3", deck: "▶ 시작 전에 · 사소한 경험이 무기", no: "1/13", img: "img/ppt4_2.jpg", title: "이것도 경험이 될 수 있을까요?",
