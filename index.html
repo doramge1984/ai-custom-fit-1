@@ -880,6 +880,10 @@ details.tpdet .tpin{display:grid;gap:10px;margin-top:12px}
 /* 실습 표시 */
 .badge.practice{background:#fff1c2;color:#7a4b00;font-weight:800;border:1.5px solid #f2c94c}
 .stepcard:has(.badge.practice) .head .num{box-shadow:0 0 0 3px #f2c94c}
+
+/* 시간 없으면 넘기기 표시 (선생님만) */
+body.teacher span.teacher-only.skiptag{display:inline-block}
+.skiptag{margin-left:8px;font-size:.72rem;font-weight:800;color:#5b3fd1;background:#efeaff;border:1.5px dashed #8b6cf0;border-radius:999px;padding:2px 10px;white-space:nowrap;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -1022,7 +1026,7 @@ details.tpdet .tpin{display:grid;gap:10px;margin-top:12px}
     </div>
     <div class="gapt3"></div>
     <div class="wslides" data-wslides>
-      <div class="ws-top"><span>🧩 직무 더 알아보기</span><span class="ws-count"></span></div>
+      <div class="ws-top"><span>🧩 직무 더 알아보기</span><span class="teacher-only skiptag">⏩ 시간 없으면 Q 퀴즈만</span><span class="ws-count"></span></div>
       <div class="ws-stage">
         <section class="ws-slide on">
           <h3 class="ws-title"><span class="ws-no">01</span><span>같은 직무, <em>다른 회사</em></span></h3>
@@ -1104,7 +1108,7 @@ details.tpdet .tpin{display:grid;gap:10px;margin-top:12px}
     <div class="introimg"><img src="img/step3_guide.jpg" alt="3단계 순서: ① 학교·학과 선택 ② 관심 분야·담아 둔 직무·내 경험 선택 ③ 완성된 프롬프트를 복사해 Gemini나 ChatGPT 새 대화창에 붙여 넣기. 이 대화창은 4단계에서 다시 쓰니 닫지 마세요." loading="lazy"></div>
     <div class="introimg gapafter"><img src="img/step3_modes.jpg" alt="② 지금 내 마음 고르기. 상태 1: 아직 하고 싶은 일을 모르겠어요 → AI 질문 5개, 맞춤형 직무 3개 추천. 상태 2: 가고 싶은 곳(분야)은 있어요 → 그 분야 세부 직무 탐색, 1개 추천. 상태 3: 하고 싶은 일(직무)이 있어요 → 나와 맞는지 확인, 더 준비할 것 점검." loading="lazy"></div>
     <div class="wslides" data-wslides>
-      <div class="ws-top"><span>🛠 작업대 사용법 · 먼저 보고 따라 해요</span><span class="ws-count"></span></div>
+      <div class="ws-top"><span>🛠 작업대 사용법 · 먼저 보고 따라 해요</span><span class="teacher-only skiptag">⏩ 시간 없으면 1·4장만</span><span class="ws-count"></span></div>
       <div class="ws-stage">
         <section class="ws-slide on">
           <h3 class="ws-title"><span class="ws-no">01</span><span>왼쪽에서 고르면, <em>오른쪽이 완성돼요</em></span></h3>
@@ -1543,7 +1547,7 @@ details.tpdet .tpin{display:grid;gap:10px;margin-top:12px}
 </div>
 </div></details>
     <div class="followup" style="margin-top:1.4rem">
-      <h4>🌐 마무리: 대화 내용을 내 취업 준비 웹사이트로 <span class="note">같은 대화창에서 Canvas(캔버스)를 켜고 붙여 넣어요</span></h4>
+      <h4><span class="teacher-only skiptag">⏩ 시간 없으면 넘기기</span> 🌐 마무리: 대화 내용을 내 취업 준비 웹사이트로 <span class="note">같은 대화창에서 Canvas(캔버스)를 켜고 붙여 넣어요</span></h4>
       <div class="prompt"><div class="prompt-head">웹사이트 만들기<button class="copy" type="button" data-copy="pcSite">복사</button></div><pre id="pcSite">나와 나눈 대화의 내용들로 웹사이트를 만들어줘.</pre></div>
       <p style="margin:.8rem 0 0"><a class="linkbtn" href="examples/cert_site_example.html" target="_blank" rel="noopener">🌐 예시 웹사이트 열어 보기 ↗</a> <span class="note">식품생명과학과 가상 학생의 대화로 만든 예시예요</span></p>
       <img class="shot" src="img/cert_site_example.jpg" alt="예시: 식품품질관리(QC/QA) 취업 준비 허브 웹사이트 첫 화면" loading="lazy" style="margin-top:.8rem">
@@ -1618,7 +1622,7 @@ details.tpdet .tpin{display:grid;gap:10px;margin-top:12px}
 </article>
 
 <article class="stepcard collapsed" id="c4">
-  <div class="head" role="button" tabindex="0"><span class="num">3</span><h3>작업대: 채용 공고 읽고 내 준비와 비교하기</h3><span class="badge practice">✍️ 실습</span><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="head" role="button" tabindex="0"><span class="num">3</span><h3>작업대: 채용 공고 읽고 내 준비와 비교하기</h3><span class="teacher-only skiptag">⏩ 시간 없으면 예시 공고 하나로 함께</span><span class="badge practice">✍️ 실습</span><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
     <div class="notebook nbtip nb-only">📒 <b>더 정확하게 하려면:</b> 공고를 PDF나 링크로 <b>노트북의 소스</b>에 넣고, 같은 노트북 안에서 물어봐요. AI가 공고 원문을 보고 답해서 지어낼 위험이 줄어요. 비교 결과도 노트북에 그대로 남아 PART 3 회사 맞춤 자기소개서에 바로 써요.</div>
     <div class="notebook nbtip docs-only">📒 <b>더 정확하게 하려면:</b> 공고를 PDF나 링크로 <b>노트북의 소스</b>에 넣고 물어봐요. AI가 공고 원문을 보고 답해서 지어낼 위험이 줄어요. 비교 결과도 <b>⋯ → Docs로 내보내기</b> 해서 노트북에 넣어 두면 PART 3 회사 맞춤 자기소개서에 바로 써요.</div>
@@ -2027,7 +2031,7 @@ details.tpdet .tpin{display:grid;gap:10px;margin-top:12px}
 </article>
 
 <article class="stepcard" id="f1x">
-  <div class="head" role="button" tabindex="0"><span class="num numx">1+</span><h3>💎 내 경험을 자소서 문장으로 펼치기</h3><span class="badge practice">✍️ 실습</span><span class="badge">시간 되면</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="head" role="button" tabindex="0"><span class="num numx">1+</span><h3>💎 내 경험을 자소서 문장으로 펼치기</h3><span class="teacher-only skiptag">⏩ 시간 없으면 넘기기</span><span class="badge practice">✍️ 실습</span><span class="badge">시간 되면</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
     <p class="lead fx-hook">"경험은 있는데 <b>자소서에 어떻게 써야 할지</b> 모르겠어요." → AI가 대신 써 주는 게 아니에요. <b>AI가 질문하고, 내가 답하면서</b> 기억 속 장면과 숫자를 꺼내요. 그렇게 <b>내 답으로 채운</b> 한 줄이 이렇게 자라요.</p>
 
@@ -2042,7 +2046,7 @@ details.tpdet .tpin{display:grid;gap:10px;margin-top:12px}
 
     <details class="gdocs fx-why" style="margin-bottom:1.8rem"><summary>🤔 이 프롬프트, 왜 쓰나요? (슬라이드 5장)</summary>
       <div class="wslides why-ws" data-wslides>
-        <div class="ws-top"><span>🤔 이 프롬프트, 왜 쓰나요?</span><span class="ws-count"></span></div>
+        <div class="ws-top"><span>🤔 이 프롬프트, 왜 쓰나요?</span><span class="teacher-only skiptag">⏩ 시간 없으면 넘기기</span><span class="ws-count"></span></div>
         <div class="ws-stage">
           <section class="ws-slide on">
             <h3 class="ws-title"><span class="ws-no">01</span><span>한 줄로는 <em>아무도 나를 몰라요</em></span></h3>
@@ -2160,7 +2164,7 @@ details.tpdet .tpin{display:grid;gap:10px;margin-top:12px}
     </div>
     <p class="note">그림을 누르면 새 창에서 크게 볼 수 있어요. 아래 슬라이드에서 이 양식을 하나씩 풀어서 볼게요. 👇</p>
     <div class="wslides form-ws" data-wslides>
-    <div class="ws-top"><span>📑 실제 회사 양식 미리 보기</span><span class="ws-count"></span></div>
+    <div class="ws-top"><span>📑 실제 회사 양식 미리 보기</span><span class="teacher-only skiptag">⏩ 시간 없으면 1·5장만</span><span class="ws-count"></span></div>
     <div class="ws-stage">
       <section class="ws-slide on">
         <h3 class="ws-title"><span class="ws-no">01</span><span>회사 양식, <em>뼈대는 거의 같아요</em></span></h3>
@@ -2415,11 +2419,11 @@ details.tpdet .tpin{display:grid;gap:10px;margin-top:12px}
 </article>
 
 <article class="stepcard" id="f6">
-  <div class="head" role="button" tabindex="0"><span class="num">6</span><h3>🎤 면접 꼬리질문</h3><span class="badge practice">✍️ 실습</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
+  <div class="head" role="button" tabindex="0"><span class="num">6</span><h3>🎤 면접 꼬리질문</h3><span class="teacher-only skiptag">⏩ 시간 없으면 시연 1명만</span><span class="badge practice">✍️ 실습</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
     <div class="frename fcenter"><img src="img/interview_not_test.jpg" alt="면접은 정답을 맞히는 시험이 아닙니다. 내 자소서 속에 담긴 나의 진짜 이야기를, 내 목소리로 직접 들려주는 시간입니다." loading="lazy"></div>
     <div class="wslides pp-ws pp-mini" data-wslides>
-    <div class="ws-top"><span>🎤 면접 들어가기 전에</span><span class="pp-lock">👀 선생님 화면을 함께 봐요</span><span class="ws-count"></span></div>
+    <div class="ws-top"><span>🎤 면접 들어가기 전에</span><span class="teacher-only skiptag">⏩ 시간 없으면 넘기기</span><span class="pp-lock">👀 선생님 화면을 함께 봐요</span><span class="ws-count"></span></div>
     <div class="ws-stage">
             <section class="ws-slide ws-imgslide on"><a href="img/ppt3_2.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/ppt3_2.jpg" alt="24명 중 유일하게 탈락했던 한 사람의 비밀: 마윈" loading="lazy"></a></section>
       <section class="ws-slide ws-imgslide"><a href="img/ppt3_5.jpg" target="_blank" rel="noopener" title="크게 보기"><img src="img/ppt3_5.jpg" alt="면접관은 당신을 시험하기 위해 괴상한 질문을 던지지 않습니다" loading="lazy"></a></section>
@@ -4017,18 +4021,18 @@ window.TALK = [
   say: "직무를 고를 때는 이 세 가지만 스스로 물어보면 돼요.\n① **누구와** 일할 때 편한가? 사람·손님 / 기계·물건 / 서류·숫자\n② **언제** 시간 가는 줄 몰랐나? 실습, 알바, 동아리 때를 떠올려 봐요.\n③ **어디서** 일하고 싶은가? 현장 / 주방·공장 / 사무실\n지금 답이 바로 안 떠올라도 괜찮아요.",
   q: "여러분은 사람을 만날 때, 기계를 만질 때, 서류를 정리할 때 중 언제가 제일 편해요? 채팅으로 하나만!",
   next: "이 세 가지 질문은 오늘 AI가 대신 물어봐 줄 거예요. 그 전에 PPT 아래 '직무 더 알아보기'로 직무를 조금만 더 알아볼게요." },
-{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "1/5", img: "img/talk_jm_1.jpg", kind: "slide", title: "같은 직무, 다른 회사",
+{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "1/5", img: "img/talk_jm_1.jpg", kind: "slide", title: "⏩ 같은 직무, 다른 회사",
   q: "'인사 담당자'는 어느 회사에 가도 똑같은 일을 할까요?",
   a: "**아니요!** 회사마다 뽑는 사람이 달라서, 하는 일도 달라져요.",
   say: "유통 회사와 인터넷 회사에 똑같이 '인사 담당자'가 있어도, 뽑는 사람이 다르니 하는 일도 달라요.\n그래서 **직무 이름이 같아도 회사마다 한 번 더 확인**해야 해요.",
   next: "직무는 여기서 끝이 아니에요. 하나의 직무가 또 나뉘기도 해요." },
-{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "2/5", img: "img/talk_jm_2.jpg", kind: "slide", title: "한 직무 안에도 하는 일이 여러 개",
+{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "2/5", img: "img/talk_jm_2.jpg", kind: "slide", title: "⏩ 한 직무 안에도 하는 일이 여러 개",
   say: "'인사'는 NCS에 있는 직무 이름이에요. 그런데 그 안에는 **사람을 뽑는 일, 평가하는 일, 교육하는 일**처럼 하는 일이 여러 가지 들어 있어요.\n회사마다 이 중 **어떤 일을 맡기는지**가 달라요. 그래서 직무 이름을 확인한 다음, 공고의 **'담당 업무'**에서 내가 실제로 할 일을 봐요.",
   next: "그럼 공고는 어디서 찾고, 어떻게 읽으면 될까요?" },
-{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "3/5", img: "img/talk_jm_3.jpg", kind: "slide", title: "공고를 찾을 때, 공고를 읽을 때",
+{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "3/5", img: "img/talk_jm_3.jpg", kind: "slide", title: "⏩ 공고를 찾을 때, 공고를 읽을 때",
   say: "🔍 **공고를 찾을 때**는 사람인·잡코리아·고용24에서 사이트가 만든 **메뉴**를 눌러 찾아요. 메뉴 이름은 사이트마다 조금씩 달라요.\n📖 **공공기관 공고를 열어 보면** 직무기술서에 **오늘 본 직무 지도 이름**(객실관리, 사무행정 같은 NCS 직무 이름)이 적혀 있어요.\n그러니까 **찾을 때는 메뉴, 읽을 때는 직무 이름**만 기억하면 돼요.",
   next: "공공기관 공고 하나를 같이 볼게요. 영양사 한 명을 뽑는데, 직무는 몇 개일까요?" },
-{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "4/5", img: "img/talk_jm_4.jpg", kind: "slide", title: "한 자리 = 직무 여러 개",
+{ sec: "PART 1", deck: "1단계 · 🧩 직무 더 알아보기", no: "4/5", img: "img/talk_jm_4.jpg", kind: "slide", title: "⏩ 한 자리 = 직무 여러 개",
   q: "어느 공공기관이 영양사 한 명을 뽑아요. 직무기술서에 적힌 NCS 직무는 몇 개일까요?",
   a: "**3개!** 지역사회위생관리, 외식운영관리, 사무행정",
   say: "한 사람이 **직무 하나만** 맡기도 하고, 이렇게 **여러 직무를 함께** 맡기도 해요.\n그래서 공고를 볼 때 직무가 몇 개 적혀 있는지도 꼭 봐요.",
@@ -4051,11 +4055,11 @@ window.TALK = [
   say: "왼쪽에서 ① 학교·학과 ② 지금 내 마음 ③ 가고 싶은 분야 ④ 내 경험을 고르면, 오른쪽 프롬프트에 **빨간 글씨**로 쏙쏙 들어가요. 노란 [칸]은 아직 안 고른 곳이에요.",
   next: "'지금 내 마음'에는 버튼이 3개 있어요. 여러분은 어느 쪽일 것 같아요? '아직 모르겠다' / '가고 싶은 곳이 있다' / '하고 싶은 일이 있다'" },
 
-{ sec: "PART 1", deck: "3단계 · 🛠 작업대 사용법", no: "2/5", img: "img/talk_wb_2.jpg", kind: "slide", title: "② 지금 내 마음 고르기",
+{ sec: "PART 1", deck: "3단계 · 🛠 작업대 사용법", no: "2/5", img: "img/talk_wb_2.jpg", kind: "slide", title: "⏩ ② 지금 내 마음 고르기",
   say: "🤔 **아직 모르겠어요** → AI가 질문하고, 내가 답하면 후보 3개 추천\n🏨 **가고 싶은 곳이 있어요** → 그곳 직무 5개를 보고 3개로 좁히기\n☕ **하고 싶은 일이 있어요** → 나랑 맞는지, 비슷한 직무까지\n어느 걸 골라도 끝에는 **후보 3개**가 나오고, 그중 나와 가장 잘 맞는 하나에 **⭐**가 붙어요. '모르겠어요'를 골라도 전혀 손해 아니에요!",
   next: "③번 분야 고를 때 팁이 있어요. 뭘 기준으로 누르면 될까요?" },
 
-{ sec: "PART 1", deck: "3단계 · 🛠 작업대 사용법", no: "3/5", img: "img/talk_wb_3.jpg", kind: "slide", title: "③ 분야 · ④ 경험 고르기",
+{ sec: "PART 1", deck: "3단계 · 🛠 작업대 사용법", no: "3/5", img: "img/talk_wb_3.jpg", kind: "slide", title: "⏩ ③ 분야 · ④ 경험 고르기",
   a: "**'재미있겠다'** 싶은 칸! 그게 기준이에요.",
   say: "④ 경험은 선택이에요. 알바, 실습, 동아리처럼 **있는 것만** 누르고, 예시 버튼으로 한 줄 채워도 돼요. 경험이 들어가면 AI가 **나한테 딱 맞춘** 추천을 해 줘요.",
   next: "다 골랐어요. 그다음엔 뭘 해야 할까요? 힌트: 세 단어예요. 복사, 붙여 넣기, 그리고…?" },
@@ -4065,7 +4069,7 @@ window.TALK = [
   say: "① 오른쪽 위 **복사** ② Gemini **새 대화창**에 붙여 넣기 ③ AI가 질문하면 **하나씩, 짧게, 솔직하게** 답하기.\n모르면 \"모르겠어\", 추천이 별로면 \"다른 직무 3개 더\"라고 해도 돼요. AI는 화 안 내요 😄",
   next: "결과가 나오면 바로 끝일까요? 꼭 확인할 칸이 하나 있어요. 어떤 칸일까요?" },
 
-{ sec: "PART 1", deck: "3단계 · 🛠 작업대 사용법", no: "5/5", img: "img/talk_wb_5.jpg", kind: "slide", title: "결과가 나오면 이렇게 해요",
+{ sec: "PART 1", deck: "3단계 · 🛠 작업대 사용법", no: "5/5", img: "img/talk_wb_5.jpg", kind: "slide", title: "⏩ 결과가 나오면 이렇게 해요",
   a: "**'내 대답 중 근거'** 칸이에요!",
   say: "AI가 왜 이 직무를 추천했는지, **내가 한 말 중 어디서** 그렇게 생각했는지 적혀 있어요. 근거가 약하면 지워도 돼요.\n끌리는 직무가 있으면 \"나는 ○○가 제일 끌려\"라고 말해 두고, **대화창은 절대 닫지 마세요!** 다음 단계에서 이어서 써요.",
   next: "자, 이제 직접 해 볼 시간! 준비됐으면 채팅에 '🙋'!" },
@@ -4166,12 +4170,12 @@ window.TALK = [
   tip: ["비슷하지만 없는 이름 → AI가 지어낸 것", "'종류' 칸이 국가기술·국가전문·민간 중 맞는지 사이트와 비교", "빨리 끝난 학생 → 캔버스로 '내 취업 준비 웹사이트' 만들기"],
   next: "AI 표 나왔죠? 그대로 믿기 전에 확인부터! 바로 아래 '🔍 AI 표를 공식 사이트에서 바로 확인해요'에서 ★ 자격증 이름을 큐넷에 **글자 그대로** 검색해 봐요. 진짜 있었던 사람 ⭕, 없었던 사람 ❌!" },
 
-{ sec: "PART 2", deck: "1단계 · 📌 왜 AI 표와 달랐을까요?", no: "1/2", kind: "slide", title: "할루시네이션이 뭐예요?", img: "img/talk_c42.jpg",
+{ sec: "PART 2", deck: "1단계 · 📌 왜 AI 표와 달랐을까요?", no: "1/2", kind: "slide", title: "⏩ 할루시네이션이 뭐예요?", img: "img/talk_c42.jpg",
   q: "❌가 나온 친구, 또는 종류·시행 기관이 달랐던 친구 있죠? AI는 왜 그랬을까요? '할루시네이션'이라는 말 들어 본 사람?",
   say: "AI가 **사실이 아닌 걸 자신 있게, 진짜처럼** 말하는 걸 할루시네이션이라고 해요.\nAI는 '다음에 올 그럴듯한 말'을 이어 붙여서 답을 만들어요. 그래서 이름이 비슷한 걸 섞거나, **없는 이름을 지어내기도** 해요.",
   next: "선생님이 수업 준비하면서 실제로 당한 예가 있어요. 어떻게 틀렸을까요?" },
 
-{ sec: "PART 2", deck: "1단계 · 📌 왜 AI 표와 달랐을까요?", no: "2/2", kind: "slide", title: "수업 준비 중 실제로 나온 예", img: "img/talk_c43.jpg",
+{ sec: "PART 2", deck: "1단계 · 📌 왜 AI 표와 달랐을까요?", no: "2/2", kind: "slide", title: "⏩ 수업 준비 중 실제로 나온 예", img: "img/talk_c43.jpg",
   say: "🔀 **섞기:** 식품가공기능사를 물었는데 식육처리기능사 내용을 섞어서 답했어요.\n✏️ **지어내기:** '전시기획'을 NCS에 없는 '전시**기**기획'으로 바꿔 썼어요.\n🏷️ **종류 틀리기:** 국가기술·국가전문·민간을 다르게 적었어요.\n**이름이 한 글자만 달라도 다른 자격증이에요!**",
   next: "그래서 AI 답은 꼭 공식 사이트에서 한 번 더 확인해요. 확인한 내용은 노트북에 남겨 두고, 이제 2단계! 나를 뽑는 회사와 채용 공고를 찾아볼게요." },
 
@@ -4294,30 +4298,30 @@ window.TALK = [
   tip: ["쓸 게 없다는 학생 → '어제 한 일 중에 남을 도와준 거 있어?', '실습 때 제일 기억나는 장면은?'처럼 물어 주기", "남의 경험 예시를 그대로 두지 않기"],
   next: "다 쓴 사람 채팅에 '✍️'! 이 한 줄이 어떻게 자기소개서 문장으로 자라는지 볼까요?" },
 
-{ sec: "PART 3", deck: "1+ · 💎 경험 펼치기", kind: "act", title: "한 줄 → 완성 문장 → 직무 문단", img: "img/talk_c74.jpg",
+{ sec: "PART 3", deck: "1+ · 💎 경험 펼치기", kind: "act", title: "⏩ 한 줄 → 완성 문장 → 직무 문단", img: "img/talk_c74.jpg",
   q: "'한방 실습에서 약초를 분류했다.' 이 한 줄이 어떻게 바뀔까요?",
   say: "AI가 질문하고 내가 답하면, 이렇게 자라요.\n✨ \"생김새가 비슷한 당귀와 천궁이 자주 섞이는 걸 보고, 냄새와 자른 면 색깔로 구분표를 만들어 바구니마다 붙였습니다. 실습마다 3~4번 나오던 실수를 1번 정도로 줄였고…\"\n**AI가 지어낸 게 아니라, 질문에 대한 내 대답으로 채운 거예요.**",
   do: ["⚡ ① 한 줄 → 완성 문장 (5분): 감 잡기", "💎 ② 질문 6개 → 직무 문단 (10분): 자기소개서용", "AI와 약속 3가지: ✋ 재료는 나 🖍 굵은 글씨(지어낸 말)는 지우기 🙆 기억 안 나면 '모름'도 정답"],
   tip: ["시간이 빠듯하면 ①만 하고 2단계로", "AI가 지어낸 숫자를 학생이 그대로 쓰는지 순회하며 확인"],
   next: "그런데 이걸 왜 해야 할까요? 그냥 한 줄로 쓰면 안 될까요?" },
 
-{ sec: "PART 3", deck: "1+ · 🤔 왜 쓰나요?", no: "1/5", kind: "slide", title: "한 줄로는 아무도 나를 몰라요", img: "img/talk_c75.jpg",
+{ sec: "PART 3", deck: "1+ · 🤔 왜 쓰나요?", no: "1/5", kind: "slide", title: "⏩ 한 줄로는 아무도 나를 몰라요", img: "img/talk_c75.jpg",
   say: "\"약초를 분류했다.\" → 심사관: \"그래서요? 누구나 하는 거 아니에요?\"\nAI와 펼친 문단 → 심사관: \"이 학생은 **문제를 보고 기준을 만드는 사람**이구나!\"\n**여러분 경험은 이미 충분히 좋아요. 한 줄 안에 갇혀 있을 뿐이에요.**",
   next: "혼자 쓰면 왜 막막할까요? 써 본 사람은 알죠?" },
 
-{ sec: "PART 3", deck: "1+ · 🤔 왜 쓰나요?", no: "2/5", kind: "slide", title: "혼자 쓰면 막막한 이유", img: "img/talk_c76.jpg",
+{ sec: "PART 3", deck: "1+ · 🤔 왜 쓰나요?", no: "2/5", kind: "slide", title: "⏩ 혼자 쓰면 막막한 이유", img: "img/talk_c76.jpg",
   say: "😶 '별거 안 했는데…' 뭘 써야 할지 몰라요\n🔁 '책임감이 강합니다' 다 비슷해져요\n🔗 '그래서 이 일에 왜 맞는데?'가 빠져요\n**AI가 질문을 던져 주면, 잊고 있던 장면과 숫자가 떠올라요.**",
   next: "이걸 한 번 해 두면 어디에 또 쓸 수 있을까요?" },
 
-{ sec: "PART 3", deck: "1+ · 🤔 왜 쓰나요?", no: "3/5", kind: "slide", title: "이걸 해 두면 계속 써먹어요", img: "img/talk_c77.jpg",
+{ sec: "PART 3", deck: "1+ · 🤔 왜 쓰나요?", no: "3/5", kind: "slide", title: "⏩ 이걸 해 두면 계속 써먹어요", img: "img/talk_c77.jpg",
   say: "📄 **자기소개서:** 문항 칸에 바로 옮겨요\n🎤 **면접:** AI가 물어본 질문이 면접 꼬리질문이랑 거의 같아요\n🏢 **다른 회사:** 직무만 바꿔 돌리면 맞춤 문단이 나와요",
   next: "AI랑 할 때 꼭 지킬 약속이 3개 있어요. 뭘까요?" },
 
-{ sec: "PART 3", deck: "1+ · 🤔 왜 쓰나요?", no: "4/5", kind: "slide", title: "AI와 지킬 약속 3가지", img: "img/talk_c78.jpg",
+{ sec: "PART 3", deck: "1+ · 🤔 왜 쓰나요?", no: "4/5", kind: "slide", title: "⏩ AI와 지킬 약속 3가지", img: "img/talk_c78.jpg",
   say: "✋ **재료는 나:** AI는 받아쓰기 선수예요. 내가 말한 것만으로 문장을 만들어요.\n🖍 **굵은 글씨는 지우기:** AI가 지어낸 숫자·역할은 굵게 나와요.\n🙆 **'모름'도 정답:** 지어낸 숫자는 면접에서 들통나요.\n⚠️ 실제 지원서는 **사실과 다르면 합격이 취소**될 수 있어요.",
   next: "①이랑 ② 중에 뭘 쓰면 될까요?" },
 
-{ sec: "PART 3", deck: "1+ · 🤔 왜 쓰나요?", no: "5/5", kind: "slide", title: "① ② 중 뭘 쓸까요?", img: "img/talk_c79.jpg",
+{ sec: "PART 3", deck: "1+ · 🤔 왜 쓰나요?", no: "5/5", kind: "slide", title: "⏩ ① ② 중 뭘 쓸까요?", img: "img/talk_c79.jpg",
   say: "⚡ **①** 5분, '이렇게 바뀌는구나' 감 잡을 때\n💎 **②** 질문 6개, 자기소개서에 넣을 문단 만들 때\n프롬프트를 복사해서 Gemini에 붙여 넣어요. 빨간 글씨는 내가 쓴 경험이에요.",
   next: "그럼 바로 아래 ①이나 ② 프롬프트를 복사해서 Gemini에 붙여 넣어 볼게요. 시간이 빠듯하면 ①만! 다 하면 이제 진짜 회사 양식에 담아 볼 거예요. 회사 자기소개서 양식, 본 적 있어요?" },
 
@@ -4325,17 +4329,17 @@ window.TALK = [
   say: "🪪 인적사항(오늘은 안 써요) 📚 교육사항 🏅 자격사항 🧩 경험·경력 ✍️ 자기소개서\n오늘 양식에 쓴 걸 나중에 실제 양식에 **옮기기만** 하면 돼요.",
   next: "퀴즈! 알바는 '경력'일까요, '경험'일까요?" },
 
-{ sec: "PART 3", deck: "2단계 · 📑 실제 회사 양식", no: "2/7", kind: "slide", title: "경력과 경험은 달라요", img: "img/talk_c81.jpg",
+{ sec: "PART 3", deck: "2단계 · 📑 실제 회사 양식", no: "2/7", kind: "slide", title: "⏩ 경력과 경험은 달라요", img: "img/talk_c81.jpg",
   a: "알바는 돈을 받았으니 **경력!**",
   say: "💰 **경력:** 돈 받고 일한 것 (알바)\n🙋 **경험:** 돈 안 받고 해 본 것 (동아리·봉사·대회·학교 행사)\n**돈을 안 받았어도 '경험'으로 당당하게** 써요.",
   next: "고용노동부 표준 양식을 같이 볼게요. 어학 점수 없으면 어떡하죠?" },
 
-{ sec: "PART 3", deck: "2단계 · 📑 실제 회사 양식", no: "3/7", kind: "slide", title: "표준 양식 · 이력서 1쪽", img: "img/talk_c82.jpg",
+{ sec: "PART 3", deck: "2단계 · 📑 실제 회사 양식", no: "3/7", kind: "slide", title: "⏩ 표준 양식 · 이력서 1쪽", img: "img/talk_c82.jpg",
   a: "**비워도 돼요!**",
   say: "교육사항엔 **직무와 관련된 과목**, 자격사항엔 **자격증명·발급기관·취득일**을 써요.",
   next: "2쪽 경험·경력 표에서 제일 조심해야 할 게 있어요. 뭘까요?" },
 
-{ sec: "PART 3", deck: "2단계 · 📑 실제 회사 양식", no: "4/7", kind: "slide", title: "이력서 2쪽 · 경험·경력 표", img: "img/talk_c83.jpg",
+{ sec: "PART 3", deck: "2단계 · 📑 실제 회사 양식", no: "4/7", kind: "slide", title: "⏩ 이력서 2쪽 · 경험·경력 표", img: "img/talk_c83.jpg",
   a: "**사실과 다르게 쓰면 합격이 취소될 수 있어요.**",
   say: "칸은 5개: 구분 · 소속 · 역할 · 기간 · 내용. 그래서 **내 경험만, 자격증·수상은 사실만** 써요.",
   next: "자기소개서 문항은 몇 개일까요?" },
@@ -4344,12 +4348,12 @@ window.TALK = [
   say: "① 지원 동기 ② 교육·경험 ③ 갈등 해결 ④ 힘들었던 일 해결\n③④는 오늘 배운 **X-Y-Z**로 다 쓸 수 있어요.",
   next: "공공기관 양식은 문항이 엄청 많아 보여요. 겁먹을 필요 있을까요?" },
 
-{ sec: "PART 3", deck: "2단계 · 📑 실제 회사 양식", no: "6/7", kind: "slide", title: "문항이 많아 보여도 놀라지 마요", img: "img/talk_c85.jpg",
+{ sec: "PART 3", deck: "2단계 · 📑 실제 회사 양식", no: "6/7", kind: "slide", title: "⏩ 문항이 많아 보여도 놀라지 마요", img: "img/talk_c85.jpg",
   a: "**없어요!**",
   say: "회사는 그중 **필요한 몇 개만** 골라요. 오늘 고를 회사들도 1~5문항이에요. [ ] 안의 말이 그 문항으로 보는 능력이에요.",
   next: "더 궁금하면 볼 곳만 알려 주고, 바로 양식 받으러 갈게요." },
 
-{ sec: "PART 3", deck: "2단계 · 📑 실제 회사 양식", no: "7/7", kind: "slide", title: "더 궁금하면 여기서 확인", img: "img/talk_c86.jpg",
+{ sec: "PART 3", deck: "2단계 · 📑 실제 회사 양식", no: "7/7", kind: "slide", title: "⏩ 더 궁금하면 여기서 확인", img: "img/talk_c86.jpg",
   say: "🏛 고용24: 입사지원서 예시·작성 팁\n🔎 캐치: NCS 자기소개서 문항 유형\n📄 고용노동부: 표준 이력서·자기소개서 양식",
   next: "이제 빨간 버튼 눌러서 내 양식 받아요!" },
 
@@ -4396,34 +4400,34 @@ window.TALK = [
   tip: ["공유 전 체크: **내가 실제로 한 일만** / 회사 정식 이름 / 학교 이름·연락처 없음", "링크 공유는 '링크가 있는 모든 사용자 · 뷰어'"],
   next: "패들렛에 올린 사람 '📌'! 자, 그럼 이 자기소개서로 면접을 보면 면접관은 뭘 물어볼까요?" },
 
-{ sec: "PART 3", deck: "6단계 · 🎤 면접 들어가기 전에", no: "1/6", img: "img/ppt3_2.jpg", title: "24명 중 유일하게 탈락한 사람",
+{ sec: "PART 3", deck: "6단계 · 🎤 면접 들어가기 전에", no: "1/6", img: "img/ppt3_2.jpg", title: "⏩ 24명 중 유일하게 탈락한 사람",
   q: "KFC에 24명이 지원해서 23명이 붙었어요. 딱 1명 떨어졌는데, 그 사람이 나중에 세계적인 회사를 만들었어요. 누굴까요? 힌트: 중국 쇼핑몰 '알리'!",
   a: "**알리바바를 만든 마윈**이에요!",
   say: "마윈은 경찰 지원자 5명 중 4명이 붙을 때도 혼자 떨어졌고, 대학 졸업 후 30곳에 지원해서 다 떨어졌대요.\n**면접에서 떨어지는 건 부족해서가 아니라, 실전 연습이 한 번 더 쌓이는 거예요.**",
   next: "면접관은 '비행기 안에 골프공이 몇 개 들어갈까요?' 같은 이상한 질문을 할까요?" },
 
-{ sec: "PART 3", deck: "6단계 · 🎤 면접 들어가기 전에", no: "2/6", img: "img/ppt3_5.jpg", title: "괴상한 질문은 없어요",
+{ sec: "PART 3", deck: "6단계 · 🎤 면접 들어가기 전에", no: "2/6", img: "img/ppt3_5.jpg", title: "⏩ 괴상한 질문은 없어요",
   a: "**안 해요!**",
   say: "예전엔 그런 문제가 유행했지만, 구글 인사 책임자 라즐로 복이 '그런 퍼즐은 아무 쓸모가 없다'고 했어요. 요즘은 **정해진 질문으로 경험을 묻는 '구조화 면접'**을 해요.",
   next: "그래도 면접 날 떨리겠죠? 떨릴 때 '진정하자' vs '설렌다', 어떤 말이 더 도움이 될까요?" },
 
-{ sec: "PART 3", deck: "6단계 · 🎤 면접 들어가기 전에", no: "3/6", img: "img/ppt3_4.jpg", title: "불안을 설렘으로 바꾸는 스위치",
+{ sec: "PART 3", deck: "6단계 · 🎤 면접 들어가기 전에", no: "3/6", img: "img/ppt3_4.jpg", title: "⏩ 불안을 설렘으로 바꾸는 스위치",
   a: "**'설렌다!'**",
   say: "140명 실험에서 '진정하자'고 말한 사람보다 **'나 설렌다!'**고 말한 사람이 발표를 더 길게, 더 자신 있게 했어요.\n떨림이 사라지는 건 아니지만, 떨림에 **'설렘'**이라는 이름을 붙이면 도전할 힘이 돼요.",
   q: "다 같이 작게 말해 볼까요? \"나 지금 설렌다!\"",
   next: "그럼 면접 질문은 어디서 나올까요? 하늘에서 뚝?" },
 
-{ sec: "PART 3", deck: "6단계 · 🎤 면접 들어가기 전에", no: "4/6", img: "img/ppt3_7.jpg", title: "정답은 이미 내 자기소개서 안에",
+{ sec: "PART 3", deck: "6단계 · 🎤 면접 들어가기 전에", no: "4/6", img: "img/ppt3_7.jpg", title: "⏩ 정답은 이미 내 자기소개서 안에",
   a: "**내 자기소개서에서!**",
   say: "면접관 손에 있는 건 여러분이 낸 자기소개서예요. \"그때 구체적으로 어떻게 행동했나요?\"\n그래서 **부풀린 문장 없이, 사실 위주로** 써야 해요. 내가 쓴 건 내가 설명할 수 있어야 하니까요.",
   next: "화려한 스펙이랑 기본 태도, 저울에 올리면 뭐가 더 무거울까요?" },
 
-{ sec: "PART 3", deck: "6단계 · 🎤 면접 들어가기 전에", no: "5/6", img: "img/ppt3_8.jpg", title: "스펙보다 기본 태도",
+{ sec: "PART 3", deck: "6단계 · 🎤 면접 들어가기 전에", no: "5/6", img: "img/ppt3_8.jpg", title: "⏩ 스펙보다 기본 태도",
   a: "**기본 태도!**",
   say: "면접관 대부분이 '스펙이 아무리 좋아도 떨어뜨리는 사람이 있다'고 해요. 1위는 **인사·자세·말투 같은 기본 예절**, 2위는 **회사와 직무에 관심이 없는 사람**이에요.",
   next: "오늘부터 챙길 면접 준비물 5가지, 마지막으로 볼게요." },
 
-{ sec: "PART 3", deck: "6단계 · 🎤 면접 들어가기 전에", no: "6/6", img: "img/ppt3_9.jpg", title: "면접 툴킷 5가지",
+{ sec: "PART 3", deck: "6단계 · 🎤 면접 들어가기 전에", no: "6/6", img: "img/ppt3_9.jpg", title: "⏩ 면접 툴킷 5가지",
   say: "① **감정 세팅:** \"나 지금 설렌다!\"\n② **대본 숙지:** 내 자소서를 소리 내어 3번 읽기\n③ **답변 공식:** X-Y-Z로 말하기\n④ **관심도 증명:** 회사 핵심 사업 3줄 외우기\n⑤ **기본기:** 인사, 바른 자세, 정중한 말투",
   next: "그럼 지금 바로 AI 면접관한테 꼬리질문 받아 볼까요?" },
 
