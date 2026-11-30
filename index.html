@@ -796,6 +796,51 @@ body:not(.teacher) .pp-ws .ws-imgslide a{pointer-events:none}
 .pp-lock{display:none}body:not(.teacher) .pp-ws .pp-lock{display:inline-block;margin-left:auto;font-size:.85rem;font-weight:700;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 12px}
 .tk-where{background:#0B3D2E;color:#fff;border-radius:12px;padding:9px 14px;margin:0 0 12px;font-weight:700;font-size:1rem;line-height:1.5}
 .tk-main:not(:has(.tk-thumb)){grid-template-columns:1fr!important}
+/* 🗺 오늘의 흐름 */
+.tf-h{font-size:clamp(1.8rem,4vw,2.6rem)!important}.tf-q{color:#E28A2B}
+.tf-grad{background:linear-gradient(90deg,#1F7A3A,#2B8FD6 55%,#E28A2B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tf{position:relative;display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;outline:none;margin-top:.6rem}
+.tf-line{list-style:none;margin:0;padding:8px 0;position:relative;display:flex;flex-direction:column;justify-content:space-around}
+.tf-line::before{content:"";position:absolute;left:21px;top:28px;bottom:28px;width:3px;background:#e3ece0;border-radius:3px}
+.tf-line li{position:relative;display:flex;gap:12px;align-items:center;padding:10px 6px;cursor:pointer;opacity:.45;transition:opacity .25s}
+.tf-line li b{display:block;font-size:.98rem;color:#0B3D2E}.tf-line li small{color:#5a6178;font-size:.8rem}
+.tf-dot{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid #dfe9dc;display:flex;align-items:center;justify-content:center;font-size:1rem;z-index:1;transition:all .25s}
+.tf-line li.done{opacity:.85}.tf-line li.done .tf-dot{background:#1F7A3A;border-color:#1F7A3A;color:#fff;font-size:0}.tf-line li.done .tf-dot::after{content:"✓";font-size:1rem;font-weight:900}
+.tf-line li.on{opacity:1}.tf-line li.on .tf-dot{width:42px;height:42px;margin-left:-5px;background:linear-gradient(135deg,#1F7A3A,#2B8FD6,#E28A2B);border:0;font-size:1.2rem;box-shadow:0 6px 16px rgba(43,143,214,.35)}
+.tf-stage{position:relative;min-height:440px}
+.tf-slide{display:none;animation:tfIn .45s ease}.tf-slide.on{display:block}
+@keyframes tfIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tf-qcard,.tf-rcard{border-radius:24px;padding:34px 36px;background:radial-gradient(120% 120% at 0% 0%,#E8F7EC 0%,#EEF4FF 45%,#FFF1E0 100%);box-shadow:0 18px 50px rgba(11,61,46,.12);min-height:420px}
+.tf-qlab{font-weight:900;letter-spacing:.2em;color:#5566d6;font-size:.85rem}.tf-qlab::after{content:"";display:inline-block;width:40px;height:2px;background:#5566d6;vertical-align:middle;margin-left:10px}
+.tf-qwho{font-size:1.3rem;margin:16px 0 4px;color:#1d2433}.tf-qwho b{box-shadow:inset 0 -.45em 0 #DCEBFF}
+.tf-qtitle{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.25;margin:6px 0 20px;color:#111;font-weight:900}
+.tf-qsub{font-size:.88rem;color:#5a6178;margin:0 0 10px;border-top:1px solid rgba(0,0,0,.08);padding-top:14px}
+.tf-slots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tf-slot{background:rgba(255,255,255,.75);border:1px solid #fff;border-radius:14px;padding:14px 6px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.tf-slot span{font-size:1.7rem;display:block}.tf-slot small{font-size:.8rem;font-weight:700;color:#0B3D2E}
+.tf-qhint{text-align:right;margin:16px 0 0;font-weight:800;color:#5566d6}
+.tf-step{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center;min-height:420px}
+.tf-shot{position:relative;background:#fff;border-radius:20px;padding:14px;box-shadow:0 18px 50px rgba(11,61,46,.14)}
+.tf-shot img{display:block;width:100%;max-height:380px;object-fit:contain;border-radius:10px}
+.tf-badge{position:absolute;top:-12px;left:16px;background:#0B3D2E;color:#fff;font-size:.78rem;font-weight:800;border-radius:999px;padding:3px 12px}
+.tf-sno{font-weight:900;letter-spacing:.08em;color:#5566d6;font-size:.82rem}
+.tf-desc h3{font-size:1.7rem;margin:8px 0 12px;color:#0B3D2E;line-height:1.3}
+.tf-desc p{font-size:1.08rem;line-height:1.75;color:#2a3140;margin:0 0 14px}
+.tf-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tf-tags span{background:#E8F7EC;color:#1F7A3A;border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:800}
+.tf-go,.tf-start{display:inline-block;text-decoration:none;font-weight:800;border-radius:999px;padding:10px 20px}
+.tf-go{border:2px solid #0B3D2E;color:#0B3D2E}.tf-go:hover{background:#0B3D2E;color:#fff}
+.tf-rcard h3{font-size:clamp(1.4rem,3vw,2rem);text-align:center;margin:0 0 6px}.tf-rcard>p{text-align:center;color:#5a6178;margin:0 0 20px}
+.tf-rgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.tf-ritem{background:#fff;border-radius:16px;padding:10px;box-shadow:0 8px 20px rgba(0,0,0,.06);text-align:center;animation:tfIn .5s ease both}
+.tf-ritem:nth-child(2){animation-delay:.1s}.tf-ritem:nth-child(3){animation-delay:.2s}.tf-ritem:nth-child(4){animation-delay:.3s}.tf-ritem:nth-child(5){animation-delay:.4s}
+.tf-rimg{height:120px;border-radius:10px;overflow:hidden;background:#f3f6f2;margin-bottom:8px}.tf-rimg img{width:100%;height:100%;object-fit:cover;object-position:top}
+.tf-ritem b{font-size:.86rem;color:#0B3D2E}
+.tf-start{display:block;width:max-content;margin:22px auto 0;background:#0B3D2E;color:#fff;font-size:1.1rem;padding:12px 28px}
+.tf-nav{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.tf-btn{border:2px solid #0B3D2E;background:#fff;color:#0B3D2E;border-radius:999px;padding:8px 18px;font-weight:800;cursor:pointer}
+.tf-btn.tf-next{background:#0B3D2E;color:#fff;padding:8px 24px}.tf-btn:disabled{opacity:.35;cursor:default}
+.tf-count{font-weight:900;color:#5566d6;min-width:120px;text-align:center}
+@media (max-width:860px){.tf{grid-template-columns:1fr}.tf-line{flex-direction:row;overflow-x:auto;gap:4px}.tf-line::before{display:none}.tf-line li{flex:none;padding:6px}.tf-line li small{display:none}.tf-step{grid-template-columns:1fr}.tf-slots,.tf-rgrid{grid-template-columns:repeat(3,1fr)}.tf-qcard,.tf-rcard{padding:22px 18px}}
 </style>
 </head>
 <body>
@@ -832,15 +877,13 @@ body:not(.teacher) .pp-ws .ws-imgslide a{pointer-events:none}
   </div>
 </div></section>
 
-<section class="block"><div class="wrap">
+<section class="block" id="todayFlow"><div class="wrap">
   <span class="eyebrow">🗺 FLOW · 오늘의 흐름</span>
-  <h2 class="sec">앞에서 만든 것이 다음 차시로 이어져요</h2>
-  <p class="lead">앞 차시를 다 못 끝내도 괜찮아요. 차시마다 '직접 입력'과 '예시로 하기'가 있어요.</p>
-  <div class="flowchips">
-    <a class="fchip" href="#jikmu"><span class="n">1</span><div><b>직무 카드</b><span>끌리는 분야 → AI 상담 → 확인</span></div></a>
-    <a class="fchip" href="#cert1"><span class="n">2</span><div><b>취업 준비 지도</b><span>자격증 지도 + 채용 공고 읽기</span></div></a>
-    <a class="fchip" href="#essay2"><span class="n">3</span><div><b>회사 맞춤 자소서</b><span>경험 인터뷰 → 초안 → 회사 맞춤</span></div></a>
-    <a class="fchip" href="#gift"><span class="n">🎁</span><div><b>선물</b><span>결과물 모음 + 프롬프트 꾸러미</span></div></a>
+  <h2 class="sec tf-h">오늘 <span class="tf-grad">연수</span>에서는<span class="tf-q">?</span></h2>
+  <div class="tf" data-tf>
+    <ol class="tf-line"><li data-tfgo="1"><span class="tf-dot">🧭</span><div><b>내 직무 찾기</b><small>1차시</small></div></li><li data-tfgo="2"><span class="tf-dot">🏅</span><div><b>자격증 지도</b><small>2차시</small></div></li><li data-tfgo="3"><span class="tf-dot">🏢</span><div><b>회사·채용 공고</b><small>2차시</small></div></li><li data-tfgo="4"><span class="tf-dot">✍️</span><div><b>AI 인터뷰 자기소개서</b><small>3차시</small></div></li><li data-tfgo="5"><span class="tf-dot">🎤</span><div><b>면접 꼬리질문</b><small>3차시</small></div></li></ol>
+    <div class="tf-stage"><section class="tf-slide tf-quest on"><div class="tf-qcard"><span class="tf-qlab">QUEST</span><p class="tf-qwho">오늘 나는 <b>특성화고 2학년 취준생</b></p><h3 class="tf-qtitle">AI로 <span class="tf-grad">내 진짜 이야기</span>를 꺼내<br>취업 준비 시작하기</h3><p class="tf-qsub">클리어 보상 · 오늘 내 구글 계정에 남는 것</p><div class="tf-slots"><div class="tf-slot"><span>🧭</span><small>직무 후보 카드</small></div><div class="tf-slot"><span>🏅</span><small>자격증 지도</small></div><div class="tf-slot"><span>🏢</span><small>채용 공고 비교표</small></div><div class="tf-slot"><span>✍️</span><small>회사 맞춤 자기소개서</small></div><div class="tf-slot"><span>🎤</span><small>면접 답변 연습</small></div></div><p class="tf-qhint">다섯 단계로 해결해요 ▶</p></div></section><section class="tf-slide"><div class="tf-step"><div class="tf-shot"><span class="tf-badge">완성 예시</span><img src="img/card_example.jpg" alt="나의 직무 후보 카드 예시" loading="lazy"></div><div class="tf-desc"><span class="tf-sno">STEP 01 · 1차시</span><h3>🧭 내 직무 찾기</h3><p>‘뭘 하고 싶은지 모르겠어요’도 괜찮아요. AI가 질문하고 내가 답하면, <b>나에게 맞는 직무 후보 3개</b>가 카드로 나와요.</p><div class="tf-tags"><span>Gemini</span><span>Canvas</span></div><a class="tf-go" href="#jikmu">1차시 열기 →</a></div></div></section><section class="tf-slide"><div class="tf-step"><div class="tf-shot"><span class="tf-badge">완성 예시</span><img src="img/cert_site_example.jpg" alt="자격증 지도 웹사이트 예시" loading="lazy"></div><div class="tf-desc"><span class="tf-sno">STEP 02 · 2차시</span><h3>🏅 자격증 지도</h3><p>많이 따는 게 아니라 <b>내 직무에 맞는 것</b>만 골라, 졸업까지 단계별 지도를 만들어요. AI가 틀린 건 <b>큐넷에서 직접</b> 잡아내요.</p><div class="tf-tags"><span>Gemini 노트북</span><span>큐넷</span></div><a class="tf-go" href="#cert1">2차시 열기 →</a></div></div></section><section class="tf-slide"><div class="tf-step"><div class="tf-shot"><span class="tf-badge">완성 예시</span><img src="img/gemini_company_send.jpg" alt="노트북에서 회사 조사를 요청하는 화면" loading="lazy"></div><div class="tf-desc"><span class="tf-sno">STEP 03 · 2차시</span><h3>🏢 회사·채용 공고</h3><p>우리 지역에서 <b>나를 뽑는 회사와 공고</b>를 찾고, 공고를 AI와 함께 읽으며 <b>내 준비와 비교</b>해요.</p><div class="tf-tags"><span>고용24</span><span>팩트체크</span></div><a class="tf-go" href="#cert1">2차시 열기 →</a></div></div></section><section class="tf-slide"><div class="tf-step"><div class="tf-shot"><span class="tf-badge">완성 예시</span><img src="img/docs_filled_essay.jpg" alt="자기소개서 양식에 문항을 채운 모습" loading="lazy"></div><div class="tf-desc"><span class="tf-sno">STEP 04 · 3차시</span><h3>✍️ AI 인터뷰 자기소개서</h3><p>AI가 대신 쓰지 않아요. <b>AI가 나를 인터뷰</b>해서 내 진짜 경험과 숫자를 꺼내고, <b>회사 양식</b>에 담아요.</p><div class="tf-tags"><span>Gemini</span><span>구글 문서</span></div><a class="tf-go" href="#essay2">3차시 열기 →</a></div></div></section><section class="tf-slide"><div class="tf-step"><div class="tf-shot"><span class="tf-badge">완성 예시</span><img src="img/interview_not_test.jpg" alt="면접은 정답을 맞히는 시험이 아닙니다" loading="lazy"></div><div class="tf-desc"><span class="tf-sno">STEP 05 · 3차시</span><h3>🎤 면접 꼬리질문</h3><p>내가 쓴 문장으로 <b>AI 면접관</b>이 꼬리질문을 해요. 마이크로 <b>소리 내어</b> 답해 봐요.</p><div class="tf-tags"><span>마이크</span><span>말하기</span></div><a class="tf-go" href="#essay2">3차시 열기 →</a></div></div></section><section class="tf-slide tf-reward"><div class="tf-rcard"><h3>오늘 끝나면 <span class="tf-grad">이 다섯 개</span>가 내 구글 계정에 남아요</h3><p>지어낸 이야기가 아니라, <b>내 진짜 정보와 경험</b>으로 만든 것들이에요.</p><div class="tf-rgrid"><div class="tf-ritem"><div class="tf-rimg"><img src="img/card_example.jpg" alt="" loading="lazy"></div><b>🧭 직무 후보 카드</b></div><div class="tf-ritem"><div class="tf-rimg"><img src="img/cert_site_example.jpg" alt="" loading="lazy"></div><b>🏅 자격증 지도</b></div><div class="tf-ritem"><div class="tf-rimg"><img src="img/gemini_company_send.jpg" alt="" loading="lazy"></div><b>🏢 채용 공고 비교표</b></div><div class="tf-ritem"><div class="tf-rimg"><img src="img/docs_filled_essay.jpg" alt="" loading="lazy"></div><b>✍️ 회사 맞춤 자기소개서</b></div><div class="tf-ritem"><div class="tf-rimg"><img src="img/interview_not_test.jpg" alt="" loading="lazy"></div><b>🎤 면접 답변 연습</b></div></div><a class="tf-start" href="#jikmu">🚀 1차시 시작하기</a></div></section></div>
+    <div class="tf-nav"><button type="button" class="tf-btn" data-tfnav="-1" aria-label="이전">◀</button><span class="tf-count"></span><button type="button" class="tf-btn tf-next" data-tfnav="1">다음 ▶</button></div>
   </div>
 </div></section>
 
@@ -3899,12 +3942,11 @@ window.TALK = [
   next: "Gemini가 '안녕하세요'라고 답했으면 채팅에 '🤖'! 다 됐으면 오늘 뭘 할지 한눈에 볼게요." },
 
 { sec: "1차시", deck: "들어가며", kind: "talk", title: "오늘의 흐름 (홈 화면)",
-  say: "오늘은 세 단계예요.\n**1차시** 나에게 맞는 **직무** 찾기\n**2차시** 그 직무에 필요한 **자격증**과 **채용 공고** 찾기\n**3차시** 내 경험으로 **자기소개서** 쓰고 면접 질문까지\n오늘의 포인트는 **AI가 대신 써 주는 게 아니라는 거예요.** 지어낸 이야기가 아니라 **내 진짜 정보와 경험**을 AI로 잘 꺼내고 정리해서 자기소개서를 쓰는 방법을 배워요.\n그리고 오늘 나눈 대화는 **'나만의 취업 준비 노트북'**에 차곡차곡 모아 둘 거예요.",
-  q: "시작 전에 질문 하나. 지금 '내 꿈이 확실하다!' 하는 사람? 채팅에 **확실하면 ⭕, 아직 잘 모르겠으면 ❌** 로 답해 주세요.",
-  next: "생각보다 ❌가 많죠? 1차시 탭을 눌러 주세요. 시작할게요." },
-
+  say: "홈 화면의 **'오늘 연수에서는?'**을 같이 볼게요. (▶ 다음으로 한 장씩 넘기기)\n**QUEST:** 오늘 나는 특성화고 2학년 취준생! AI로 **내 진짜 이야기**를 꺼내 취업 준비 시작하기.\n**STEP 1** 내 직무 찾기 → **STEP 2** 자격증 지도 → **STEP 3** 회사·채용 공고 → **STEP 4** AI 인터뷰 자기소개서 → **STEP 5** 면접 꼬리질문\n마지막 장: 오늘 끝나면 **이 다섯 개가 내 구글 계정에 남아요.**\n오늘의 포인트는 **AI가 대신 써 주는 게 아니라는 거예요.** 지어낸 이야기가 아니라 **내 진짜 정보와 경험**을 AI로 잘 꺼내고 정리하는 방법을 배워요.",
+  q: "본격적인 연수에 들어가기 앞서서 여러분께 질문을 좀 해 볼게요. **내 꿈이 지금 확실하다** 하는 친구는 **1번**, **아니다** 하는 친구는 **2번**, 채팅창에 보내 주세요.",
+  next: "생각보다 2번이 많죠? 1차시 탭을 눌러 주세요. 시작할게요." },
 { sec: "1차시", deck: "▶ 시작 전에 · 꿈 대신 점을 잇다", no: "1/9", img: "img/ppt2_1.jpg", title: "뭘 하고 싶은지 모르겠어요",
-  q: "방금 '내 꿈이 확실하다'에 ❌(아직 잘 모르겠다)를 누른 사람 많죠? 괜찮아요. 오히려 정상이에요.",
+  q: "방금 **2번**(아직 잘 모르겠다) 보낸 친구들 많죠? 괜찮아요. 오히려 정상이에요.",
   say: "오늘 네 사람을 만날 거예요. 이 사람들도 **여러분 나이 때 자기 길을 전혀 몰랐어요.** 그런데 지금은 세계에서 제일 유명한 사람들이 됐죠.",
   next: "첫 번째 사람 퀴즈! 여러분 주머니에 있을 수도 있는 물건, **아이폰을 만든 사람**은 누굴까요? 아는 사람 채팅!" },
 
@@ -4439,7 +4481,7 @@ window.TALK_WHERE_TITLE = {
   "Zoom 약속 3가지": "홈 탭",
   "웹교안 주소 열기": "홈 탭 → 가운데 '📌 오늘 수업 주소' 상자 (맨 위 왼쪽 🔗에도 있어요)",
   "실습 계정 로그인 · Gemini 열기": "Gemini 창 (gemini.google.com) · 웹교안은 잠시 옆으로",
-  "오늘의 흐름 (홈 화면)": "홈 탭 → 아래 흐름 카드",
+  "오늘의 흐름 (홈 화면)": "홈 탭 → '오늘 연수에서는?' 흐름 화면 (QUEST → STEP 1~5 → 오늘 남는 것)",
   "2차시 시작 · 1차시 되짚기": "2차시 탭 맨 위 (슬라이드 넘기기 전)",
   "노트북 안에서 시작해요": "2차시 탭 → 1단계 펼치기 → 맨 위 '📒 노트북 안에서 시작해요' 안내 + Gemini 노트북 화면",
   "작업대: AI로 자격증 지도 만들기": "2차시 탭 → 1단계 → 슬라이드 아래 고르기 칸 + 프롬프트 → 🔍 확인 사이트",
@@ -4536,6 +4578,28 @@ window.TALK_WHERE_TITLE = {
   window.addEventListener("hashchange", mode); mode();
   render();
 })();
+
+/* 🗺 오늘의 흐름 (홈) */
+document.querySelectorAll("[data-tf]").forEach((f) => {
+  const sl = [...f.querySelectorAll(".tf-slide")], li = [...f.querySelectorAll(".tf-line li")], cnt = f.querySelector(".tf-count");
+  const nav = f.querySelectorAll("[data-tfnav]");
+  let i = 0;
+  const go = (n) => {
+    i = Math.max(0, Math.min(sl.length - 1, n));
+    sl.forEach((s, k) => s.classList.toggle("on", k === i));
+    li.forEach((l, k) => { l.classList.toggle("on", k + 1 === i); l.classList.toggle("done", k + 1 < i || i === sl.length - 1); });
+    f.classList.toggle("tf-edge", i === 0 || i === sl.length - 1);
+    cnt.textContent = i === 0 ? "QUEST" : i === sl.length - 1 ? "🎁 오늘 남는 것" : `STEP ${i} / ${li.length}`;
+    nav[0].disabled = i === 0; nav[1].disabled = i === sl.length - 1;
+  };
+  f.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-tfnav]"); if (b) go(i + +b.dataset.tfnav);
+    const l = e.target.closest("[data-tfgo]"); if (l) go(+l.dataset.tfgo);
+  });
+  f.tabIndex = 0;
+  f.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") go(i + 1); if (e.key === "ArrowLeft") go(i - 1); });
+  go(0);
+});
 
 {
 const VIEWS = ["home", "jikmu", "cert", "essay", "essay2", "prompt", "gift", "talk"];
