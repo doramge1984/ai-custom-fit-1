@@ -868,6 +868,14 @@ button.q.qone{border:0;font:inherit;font-weight:900;cursor:default;padding:0}
 body.teacher button.q.qone{cursor:pointer;box-shadow:0 0 0 3px rgba(185,226,106,.6)}
 .ws-qa.show .ans{display:inline}.ws-qa.show .q{display:none}
 .ws-quiz.allshown p.ws-take.ans{display:block}
+
+/* 선생님 테스트 패널: 토글 */
+body.teacher details.tpdet{display:block}
+details.tpdet>summary{cursor:pointer;font-weight:800;color:var(--purple);list-style:none}
+details.tpdet>summary::-webkit-details-marker{display:none}
+details.tpdet>summary::before{content:"▶ ";font-size:.8em}
+details.tpdet[open]>summary::before{content:"▼ "}
+details.tpdet .tpin{display:grid;gap:10px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -1142,13 +1150,12 @@ body.teacher button.q.qone{cursor:pointer;box-shadow:0 0 0 3px rgba(185,226,106,
       </div>
       <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
     </div>
-    <div class="teacher-only tpanel">
-      <h4>🧪 선생님 테스트: 가상 학생 고르기 <span class="note">선생님 모드에서만 보여요. 사전 설문(46명) 응답 경향으로 만든 가상 학생이에요</span></h4>
+    <details class="teacher-only tpanel tpdet"><summary>🧪 선생님 테스트: 가상 학생 고르기 <span class="note">(눌러서 열기)</span></summary><div class="tpin"><p class="note" style="margin:0">선생님 모드에서만 보여요. 사전 설문(46명) 응답 경향으로 만든 가상 학생이에요</p>
       <p><button class="chip" type="button" id="tReset">🧹 테스트 값 모두 지우기 (새로 시작)</button></p>
       <p class="note">세 가지 경우를 모두 해 보려면: <b>① 아직 모름</b>(질문 5개 → 후보 3개 ⭐) · <b>② 가고 싶은 곳</b>(직무 5개 표 → 질문 3개 → 후보 3개 ⭐) · <b>③ 하고 싶은 직무</b>(1개: 질문 없이 분석 + 비슷한 직무 2개 / 여러 개: 비교표 → 질문 2개 → 순위 ⭐). 아래 버튼 위 꼬리표로 경우를 확인해요. 결과 표에 <b>후보 3개</b>가 나오고 그중 하나에 <b>⭐</b>가 붙는지 봐요.</p>
       <div class="cogrid small" id="tPersonas"></div>
       <div id="tAnswers"></div>
-    </div>
+    </div></details>
     <div class="bench">
       <div class="left">
         <div class="pick"><h4><span class="pn">①</span> 내 학교·학과</h4>
@@ -1434,12 +1441,11 @@ body.teacher button.q.qone{cursor:pointer;box-shadow:0 0 0 3px rgba(185,226,106,
 <article class="stepcard" id="c2">
   <div class="head" role="button" tabindex="0"><span class="num">1</span><h3>작업대: AI로 내 직무의 자격증 지도 만들기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
-    <div class="teacher-only tpanel">
-      <h4>🧪 선생님 테스트: PART 2 가상 학생 고르기 <span class="note">선생님 모드에서만 보여요. PART 1 가상 학생과 같은 학생들이에요. 누르면 PART 1에서 고른 직무(→ 뒤)와 PART 2 값으로 1~3단계 작업대가 한 번에 채워져요</span></h4>
+    <details class="teacher-only tpanel tpdet"><summary>🧪 선생님 테스트: PART 2 가상 학생 고르기 <span class="note">(눌러서 열기)</span></summary><div class="tpin"><p class="note" style="margin:0">선생님 모드에서만 보여요. PART 1 가상 학생과 같은 학생들이에요. 누르면 PART 1에서 고른 직무(→ 뒤)와 PART 2 값으로 1~3단계 작업대가 한 번에 채워져요</p>
       <p><button class="chip" type="button" id="t2Reset">🧹 테스트 값 모두 지우기 (새로 시작)</button></p>
       <div class="cogrid small" id="t2Personas"></div>
       <div id="t2Guide"></div>
-    </div>
+    </div></details>
     <div class="notebook nbtip nb-only">📒 <b>노트북 안에서 시작해요.</b> Gemini 왼쪽 <b>노트북</b>에서 PART 1에 만든 노트북(예: '내 취업 노트북')을 열어요. 소스에 <b>PART 1 직무 상담 대화</b>가 들어 있는지 확인하고, 그 노트북 안에서 <b>새 대화</b>로 1~3단계를 해요. 따로 저장하지 않아도 대화가 노트북에 남아요.
       <img class="shot" src="img/nb_chat_start.jpg" alt="Gemini 왼쪽 노트북 목록에서 백철수_취업노트북을 열고, 노트북 안 입력창에 1단계 프롬프트를 붙여 넣어 보내는 화면" loading="lazy"></div>
     <div class="notebook nbtip docs-only">📒 <b>이번 시간에도 중요한 답은 노트북에 모아요.</b> 1단계 자격증 지도, 2단계 채용 정보, 3단계 공고 비교 답을 각각 <b>⋯ → Docs로 내보내기</b> 한 뒤, '닉네임 · 취업 준비' 노트북에서 <b>소스 추가</b>로 넣어요. 문서 제목은 '닉네임 · PART 2 자격증 지도'처럼 무엇인지 알 수 있게 바꿔요.</div>
@@ -1781,12 +1787,11 @@ body.teacher button.q.qone{cursor:pointer;box-shadow:0 0 0 3px rgba(185,226,106,
 <article class="stepcard" id="e2">
   <div class="head" role="button" tabindex="0"><span class="num">2</span><h3>작업대: AI 기자에게 경험 인터뷰 받기</h3><span class="badge must">꼭 해요</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
-    <div class="teacher-only tpanel">
-      <h4>🧪 선생님 테스트: PART 3 가상 학생 고르기 <span class="note">선생님 모드에서만 보여요. 1·PART 2와 같은 학생(번호도 같아요)이에요. 누르면 학교·학과, 경험, 경험 한 줄, 직무가 한 번에 채워져요</span></h4>
+    <details class="teacher-only tpanel tpdet"><summary>🧪 선생님 테스트: PART 3 가상 학생 고르기 <span class="note">(눌러서 열기)</span></summary><div class="tpin"><p class="note" style="margin:0">선생님 모드에서만 보여요. 1·PART 2와 같은 학생(번호도 같아요)이에요. 누르면 학교·학과, 경험, 경험 한 줄, 직무가 한 번에 채워져요</p>
       <p><button class="chip" type="button" id="t3Reset">🧹 테스트 값 모두 지우기 (새로 시작)</button></p>
       <div class="cogrid small" id="t3Personas"></div>
       <div id="t3Guide"></div>
-    </div>
+    </div></details>
     <div class="notebook nbtip">📒 <b>PART 1에 만든 노트북(예: 백철수_취업노트북)을 열고, 그 안에서 새 대화를 시작해요.</b> 노트북에 1·PART 2 대화가 들어 있어서 AI가 내 직무 상담, 자격증, 지원할 공고를 알고 나에게 맞춘 질문을 해 줘요. 시작하기 전에 <b>"이 노트북에 있는 1·PART 2 대화를 요약해 줘"</b>라고 먼저 물어 확인해요.</div>
     <div class="bench">
       <div class="left">
@@ -2228,10 +2233,9 @@ body.teacher button.q.qone{cursor:pointer;box-shadow:0 0 0 3px rgba(185,226,106,
 <article class="stepcard" id="f3">
   <div class="head" role="button" tabindex="0"><span class="num">3</span><h3>작업대: 회사 고르고 AI로 알아보기</h3><span class="badge must">8분</span><button class="donebtn" type="button">완료</button><span class="chev">▼</span></div>
   <div class="m-body">
-    <div class="teacher-only tpanel">
-      <h4>🧪 선생님 테스트: 가상 학생 고르기 <span class="note">1·PART 2와 같은 번호예요. 누르면 학과와 1·PART 2 값이 채워지고, 아래 학교 탭이 그 학교로 바뀌어요</span></h4>
+    <details class="teacher-only tpanel tpdet"><summary>🧪 선생님 테스트: 가상 학생 고르기 <span class="note">(눌러서 열기)</span></summary><div class="tpin"><p class="note" style="margin:0">1·PART 2와 같은 번호예요. 누르면 학과와 1·PART 2 값이 채워지고, 아래 학교 탭이 그 학교로 바뀌어요</p>
       <div class="cogrid small" id="t4Personas"></div>
-    </div>
+    </div></details>
     <div class="fhow wslides">
       <div class="ws-top"><span>🗺 3단계, 이렇게 해요</span><span class="ws-count">1분 안내</span></div>
       <div class="fhow-stage">
