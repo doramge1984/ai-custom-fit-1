@@ -1564,7 +1564,7 @@ body.teacher span.teacher-only.skiptag{display:inline-block}
       <div class="left">
         <div class="pick"><h4><span class="pn">①</span> 내 직무 <span class="note">1단계에서 적은 직무가 들어가요. 아래에서 직접 바꿀 수도 있어요</span></h4>
           <div class="cur-co" id="cfJob"></div>
-          <details style="margin-top:.5rem"><summary class="note" style="cursor:pointer">✏️ 직무를 직접 쓰거나 바꾸고 싶으면</summary><div class="inputs" style="margin-top:.5rem"><label class="field">관심 직무<input id="cfJobIn" placeholder="예: 객실관리, 제빵, 품질관리"></label><label class="field">일하고 싶은 곳<input id="cfBizIn" placeholder="예: 호텔, 식품 공장"></label></div></details>
+          <details style="margin-top:.5rem"><summary class="note" style="cursor:pointer">✏️ 직무를 직접 쓰거나 바꾸고 싶으면</summary><div class="inputs" style="margin-top:.5rem"><label class="field">관심 직무<input id="cfJobIn" placeholder="예: 객실관리, 제빵, 품질관리"></label><label class="field">일하고 싶은 곳<input id="cfBizIn" placeholder="예: 호텔, 식품 공장"></label></div><p class="note" style="margin:.4rem 0 .3rem">💡 일하고 싶은 곳 예시 (누르면 들어가요)</p><div class="tabs"><button class="tab" type="button" data-cfbiz="호텔·리조트">호텔·리조트</button><button class="tab" type="button" data-cfbiz="여행사">여행사</button><button class="tab" type="button" data-cfbiz="항공사(지상직)">항공사(지상직)</button><button class="tab" type="button" data-cfbiz="카페·외식 프랜차이즈">카페·외식 프랜차이즈</button><button class="tab" type="button" data-cfbiz="제과·베이커리">제과·베이커리</button><button class="tab" type="button" data-cfbiz="식품 대기업 생산 공장">식품 대기업 생산 공장</button><button class="tab" type="button" data-cfbiz="건강기능식품 회사">건강기능식품 회사</button><button class="tab" type="button" data-cfbiz="화장품 회사">화장품 회사</button><button class="tab" type="button" data-cfbiz="공기업·공공기관">공기업·공공기관</button><button class="tab" type="button" data-cfbiz="우리 지역 중소기업">우리 지역 중소기업</button></div></details>
         </div>
         <div class="pick"><h4><span class="pn">②</span> 일하고 싶은 지역</h4>
           <div class="inputs"><label class="field">지역<input id="cRegion" placeholder="예: 경북 경주, 경기 수원, 상관없음"></label></div>
@@ -3193,6 +3193,7 @@ document.addEventListener("click", (e) => {
 });
 JA.rerender();
 /* 2단계: 직무 직접 쓰기 → 1단계 칸과 같이 바뀜 */
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-cfbiz]"); if (!b) return; const y = $("cBiz"); if (!y) return; y.value = b.dataset.cfbiz; y.dispatchEvent(new Event("input", { bubbles: true })); });
 document.addEventListener("input", (e) => { const m = { cfJobIn: "cJob", cfBizIn: "cBiz" }[e.target.id]; if (!m || !$(m)) return; $(m).value = e.target.value; $(m).dispatchEvent(new Event("input", { bubbles: true })); });
 }
 
