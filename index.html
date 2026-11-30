@@ -779,11 +779,23 @@ body.talkmode .tk-nav{padding-right:70px}
 .tk-titem em{font-style:normal;font-size:.8rem;color:#5566d6;background:#EEF2FF;border-radius:999px;padding:1px 8px}
 .tk-titem.cur{border-color:#1F7A3A;background:#E8F7EC;box-shadow:inset 4px 0 0 #1F7A3A}
 @media (min-width:820px){.tk-tdeck{display:grid;grid-template-columns:repeat(2,1fr);column-gap:8px}.tk-tdn{grid-column:1/-1}}
+/* 단축 주소 */
+.shorturl{position:relative;border:2px solid #1F7A3A;background:#EEF7E6;color:#0B3D2E;border-radius:999px;padding:5px 14px;font-size:1rem;font-weight:700;cursor:pointer;white-space:nowrap;margin-left:12px}
+.shorturl b{font-weight:900;letter-spacing:.02em}
+.su-ok{display:none;position:absolute;left:50%;top:110%;transform:translateX(-50%);background:#0B3D2E;color:#fff;font-size:.8rem;border-radius:8px;padding:3px 8px;white-space:nowrap;z-index:50}
+.shorturl.ok .su-ok{display:block}
+.homeurl{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;margin:.6rem auto 1.2rem;padding:12px 20px;border-radius:16px;background:#fff;border:3px dashed #1F7A3A;font-size:1.15rem;color:#0B3D2E}
+.homeurl b{font-size:1.6rem;font-weight:900;letter-spacing:.03em}
+.homeurl small{flex-basis:100%;text-align:center;color:#5a6178;font-size:.88rem}
+.hu-copy{margin-left:0;font-size:.95rem;padding:4px 14px}
+@media (max-width:760px){.topbar .shorturl{font-size:.85rem;padding:3px 10px;margin-left:6px}}
+@media (max-width:760px){.homeurl{font-size:1rem;padding:10px 12px}.homeurl b{font-size:1.25rem}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#home"><span class="dot"></span>딜로이트·JA AI Custom-Fit · 1회차</a>
+  <button type="button" class="shorturl" data-short="joo.is/20261212" title="눌러서 주소 복사">🔗 <b>joo.is/20261212</b><span class="su-ok">복사됨!</span></button>
   <nav class="gtabs">
     <a class="gtab" data-go="home" href="#home">🏠 홈<span class="sub">오늘의 흐름</span></a>
     <a class="gtab" data-go="jikmu" href="#jikmu">1차시<span class="sub">직무 찾기</span></a>
@@ -799,6 +811,7 @@ body.talkmode .tk-nav{padding-right:70px}
   <span class="stamp">🎓 DELOITTE · JA KOREA · AI CUSTOM-FIT · 1회차</span>
   <h1>AI로 찾고, 확인하고, 쓰는<br><span class="hl">나의 취업 준비</span></h1>
   <p class="sub">AI가 나에게 묻고, 나는 답하고, 공식 사이트에서 확인해요. 직무 찾기부터 회사 맞춤 자기소개서까지, 버튼만 고르면 프롬프트가 완성돼요.</p>
+  <div class="homeurl">📌 오늘 수업 주소 <b>joo.is/20261212</b><button type="button" class="shorturl hu-copy" data-short="joo.is/20261212">복사<span class="su-ok">복사됨!</span></button><small>주소를 잊으면 친구에게 물어보거나, 맨 위 🔗를 눌러 복사해요</small></div>
   <div class="pills"><span class="pill">대상 · <b>특성화고 2학년</b></span><span class="pill">방식 · <b>Zoom 실시간 3차시</b></span><span class="pill">도구 · <b>ChatGPT 또는 Gemini</b></span></div>
 </div></section>
 
@@ -3868,7 +3881,7 @@ window.TALK = [
   next: "그럼 오늘 쓸 웹교안부터 열어 볼게요. 주소 받아 적을 준비!" },
 
 { sec: "1차시", deck: "들어가며", kind: "talk", title: "웹교안 주소 열기",
-  say: "인터넷 주소창에 **joo.is/20261212** 를 쳐 주세요. 채팅에도 올려 줄게요.\n열리면 맨 위에 **홈 · 1차시 · 2차시 · 3차시 · 프롬프트 · 선물** 탭이 보여요. 오늘은 이 순서대로 가요.",
+  say: "인터넷 주소창에 **joo.is/20261212** 를 쳐 주세요. 채팅에도 올려 줄게요.\n열리면 맨 위에 **홈 · 1차시 · 2차시 · 3차시 · 프롬프트 · 선물** 탭이 보여요. 오늘은 이 순서대로 가요.\n이 주소는 웹교안 **맨 위 왼쪽 🔗**과 **홈 화면**에도 항상 떠 있어요. 잊어버리면 옆 친구한테 물어보거나 거기서 복사하면 돼요.",
   do: ["주소창에 joo.is/20261212 입력", "홈 화면이 보이면 채팅에 '⭕'"],
   tip: ["주소를 채팅에 꼭 같이 올리기 (숫자 1212 헷갈림 주의)", "선생님 모드 비밀번호는 화면 공유 중에 입력하지 않기"],
   next: "다 열렸으면, 이제 AI를 쓸 계정으로 로그인해 볼게요." },
@@ -4175,6 +4188,14 @@ document.querySelectorAll("[data-wslides]").forEach((d) => {
 });
 show();
 }
+
+/* 단축 주소 복사 */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-short]"); if (!b) return;
+  const t = "https://" + b.dataset.short;
+  const done = () => { b.classList.add("ok"); setTimeout(() => b.classList.remove("ok"), 1400); };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, done); else done();
+});
 
 </script>
 </body>
