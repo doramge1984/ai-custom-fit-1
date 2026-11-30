@@ -1554,8 +1554,9 @@ details.tpdet .tpin{display:grid;gap:10px;margin-top:12px}
       <p style="margin:.5rem 0 0"><a class="linkbtn" href="https://share.gemini.google/h1sqO0555C4j" target="_blank" rel="noopener">💬 예시 대화 보기 ↗</a></p></div>
     <div class="bench">
       <div class="left">
-        <div class="pick"><h4><span class="pn">①</span> 내 직무 <span class="note">1단계에서 적은 직무가 들어가요</span></h4>
+        <div class="pick"><h4><span class="pn">①</span> 내 직무 <span class="note">1단계에서 적은 직무가 들어가요. 아래에서 직접 바꿀 수도 있어요</span></h4>
           <div class="cur-co" id="cfJob"></div>
+          <details style="margin-top:.5rem"><summary class="note" style="cursor:pointer">✏️ 직무를 직접 쓰거나 바꾸고 싶으면</summary><div class="inputs" style="margin-top:.5rem"><label class="field">관심 직무<input id="cfJobIn" placeholder="예: 객실관리, 제빵, 품질관리"></label><label class="field">일하고 싶은 곳<input id="cfBizIn" placeholder="예: 호텔, 식품 공장"></label></div></details>
         </div>
         <div class="pick"><h4><span class="pn">②</span> 일하고 싶은 지역</h4>
           <div class="inputs"><label class="field">지역<input id="cRegion" placeholder="예: 경북 경주, 경기 수원, 상관없음"></label></div>
@@ -3160,6 +3161,7 @@ function renderCertPrompts() {
   if (!$("cJob").value) $("cJob").placeholder = JA.pickJob() ? JA.pickJob() + " (PART 1에서 불러옴)" : "PART 1 직무 카드에서 불러와요";
   $("cBox").innerHTML = "🪪 직무: <b>" + esc(job() || "아직 없음") + "</b> · 계획: <b>" + esc(st.plan) + "</b> · 자격증: <b>" + esc(haveLine() || "아직 없음") + "</b>";
   [["pc2", PC2], ["pcFollow", PFOLLOW], ["pcF", PCF], ["pc4", PC4], ["pc5", PC5]].forEach(([id, fn]) => JA.setPrompt(id, fn()));
+  [["cfJobIn", "cJob"], ["cfBizIn", "cBiz"]].forEach(([a, b]) => { const x = $(a), y = $(b); if (x && y && document.activeElement !== x) { x.value = y.value; x.placeholder = y.value ? "" : (b === "cJob" ? (JA.pickJob() || "예: 객실관리, 제빵, 품질관리") : "예: 호텔, 식품 공장"); } });
   $("cfJob").innerHTML = "🪪 <b>" + esc(job() || "1단계에서 관심 직무를 먼저 적어요") + "</b>" + (biz() ? " · " + esc(biz()) : "");
   $("pc4Title").firstChild.textContent = st.adMode === "major" ? "희망 학과 알아보기" : "채용 공고 읽기";
 }
@@ -3179,6 +3181,8 @@ document.addEventListener("click", (e) => {
   else if (b.id === "cExample") { const x = EX[sid()]; $("cJob").value = x.job; $("cBiz").value = x.biz; JA.refresh(); }
 });
 JA.rerender();
+/* 2단계: 직무 직접 쓰기 → 1단계 칸과 같이 바뀜 */
+document.addEventListener("input", (e) => { const m = { cfJobIn: "cJob", cfBizIn: "cBiz" }[e.target.id]; if (!m || !$(m)) return; $(m).value = e.target.value; $(m).dispatchEvent(new Event("input", { bubbles: true })); });
 }
 
 {
