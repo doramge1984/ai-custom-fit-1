@@ -768,6 +768,17 @@ body.talkmode .tk-wrap{padding-top:.6rem!important}
 .tk-btn.tk-next{flex:1.6;background:#0B3D2E;color:#fff}
 @media (min-width:820px){.tk-main{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:start}.tk-thumb{position:sticky;top:130px}}
 body.talkmode .tk-nav{padding-right:70px}
+.tk-tocbtn{margin-left:auto;background:#fff!important;color:#0B3D2E!important;border-color:#fff!important}.tk-tocbtn.on{background:#B9E26A!important;border-color:#B9E26A!important}
+.tk-decks{display:flex;gap:6px;overflow-x:auto;margin-top:8px;scrollbar-width:none}.tk-decks::-webkit-scrollbar{display:none}
+.tk-decks button{flex:none;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:7px 12px;font-size:.88rem;font-weight:700;cursor:pointer;max-width:72vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-decks button.on{background:#fff;color:#0B3D2E}
+.tk-toc{background:#fff;border-radius:18px;box-shadow:0 8px 26px rgba(11,61,46,.10);padding:10px 14px 18px}
+.tk-tsec h4{margin:14px 0 6px;color:#0B3D2E;font-size:1.2rem;border-bottom:2px solid #B9E26A;padding-bottom:4px}
+.tk-tdeck{margin:10px 0 4px}.tk-tdn{font-weight:800;color:#5a6178;font-size:.9rem;margin:6px 0}
+.tk-titem{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:1px solid #e3ece0;background:#F8FAF7;border-radius:12px;padding:11px 12px;margin:5px 0;font-size:1.02rem;font-weight:700;color:#1d2433;cursor:pointer}
+.tk-titem em{font-style:normal;font-size:.8rem;color:#5566d6;background:#EEF2FF;border-radius:999px;padding:1px 8px}
+.tk-titem.cur{border-color:#1F7A3A;background:#E8F7EC;box-shadow:inset 4px 0 0 #1F7A3A}
+@media (min-width:820px){.tk-tdeck{display:grid;grid-template-columns:repeat(2,1fr);column-gap:8px}.tk-tdn{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -3880,7 +3891,7 @@ window.TALK = [
 
 { sec: "1차시", deck: "▶ 시작 전에 · 꿈 대신 점을 잇다", no: "2/9", img: "img/ppt2_2.jpg", title: "스티브 잡스: 점은 나중에 이어져요",
   a: "정답, **스티브 잡스**예요!",
-  say: "잡스는 대학에 들어가서 **6개월 만에 그만뒀어요.** 그러고는 학교에 몰래 남아서 학점도 안 나오는 **글씨 쓰기(캘리그래피) 수업**을 들었어요. 그냥 예뻐서요.\n그런데 10년 뒤, 매킨토시 컴퓨터를 만들 때 그 수업이 떠올라서 **컴퓨터에 예쁜 글꼴**을 처음으로 넣었어요. 지금 우리가 쓰는 글꼴 고르기, 그 시작이 여기예요.\n잡스가 한 말: \"**앞을 보면서 점을 이을 수는 없다. 뒤돌아볼 때만 이을 수 있다.**\"",
+  say: "잡스는 대학에 들어가서 **6개월 만에 그만뒀어요.** 그러고는 학교에 몰래 남아서 학점도 안 나오는 **글씨 쓰기(캘리그래피) 수업**을 들었어요. 그냥 예뻐서요.\n그런데 10년 뒤, 매킨토시 컴퓨터를 만들 때 그 수업이 떠올라서 **컴퓨터에 예쁜 글꼴**을 처음으로 넣었어요. 지금 우리가 쓰는 글꼴 고르기, 그 시작이 여기예요.\n잡스가 한 말: \"**앞을 보면서 점을 이을 수는 없다. 뒤돌아볼 때만 이을 수 있다.**\"\n쉽게 말하면, **지금 하는 일이 어디에 쓰일지는 지금은 몰라요. 시간이 지나서 돌아보면 그제야 '아, 그게 이렇게 이어졌구나' 하고 보여요.** 그러니까 쓸모를 미리 다 알 때까지 기다리지 말고, 일단 끌리는 걸 해 보면서 점을 찍으라는 뜻이에요.",
   next: "여러분이 지금 배우는 조리 실습, 관광 영어, 한방 수업… '이거 어디 쓰지?' 싶은 거 있죠? 그것도 나중에 이어질 점이에요.\n자, 두 번째 사람. **흑백요리사** 본 사람? 거기 심사위원 중에 미쉐린 3스타 셰프는 누구였죠?" },
 
 { sec: "1차시", deck: "▶ 시작 전에 · 꿈 대신 점을 잇다", no: "3/9", img: "img/ppt2_3.jpg", title: "안성재 셰프: 꿈이 바뀐 사람",
@@ -4009,13 +4020,23 @@ window.TALK = [
   const KIND = { slide: "🖼 슬라이드", act: "🛠 활동", talk: "👋 말하기" };
   root.innerHTML = `
     <div class="tk-bar">
-      <div class="tk-secs">${secs.map((s) => `<button type="button" data-tksec="${s.at}">${esc(s.name)}</button>`).join("")}</div>
+      <div class="tk-secs">${secs.map((s) => `<button type="button" data-tksec="${s.at}">${esc(s.name)}</button>`).join("")}<button type="button" class="tk-tocbtn" data-tktoc>📋 목차</button></div>
+      <div class="tk-decks"></div>
       <div class="tk-sub"><span class="tk-deck"></span><span class="tk-count"></span></div>
       <div class="tk-prog"><i></i></div>
     </div>
+    <div class="tk-toc" hidden></div>
     <div class="tk-card"></div>
     <div class="tk-nav"><button type="button" class="tk-btn" data-tk="-1">◀ 이전</button><button type="button" class="tk-btn tk-next" data-tk="1">다음 ▶</button></div>`;
   const card = root.querySelector(".tk-card");
+  const toc = root.querySelector(".tk-toc"), decksEl = root.querySelector(".tk-decks");
+  const secOf = (k) => { let r = secs[0]; secs.forEach((s) => { if (k >= s.at) r = s; }); return r; };
+  const decksIn = (sec) => { const out = []; D.forEach((c, k) => { if (c.sec === sec && !out.find((d) => d.name === c.deck)) out.push({ name: c.deck, at: k }); }); return out; };
+  toc.innerHTML = secs.map((s) => `<div class="tk-tsec"><h4>${esc(s.name)}</h4>` + decksIn(s.name).map((d) =>
+    `<div class="tk-tdeck"><div class="tk-tdn">${esc(d.name)}</div>` + D.map((c, k) => (c.sec === s.name && c.deck === d.name) ?
+      `<button type="button" class="tk-titem" data-tkgo="${k}"><span>${KIND[c.kind || "slide"].split(" ")[0]}</span>${c.no ? `<em>${esc(c.no)}</em>` : ""}${esc(c.title || "")}</button>` : "").join("") + `</div>`).join("") + `</div>`).join("");
+  const showToc = (on) => { toc.hidden = !on; card.hidden = on; root.querySelector("[data-tktoc]").classList.toggle("on", on);
+    if (on) { const cur = toc.querySelector(`[data-tkgo="${i}"]`); toc.querySelectorAll(".cur").forEach((x) => x.classList.remove("cur")); if (cur) { cur.classList.add("cur"); cur.scrollIntoView({ block: "center" }); } } };
   function block(cls, label, val) {
     if (!val) return "";
     const body = Array.isArray(val) ? "<ul>" + val.map((x) => `<li>${fmt(x)}</li>`).join("") + "</ul>" : `<p>${fmt(val)}</p>`;
@@ -4030,6 +4051,9 @@ window.TALK = [
       const at = +b.dataset.tksec, nx = secs.find((s) => s.at > at);
       b.classList.toggle("on", i >= at && (!nx || i < nx.at));
     });
+    const sec = secOf(i).name;
+    decksEl.innerHTML = decksIn(sec).map((d) => `<button type="button" data-tkgo="${d.at}" class="${c.deck === d.name ? "on" : ""}">${esc(d.name)}</button>`).join("");
+    const onD = decksEl.querySelector(".on"); if (onD) onD.scrollIntoView({ inline: "center", block: "nearest" });
     const thumb = c.img
       ? `<div class="tk-thumb"><img src="${c.img}" alt=""></div>`
       : c.title ? `<div class="tk-thumb tk-txt"><span>${esc(c.kind === "act" ? "🛠" : c.kind === "talk" ? "👋" : "🖼")}</span>${esc(c.title)}</div>` : "";
@@ -4047,10 +4071,12 @@ window.TALK = [
     card.scrollTop = 0; window.scrollTo(0, root.offsetTop - 8);
     try { localStorage.setItem(KEY, i); } catch (e) {}
   }
-  const go = (n) => { i = Math.max(0, Math.min(D.length - 1, n)); render(); };
+  const go = (n) => { i = Math.max(0, Math.min(D.length - 1, n)); showToc(false); render(); };
   root.addEventListener("click", (e) => {
     const b = e.target.closest("[data-tk]"); if (b) go(i + +b.dataset.tk);
     const s = e.target.closest("[data-tksec]"); if (s) go(+s.dataset.tksec);
+    const g = e.target.closest("[data-tkgo]"); if (g) go(+g.dataset.tkgo);
+    if (e.target.closest("[data-tktoc]")) showToc(toc.hidden);
   });
   let x0 = null, y0 = null;
   card.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
