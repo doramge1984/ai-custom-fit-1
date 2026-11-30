@@ -862,6 +862,12 @@ body:not(.teacher) .pp-ws .ws-imgslide a{pointer-events:none}
 .tf-full .tf-nav{margin-top:1.4vh}.tf-full .tf-btn{padding:1vh 2vw;font-size:clamp(.95rem,1.9vh,1.2rem)}
 .tf-fs{margin-left:8px}
 @media (max-width:860px){.tf-full .tf{grid-template-columns:1fr}.tf-full .tf-step{grid-template-columns:1fr}}
+
+/* 퀴즈: ?를 눌러 하나씩 정답 */
+button.q.qone{border:0;font:inherit;font-weight:900;cursor:default;padding:0}
+body.teacher button.q.qone{cursor:pointer;box-shadow:0 0 0 3px rgba(185,226,106,.6)}
+.ws-qa.show .ans{display:inline}.ws-qa.show .q{display:none}
+.ws-quiz.allshown p.ws-take.ans{display:block}
 </style>
 </head>
 <body>
@@ -1047,12 +1053,12 @@ body:not(.teacher) .pp-ws .ws-imgslide a{pointer-events:none}
           <h3 class="ws-title"><span class="ws-no">Q</span><span>이 사람의 <em>직무</em>는?</span></h3>
           <p class="note" style="margin:-12px 0 16px">하루 일과를 읽고 채팅창에 직무 이름을 적어 보세요</p>
           <div class="ws-three">
-            <div class="ws-card"><div class="ws-ic">🏨</div><p>① 손님이 머무는 방의<br>예약·배정·정비 상태를 챙겨요</p><div class="ws-qa"><span class="q">?</span><span class="ans">객실관리</span></div><div class="ws-school">일하는 곳 · 호텔</div></div>
-            <div class="ws-card"><div class="ws-ic">🏭</div><p>② 만든 식품이 기준에 맞는지<br>검사하고 기록해요</p><div class="ws-qa"><span class="q">?</span><span class="ans">식품품질관리</span></div><div class="ws-school">일하는 곳 · 식품 공장</div></div>
-            <div class="ws-card"><div class="ws-ic">🧴</div><p>③ 만든 화장품이<br>기준에 맞는지 검사해요</p><div class="ws-qa"><span class="q">?</span><span class="ans">화장품품질관리</span></div><div class="ws-school">일하는 곳 · 화장품 회사</div></div>
+            <div class="ws-card"><div class="ws-ic">🏨</div><p>① 손님이 머무는 방의<br>예약·배정·정비 상태를 챙겨요</p><div class="ws-qa"><button class="q qone" type="button" data-qone aria-label="정답 보기">?</button><span class="ans">객실관리</span></div><div class="ws-school">일하는 곳 · 호텔</div></div>
+            <div class="ws-card"><div class="ws-ic">🏭</div><p>② 만든 식품이 기준에 맞는지<br>검사하고 기록해요</p><div class="ws-qa"><button class="q qone" type="button" data-qone aria-label="정답 보기">?</button><span class="ans">식품품질관리</span></div><div class="ws-school">일하는 곳 · 식품 공장</div></div>
+            <div class="ws-card"><div class="ws-ic">🧴</div><p>③ 만든 화장품이<br>기준에 맞는지 검사해요</p><div class="ws-qa"><button class="q qone" type="button" data-qone aria-label="정답 보기">?</button><span class="ans">화장품품질관리</span></div><div class="ws-school">일하는 곳 · 화장품 회사</div></div>
           </div>
           <p class="ans ws-take">💡 ②와 ③은 둘 다 <b>품질관리</b>인데 일하는 곳이 달라요. <b>같은 직무, 다른 업종</b>이에요. 그래서 직업 = 업종 + 직무예요.</p>
-          <p class="teacher-only" style="margin:14px 0 0"><button class="chip" type="button" data-reveal="quiz1">👩‍🏫 정답 보기 (선생님)</button></p>
+          <p class="teacher-only" style="margin:14px 0 0"><span class="note">👩‍🏫 선생님: <b>?</b>를 누르면 하나씩 정답이 열려요.</span> <button class="chip" type="button" data-reveal="quiz1">👩‍🏫 정답 보기 (선생님)</button></p>
         </section>
       </div>
       <div class="ws-nav"><button type="button" class="ws-btn" data-wsnav="-1" aria-label="이전">◀</button><div class="ws-dots"></div><button type="button" class="ws-btn" data-wsnav="1" aria-label="다음">▶</button></div>
@@ -4032,7 +4038,7 @@ window.TALK = [
   q: "하루 일과를 읽고, 이 사람의 직무 이름을 채팅에 써 볼까요?",
   a: "① 객실관리 ② 식품품질관리 ③ 화장품품질관리",
   say: "②와 ③은 둘 다 **품질관리**예요. 그런데 일하는 곳이 식품 공장이냐, 화장품 회사냐가 달라요.\n**같은 직무라도 어느 업종에서 하느냐**에 따라 직업이 달라져요.",
-  tip: "정답은 슬라이드의 '👩‍🏫 정답 보기(선생님)'를 누르면 보여요.",
+  tip: "선생님 모드에서 카드의 **?**를 누르면 그 카드 정답만 하나씩 열려요. 셋 다 열면 💡 해설이 나와요. '👩‍🏫 정답 보기'는 한 번에 모두 열기/가리기예요.",
   next: "좋아요! 이제 우리 학과에는 어떤 직무가 있는지 직무 지도로 볼게요. 초록 줄의 2번을 눌러 주세요." },
 
 { sec: "PART 1", deck: "2단계 · 우리 학과 직무 지도", kind: "act", title: "우리 학과 직무 지도 살펴보기", img: "img/talk_j2_map.jpg",
@@ -4676,6 +4682,8 @@ try { if (sessionStorage.getItem("jaT")) setT(true); } catch (e) {}
 try { const q = new URLSearchParams(location.search).get("t") || (location.hash.match(/[?&]t=(\d+)/) || [])[1]; if (q === "1201") setT(true); } catch (e) {}
 document.addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
+  if (b.hasAttribute("data-qone")) { if (!document.body.classList.contains("teacher")) return; const qa = b.closest(".ws-qa"); qa.classList.add("show"); const sl = b.closest(".ws-quiz"); if (sl && sl.querySelectorAll(".ws-qa").length === sl.querySelectorAll(".ws-qa.show").length) sl.classList.add("allshown"); return; }
+  if (b.dataset.reveal) { const q0 = document.getElementById(b.dataset.reveal); if (q0 && q0.classList.contains("revealed")) { q0.querySelectorAll(".ws-qa.show").forEach(x => x.classList.remove("show")); q0.classList.remove("allshown"); } }
   if (b.dataset.reveal) { const q = document.getElementById(b.dataset.reveal); const on = q.classList.toggle("revealed"); b.textContent = on ? "🙈 정답 가리기" : "👩‍🏫 정답 보기 (선생님)"; }
   if (b.id === "tLock") {
     const on = document.body.classList.contains("teacher"), f = document.getElementById("tForm"), o = document.getElementById("tOn");
