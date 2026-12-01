@@ -934,13 +934,26 @@ details.insmore>summary::before{content:none!important}
 .caplist{margin:0 0 6px;padding-left:18px}.caplist li{margin:8px 0;line-height:1.6}
 .srcline{font-size:.8rem;color:#777;margin:.4rem 0 0}
 @media (max-width:760px){.capdev{grid-template-columns:1fr}}
+
+.padtop{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:7px 14px;border-radius:99px;background:linear-gradient(135deg,#E8505B,#F07A4A);color:#fff!important;font-weight:800;font-size:.92rem;text-decoration:none;white-space:nowrap;box-shadow:0 3px 10px rgba(232,80,91,.25)}
+.dlgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:12px 0}
+.dlcard{border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;background:#fff}
+.dlcard .dl-ic{font-size:34px}.dlcard h3{margin:4px 0 2px}.dlcard p{margin:0 0 8px;color:#6b6b6b;font-size:.9rem}
+.dl-qr{width:150px;height:150px;display:block;margin:6px auto 12px;border:1px solid var(--line);border-radius:10px}.dl-qr.sm{width:120px;height:120px;margin:6px 0}
+.dl-btn{justify-content:center;min-height:46px;padding:10px 18px;font-size:.98rem}
+.acc-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:8px 0 12px}
+.acc-frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}.acc-frame iframe{width:100%;height:560px;border:0;display:block}
+.setlist{line-height:1.9;padding-left:22px}
+@media (max-width:760px){.dlgrid{grid-template-columns:1fr}.acc-frame iframe{height:460px}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <a class="brand" href="#home"><span class="dot"></span>AI Custom-Fit</a>
   <button type="button" class="shorturl" data-short="joo.is/20261212" title="눌러서 주소 복사">🔗 <b>joo.is/20261212</b><span class="su-ok">복사됨!</span></button>
+  <a class="padtop" href="https://padlet.com/doramge1984/ai-custom-fit-s025nlt6jfoq2xr64v6t" target="_blank" rel="noopener" title="패들렛 새 탭으로 열기">📌 패들렛</a>
   <nav class="gtabs">
+    <a class="gtab" data-go="setup" href="#setup">🛠 사전 세팅<span class="sub">크롬 · 계정</span></a>
     <a class="gtab" data-go="home" href="#home">🏠 홈<span class="sub">오늘의 흐름</span></a>
     <a class="gtab" data-go="jikmu" href="#jikmu">PART 1<span class="sub">직무 찾기</span></a>
     <a class="gtab" data-go="cert1" href="#cert1">PART 2<span class="sub">자격증·취업정보</span></a>
@@ -950,6 +963,62 @@ details.insmore>summary::before{content:none!important}
     <a class="gtab teacher-only" data-go="talk" href="#talk">🎤 발표자</a>
   </nav>
 </header>
+<main class="view" data-view="setup" id="v-setup" hidden>
+<section class="hero center"><div class="wrap">
+  <span class="stamp">🛠 BEFORE CLASS · 사전 세팅</span>
+  <h1>수업 전에 <span class="hl">딱 4가지</span>만 해 둬요</h1>
+  <p class="sub">크롬 설치 → 내 계정 확인 → 크롬에 로그인 → 교안을 홈 화면에 추가. 다 되면 홈 탭으로 가요.</p>
+</div></section>
+
+<section class="block" id="setChrome"><div class="wrap">
+  <span class="eyebrow">STEP 1 · 크롬 설치</span>
+  <h2 class="sec">① 크롬(Chrome) 설치하기</h2>
+  <p class="lead">이미 크롬이 있으면 건너뛰어요. 태블릿은 <b>QR을 카메라로 찍거나</b> 버튼을 눌러요.</p>
+  <div class="dlgrid">
+    <div class="dlcard"><div class="dl-ic">💻</div><h3>PC · 노트북</h3><p>윈도우·맥 크롬 다운로드</p><img class="dl-qr" src="img/qr_pc.png" alt="PC · 노트북 QR 코드" loading="lazy"><a class="padbtn dl-btn" href="https://www.google.com/chrome/" target="_blank" rel="noopener">설치하러 가기 ↗</a></div>
+    <div class="dlcard"><div class="dl-ic">🤖</div><h3>안드로이드 태블릿</h3><p>갤럭시 탭 등 · Play 스토어</p><img class="dl-qr" src="img/qr_and.png" alt="안드로이드 태블릿 QR 코드" loading="lazy"><a class="padbtn dl-btn" href="https://play.google.com/store/apps/details?id=com.android.chrome" target="_blank" rel="noopener">설치하러 가기 ↗</a></div>
+    <div class="dlcard"><div class="dl-ic">🍎</div><h3>아이패드</h3><p>App Store</p><img class="dl-qr" src="img/qr_ios.png" alt="아이패드 QR 코드" loading="lazy"><a class="padbtn dl-btn" href="https://apps.apple.com/kr/app/google-chrome/id535886823" target="_blank" rel="noopener">설치하러 가기 ↗</a></div>
+  </div>
+  <p class="srcline">링크: Google 공식 크롬 페이지 · Google Play · App Store</p>
+</div></section>
+
+<section class="block" id="setAccount"><div class="wrap">
+  <span class="eyebrow">STEP 2 · 내 계정 확인</span>
+  <h2 class="sec">② 오늘 쓸 구글 계정 확인하기</h2>
+  <p class="lead">명단에서 <b>내 학교 · 내 이름</b>을 찾아 아이디와 비밀번호를 확인해요. <b>다른 칸은 건드리지 않아요.</b></p>
+  <div class="acc-row">
+    <a class="padbtn acc-btn" href="https://docs.google.com/spreadsheets/d/17CG9djC_TS0WcZ88-yxobDc53m7l9a80VUtwAw5A_Mk/edit?gid=100#gid=100" target="_blank" rel="noopener">📋 계정 명단 열기 ↗</a>
+    <img class="dl-qr sm" src="img/qr_sheet.png" alt="계정 명단 QR 코드" loading="lazy">
+  </div>
+  <div class="acc-frame"><iframe src="https://docs.google.com/spreadsheets/d/17CG9djC_TS0WcZ88-yxobDc53m7l9a80VUtwAw5A_Mk/htmlview?gid=100&amp;rm=minimal" title="구글 계정 배포 명단" loading="lazy"></iframe></div>
+  <p class="note">명단이 안 보이면 위 <b>계정 명단 열기</b> 버튼을 눌러요. 오늘 받은 계정은 <b>수업용</b>이에요. 비밀번호는 다른 사람에게 보내지 않아요.</p>
+</div></section>
+
+<section class="block" id="setLogin"><div class="wrap">
+  <span class="eyebrow">STEP 3 · 크롬에 로그인</span>
+  <h2 class="sec">③ 크롬에서 받은 계정으로 로그인하기</h2>
+  <ol class="setlist">
+    <li>크롬을 열고 오른쪽 위 <b>프로필 동그라미</b>(또는 ⋮ 메뉴)를 눌러요.</li>
+    <li><b>로그인</b> 또는 <b>다른 계정 추가</b>를 누르고, ②에서 확인한 <b>아이디 → 비밀번호</b>를 넣어요.</li>
+    <li>로그인되면 아래 버튼으로 <b>Gemini</b>가 열리는지 확인해요.</li>
+  </ol>
+  <div class="links"><a class="linkbtn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 열기 ↗</a><a class="linkbtn" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT 열기 ↗</a></div>
+  <p class="note">💡 태블릿에서 Gemini를 누르면 앱 설치 화면으로 넘어갈 수 있어요. 그럴 땐 크롬 주소창에 <b>gemini.google.com</b>을 직접 입력해요.</p>
+</div></section>
+
+<section class="block" id="setHome"><div class="wrap">
+  <span class="eyebrow">STEP 4 · 교안 바로가기</span>
+  <h2 class="sec">④ 이 교안을 홈 화면에 추가하기</h2>
+  <ul class="setlist">
+    <li><b>안드로이드 크롬:</b> 오른쪽 위 <b>⋮</b> → <b>홈 화면에 추가</b></li>
+    <li><b>아이패드 크롬:</b> 주소창 오른쪽 <b>공유(□↑)</b> → <b>홈 화면에 추가</b></li>
+    <li><b>PC:</b> <kbd>Ctrl</kbd> + <kbd>D</kbd>로 즐겨찾기</li>
+  </ul>
+  <p class="note">주소를 잊어도 괜찮아요. <b>joo.is/20261212</b> 또는 이 QR이면 다시 들어올 수 있어요.</p>
+  <img class="dl-qr sm" src="img/qr_site.png" alt="교안 주소 QR 코드" loading="lazy">
+  <p style="margin-top:1rem"><a class="nextbtn" href="#home">✅ 세팅 끝! 홈으로 가기 →</a></p>
+</div></section>
+</main>
 <main class="view" data-view="home" id="v-home">
 <section class="hero center"><div class="wrap">
   <span class="stamp">🎓 DELOITTE · JA KOREA · AI CUSTOM-FIT · 1회차</span>
@@ -4786,7 +4855,7 @@ document.querySelectorAll("[data-tf]").forEach((f) => {
 });
 
 {
-const VIEWS = ["home", "jikmu", "cert", "essay", "essay2", "prompt", "gift", "talk"];
+const VIEWS = ["setup", "home", "jikmu", "cert", "essay", "essay2", "prompt", "gift", "talk"];
 const show = () => {
   const h = location.hash.slice(1);
   let view = VIEWS.includes(h) ? h : null, target = null;
