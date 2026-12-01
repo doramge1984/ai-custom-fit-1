@@ -967,9 +967,35 @@ details.insmore>summary::before{content:none!important}
 .nochrome{position:sticky;top:0;z-index:70;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;padding:10px 16px;background:#FFF1C9;border-bottom:2px solid #EAA942;color:#5a3d00;font-weight:700;text-align:center}
 .nochrome a,.nochrome button{border:0;border-radius:99px;padding:8px 16px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none}
 .nochrome .nc-go{background:#1E8E3E;color:#fff}.nochrome .nc-inst{background:#fff;color:#1E5A44;border:1px solid #1E8E3E}.nochrome .nc-x{background:transparent;color:#8a6a2a;text-decoration:underline;padding:8px 6px}
+
+.nochrome .nc-tip{display:block;font-size:.85em;font-weight:600;margin-top:2px}.ncdet{margin-top:14px}
 </style>
 </head>
 <body>
+<script>
+/* 크롬이 아니면 경고 띠 */
+(function(){
+  try{
+    var ua=navigator.userAgent||'';
+    var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    var android=/Android/i.test(ua);
+    var isChrome= ios ? /CriOS/.test(ua) : (/Chrome\//.test(ua)&&!/SamsungBrowser|EdgA?\/|Edg\/|OPR|Whale|NAVER|KAKAOTALK|DaumApps|Line\/|Instagram|FBAN|FBAV|Firefox|; wv\)/.test(ua));
+    if(isChrome) return;
+    try{ if(sessionStorage.getItem('ncSkip')) return; }catch(e){}
+    var host=location.host, path=location.pathname+location.search;
+    if(!host) return; /* 파일로 열었을 때 */
+    var go='', inst='#setChrome';
+    if(ios){ go='googlechromes://'+host+path+location.hash; }
+    else if(android){ go='intent://'+host+path+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end'; }
+    var bar=document.createElement('div'); bar.className='nochrome';
+    bar.innerHTML='<span>⚠️ 지금 <b>크롬</b>이 아니에요. 오늘은 크롬에서 열어야 구글 계정이 이어져요.<small class="nc-tip">[크롬으로 열기] → 목록이 뜨면 <b>Chrome</b>을 눌러요</small></span>'+
+      (go?'<a class="nc-go" href="'+go+'">크롬으로 열기</a>':'')+
+      '<a class="nc-inst" href="'+inst+'">크롬이 없어요</a><button type="button" class="nc-x">닫기</button>';
+    document.body.insertBefore(bar,document.body.firstChild);
+    bar.querySelector('.nc-x').onclick=function(){bar.remove();try{sessionStorage.setItem('ncSkip','1');}catch(e){}};
+  }catch(e){}
+})();
+</script>
 <header class="topbar">
   <a class="brand" href="#home"><span class="dot"></span>AI Custom-Fit</a>
   <button type="button" class="shorturl" data-short="joo.is/20261212" title="눌러서 주소 복사">🔗 <b>joo.is/20261212</b><span class="su-ok">복사됨!</span></button>
@@ -1002,6 +1028,14 @@ details.insmore>summary::before{content:none!important}
     <div class="dlcard"><div class="dl-ic">🍎</div><h3>아이패드</h3><p>App Store</p><img class="dl-qr" src="img/qr_ios.png" alt="아이패드 QR 코드" loading="lazy"><a class="padbtn dl-btn" href="https://apps.apple.com/kr/app/google-chrome/id535886823" target="_blank" rel="noopener">설치하러 가기 ↗</a></div>
   </div>
   <p class="srcline">링크: Google 공식 크롬 페이지 · Google Play · App Store</p>
+  <details class="tipbox ncdet"><summary>📱 삼성 인터넷·사파리로 열렸다면?</summary><div class="inner">
+    <ol class="setlist">
+      <li>교안 맨 위 노란 띠의 <b>[크롬으로 열기]</b>를 눌러요.</li>
+      <li><b>"열기"</b> 목록이 뜨면 <b>Chrome</b>을 눌러요. (삼성 브라우저 말고!)</li>
+      <li>띠가 안 보이면 <b>크롬을 직접 열고</b> 주소창에 <b>joo.is/20261212</b>를 입력해요.</li>
+    </ol>
+    <img class="shot" src="img/samsung_open.jpg" alt="삼성 인터넷에서 크롬으로 열기를 누르면 뜨는 열기 목록: 삼성 브라우저와 Chrome 중 Chrome 선택" loading="lazy">
+  </div></details>
 </div></section>
 
 <section class="block" id="setAccount"><div class="wrap">
@@ -4984,28 +5018,7 @@ document.addEventListener('click',function(e){
 });
 document.addEventListener('keydown',function(e){var o=document.getElementById('qrBig');if(o&&e.key==='Escape')o.hidden=true;});
 
-/* 크롬이 아니면 경고 띠 */
-(function(){
-  try{
-    var ua=navigator.userAgent||'';
-    var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-    var android=/Android/i.test(ua);
-    var isChrome= ios ? /CriOS/.test(ua) : (/Chrome\//.test(ua)&&!/SamsungBrowser|EdgA?\/|Edg\/|OPR|Whale|NAVER|KAKAOTALK|DaumApps|Line\/|Instagram|FBAN|FBAV|Firefox|; wv\)/.test(ua));
-    if(isChrome) return;
-    try{ if(sessionStorage.getItem('ncSkip')) return; }catch(e){}
-    var host=location.host, path=location.pathname+location.search;
-    if(!host) return; /* 파일로 열었을 때 */
-    var go='', inst='#setChrome';
-    if(ios){ go='googlechromes://'+host+path+location.hash; }
-    else if(android){ go='intent://'+host+path+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end'; }
-    var bar=document.createElement('div'); bar.className='nochrome';
-    bar.innerHTML='<span>⚠️ 지금 <b>크롬</b>이 아니에요. 오늘은 크롬에서 열어야 구글 계정이 이어져요.</span>'+
-      (go?'<a class="nc-go" href="'+go+'">크롬으로 열기</a>':'')+
-      '<a class="nc-inst" href="'+inst+'">크롬이 없어요</a><button type="button" class="nc-x">닫기</button>';
-    document.body.insertBefore(bar,document.body.firstChild);
-    bar.querySelector('.nc-x').onclick=function(){bar.remove();try{sessionStorage.setItem('ncSkip','1');}catch(e){}};
-  }catch(e){}
-})();
+
 
 </script>
 </body>
