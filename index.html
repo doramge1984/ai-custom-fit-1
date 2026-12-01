@@ -1001,6 +1001,14 @@ body:not(.teacher) .sgbtn{display:none}
 .gg-x{border:0;background:#1E8E3E;color:#fff;border-radius:99px;padding:11px 24px;font:inherit;font-weight:800;cursor:pointer}
 .gg-go{color:#666!important;font-size:.88rem;text-decoration:underline}
 .gemnote{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start;margin:14px 0;padding:16px 18px;border:2px solid #C9D3F5;border-radius:16px;background:#F6F8FF}.gemnote p{margin:.4rem 0}.gn-img{margin:0;border-radius:12px}@media (max-width:760px){.gemnote{grid-template-columns:1fr}}
+
+.gqwrap{position:relative;display:inline-block;margin-left:6px}
+.gqbtn{padding:7px 14px;border-radius:99px;border:2px solid #0B3D2E;background:#0B3D2E;color:#fff;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer;white-space:nowrap}
+.gqmenu{position:absolute;top:calc(100% + 6px);left:0;z-index:200;min-width:260px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.15);padding:6px;display:flex;flex-direction:column}
+.gqmenu[hidden]{display:none}
+.gqmenu a{display:block;padding:10px 12px;border-radius:10px;color:#0B3D2E!important;text-decoration:none;font-weight:800}
+.gqmenu a:hover{background:#EEF5F0}.gqmenu a small{display:block;font-weight:500;color:#777;font-size:.8rem}
+.ninetip{padding:16px 18px;border-radius:14px;background:#FFFBEA;border:1px solid #F1D88A}.ninetip p{margin:.4rem 0}
 </style>
 </head>
 <body>
@@ -1035,6 +1043,13 @@ body:not(.teacher) .sgbtn{display:none}
   <button type="button" class="sgbtn teacher-only" data-sgopen title="Zoom 화면 공유용 시작 안내">🎬 시작 안내</button>
   <a class="zoombtn" href="https://jaworldwide.zoom.us/j/82291050847?pwd=qAlBbbps2j73QSmj7ymFJ1FtfXswT2.1" target="_blank" rel="noopener" title="수업 Zoom 열기">🎥 Zoom</a>
   <a class="gemtop" href="https://gemini.google.com/app" target="_blank" rel="noopener" title="Gemini 새 탭으로 열기">💎 Gemini</a>
+  <span class="gqwrap"><button type="button" class="gqbtn" data-gq aria-haspopup="true">📂 바로가기 ▾</button>
+    <span class="gqmenu" id="gqMenu" hidden>
+      <a href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener">📁 내 구글 드라이브<small>내가 만든 문서가 다 모여 있어요</small></a>
+      <a href="https://docs.google.com/document/u/0/" target="_blank" rel="noopener">📄 구글 문서<small>자기소개서 · 내보낸 문서</small></a>
+      <a href="https://gemini.google.com/app" target="_blank" rel="noopener">💎 Gemini<small>노트북은 왼쪽 ☰ 메뉴 → 노트북</small></a>
+      <a href="https://sites.google.com/u/0/" target="_blank" rel="noopener">🌐 구글 사이트<small>PART 1 직무 카드 사이트</small></a>
+    </span></span>
   <nav class="gtabs">
     <a class="gtab" data-go="setup" href="#setup">🛠 사전 세팅<span class="sub">크롬 · 계정</span></a>
     <a class="gtab" data-go="home" href="#home">🏠 홈<span class="sub">오늘의 흐름</span></a>
@@ -1099,6 +1114,13 @@ body:not(.teacher) .sgbtn{display:none}
     <ol class="setlist"><li><b>크롬</b>에서 새 탭 <b>(+)</b>을 열어요.</li><li>주소창을 <b>꾹 눌러 → 붙여넣기 → 이동</b>.</li><li>오른쪽 위 동그라미가 <b>오늘 받은 수업 계정</b>인지 확인해요.</li></ol>
     <p class="note">왜? 앱으로 열리면 태블릿에 원래 있던 <b>다른 계정</b>으로 열릴 수 있어서예요.</p></div>
     <img class="shot gn-img" src="img/gemini_guide.jpg" alt="Gemini 버튼을 누르면 뜨는 안내 창: 주소를 복사했어요, 크롬 새 탭에서 붙여넣기" loading="lazy"></div>
+</div></section>
+
+<section class="block" id="setNine"><div class="wrap">
+  <div class="tipbox ninetip"><b>💡 꿀팁 · 오른쪽 위 점 9개(⋮⋮⋮)가 안 보이면?</b>
+    <p>태블릿 크롬은 구글 화면이 모바일용으로 나와서 앱 메뉴(점 9개)가 숨어 있어요.</p>
+    <ul class="setlist"><li><b>방법 1:</b> 교안 맨 위 <b>📂 바로가기</b>에서 드라이브·문서·Gemini·사이트로 바로 가요.</li><li><b>방법 2:</b> 크롬 오른쪽 위 <b>⋮</b>(아이패드는 <b>···</b>) → <b>데스크톱 사이트</b>를 켜면 PC 화면처럼 바뀌어 점 9개가 보여요.</li></ul>
+  </div>
 </div></section>
 
 <section class="block" id="setHome"><div class="wrap">
@@ -5089,17 +5111,17 @@ document.querySelectorAll('.prompt-head .copy').forEach(function(c){
   c.insertAdjacentElement('afterend',a);
 });
 
-/* 태블릿·폰: Gemini 링크는 앱으로 새지 않게 → 주소 복사 + 안내 창 */
+/* 태블릿·폰: Gemini·문서·드라이브·사이트 링크는 앱으로 새지 않게 → 주소 복사 + 안내 창 */
 (function(){
   var ua=navigator.userAgent||'';
   var mob=/Android|iPad|iPhone|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   if(!mob) return;
-  var URL_TXT='gemini.google.com';
+  var NAMES={'gemini.google.com':'Gemini','drive.google.com':'구글 드라이브','docs.google.com':'구글 문서','sites.google.com':'구글 사이트'};
   var box=document.createElement('div'); box.className='gemguide'; box.hidden=true;
-  box.innerHTML='<div class="gg-box"><b class="gg-ok">📋 주소를 복사했어요</b><p class="gg-url">gemini.google.com</p>'+
+  box.innerHTML='<div class="gg-box"><b class="gg-ok">📋 주소를 복사했어요</b><p class="gg-url"></p>'+
     '<ol><li><b>크롬</b>에서 새 탭 <b>(+)</b>을 열어요.</li><li>주소창을 <b>꾹 눌러 → 붙여넣기</b> → <b>이동</b>.</li><li>오늘 받은 <b>수업 계정</b>으로 로그인돼 있는지 오른쪽 위 동그라미를 봐요.</li></ol>'+
-    '<p class="gg-why">버튼으로 바로 열면 Gemini <b>앱</b>으로 넘어가서 다른 계정으로 열릴 수 있어요.</p>'+
-    '<div class="gg-btns"><button type="button" class="gg-x">알겠어요</button><a class="gg-go" href="https://gemini.google.com/app" target="_blank" rel="noopener">그래도 바로 열기</a></div></div>';
+    '<p class="gg-why">버튼으로 바로 열면 <b class="gg-app"></b> <b>앱</b>으로 넘어가서 다른 계정으로 열릴 수 있어요.</p>'+
+    '<div class="gg-btns"><button type="button" class="gg-x">알겠어요</button><a class="gg-go" target="_blank" rel="noopener">그래도 바로 열기</a></div></div>';
   document.body.appendChild(box);
   box.addEventListener('click',function(e){ if(e.target===box||e.target.closest('.gg-x')||e.target.closest('.gg-go')) box.hidden=true; });
   function copy(t){
@@ -5108,12 +5130,27 @@ document.querySelectorAll('.prompt-head .copy').forEach(function(c){
     function fb(){ try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}catch(e){} }
   }
   document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href*="gemini.google.com"]');
-    if(!a||a.classList.contains('gg-go')) return;
-    if(/\/share\//.test(a.getAttribute('href'))) return; /* 공유 예시 링크는 그대로 */
-    e.preventDefault(); copy(URL_TXT); box.hidden=false;
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a||a.classList.contains('gg-go')) return;
+    var u; try{u=new URL(a.href);}catch(x){return;}
+    var name=NAMES[u.hostname]; if(!name) return;
+    if(/\/share\//.test(u.pathname)) return;               /* Gemini 공유 예시 */
+    if(/^\/(spreadsheets|forms)\//.test(u.pathname)) return; /* 계정 명단 시트·설문은 그대로 */
+    e.preventDefault();
+    var txt=u.hostname+(u.pathname.length>1&&!/^\/(app|u\/0\/?|drive\/my-drive)$/.test(u.pathname)?u.pathname+u.search:'');
+    copy(txt);
+    box.querySelector('.gg-url').textContent=txt;
+    box.querySelector('.gg-app').textContent=name;
+    box.querySelector('.gg-go').href=a.href;
+    box.hidden=false;
   },true);
 })();
+
+/* 구글 바로가기 메뉴 */
+document.addEventListener('click',function(e){
+  var m=document.getElementById('gqMenu'); if(!m) return;
+  if(e.target.closest&&e.target.closest('[data-gq]')){m.hidden=!m.hidden;return;}
+  if(!m.hidden&&!(e.target.closest&&e.target.closest('#gqMenu'))) m.hidden=true;
+});
 
 </script>
 </body>
