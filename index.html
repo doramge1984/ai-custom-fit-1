@@ -1012,6 +1012,8 @@ body:not(.teacher) .sgbtn{display:none}
 .tabnote{margin:0 0 1rem;padding:14px 16px;border-radius:12px;background:#FFF4E5;border:1px solid #F3C98B;line-height:1.7}.tabnote img{margin:.6rem 0 0}
 .sharefig{margin:10px 0;max-width:360px}.sharefig img{margin:0}.sharefig figcaption{font-size:.8rem;color:#777;margin-top:4px}
 .sharefig.wide{max-width:520px}
+.tabfigs{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.tabfigs .sharefig{flex:1 1 280px;max-width:420px}
+.tabfigs .sharefig.andfig{flex:0 0 240px;max-width:240px}
 </style>
 </head>
 <body>
@@ -1125,9 +1127,12 @@ body:not(.teacher) .sgbtn{display:none}
   <p class="lead">탭이 많으면 교안·Gemini·문서를 찾기 어려워요. <b>교안 탭 하나만 남기고</b> 시작해요.</p>
   <ol class="setlist">
     <li>크롬 위쪽에서 <b>교안 탭(AI Custom-Fit)</b>을 <b>꾹</b> 눌러요.</li>
-    <li>메뉴가 뜨면 <b>다른 탭 닫기</b>를 눌러요.</li>
+    <li>메뉴가 뜨면 <b>다른 탭 닫기</b>를 눌러요. <small>(갤럭시 탭은 <b>우측 탭 닫기</b>도 있어요. 교안 탭을 맨 왼쪽에 두고 누르면 오른쪽 탭이 한 번에 닫혀요)</small></li>
   </ol>
-  <figure class="sharefig wide"><img class="shot" src="img/ipad_closetabs.jpg" alt="아이패드 크롬에서 탭을 꾹 누르면 나오는 메뉴: 새 그룹에 탭 추가, 공유, 탭 닫기, 다른 탭 닫기" loading="lazy"><figcaption>아이패드 크롬 · 탭을 꾹 누르면 나오는 메뉴</figcaption></figure>
+  <div class="tabfigs">
+    <figure class="sharefig"><img class="shot" src="img/ipad_closetabs.jpg" alt="아이패드 크롬에서 탭을 꾹 누르면 나오는 메뉴: 새 그룹에 탭 추가, 공유, 탭 닫기, 다른 탭 닫기" loading="lazy"><figcaption>🍎 아이패드 크롬</figcaption></figure>
+    <figure class="sharefig andfig"><img class="shot" src="img/android_closetabs.jpg" alt="갤럭시 탭 크롬에서 탭을 꾹 누르면 나오는 메뉴: 닫기, 다른 탭 닫기, 우측 탭 닫기" loading="lazy"><figcaption>🤖 갤럭시 탭(안드로이드) 크롬</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="block" id="setNine"><div class="wrap">
