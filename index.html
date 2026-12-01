@@ -895,6 +895,27 @@ body.teacher span.teacher-only.skiptag{display:inline-block}
 .goal-list b{display:block;font-size:1.05rem}.goal-list p{margin:.15rem 0 0;color:#555;font-size:.92rem}
 .goal-img img{width:100%;border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:block}
 @media (max-width:760px){.goal{grid-template-columns:1fr}}
+
+/* 강사 소개 (순천대 교안에서 이식) */
+.insblock .ins small{display:none}
+.ins{position:relative;overflow:hidden;background:var(--navy);color:#fff;border-top:4px solid #EAA942;border-radius:18px;padding:28px 30px;margin:10px 0 8px}
+.ins .nm{font-size:30px;font-weight:800;line-height:1.3;margin:0 0 2px}.ins .nm span{font-size:16px;font-weight:600;color:#cfe3d9;margin-left:10px;font-style:italic}
+.ins .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.ins .ichip{color:#fff;border:1px solid #5d8a77;background:rgba(255,255,255,.07);border-radius:99px;padding:5px 14px;font-size:14px}.ins .ichip b{color:#EAA942}
+.ins .ct{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid #2f5e4c}
+.ins .ct a{color:#fff;text-decoration:none;border:1px solid #EAA942;border-radius:99px;padding:7px 16px;font-size:14px;font-weight:700}.ins .ct a:hover{background:rgba(234,169,66,.18)}
+details.insmore{margin:12px 0 0;border:1px solid var(--line);border-radius:14px;background:#fff;overflow:hidden}
+details.insmore>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:15px 20px;font-weight:800;font-size:16px}
+details.insmore>summary::-webkit-details-marker{display:none}
+details.insmore>summary .pl{color:var(--teal);font-size:22px;font-weight:800;line-height:1;transition:transform .2s}
+details.insmore[open]>summary .pl{transform:rotate(45deg)}
+details.insmore>summary .tg{margin-left:auto;font-size:13px;font-weight:700;color:var(--teal);background:#e8f3ec;border-radius:99px;padding:4px 12px}
+.insgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px 34px;background:var(--navy);color:#fff;padding:24px 26px}
+.insgrid .col.wide{grid-column:1/-1}
+.insgrid h4{margin:0 0 10px;font-size:16px;color:#EAA942;border-bottom:1px solid #2f5e4c;padding-bottom:7px}
+.insgrid ul{margin:0;padding-left:18px}.insgrid li{margin:6px 0;font-size:15px;line-height:1.6;color:#cfe3d9}
+@media (max-width:640px){.insgrid{grid-template-columns:1fr}}
+@media (max-width:480px){.ins{padding:22px 20px}.ins .nm{font-size:25px}.ins .nm span{display:block;margin:2px 0 0}details.insmore>summary .tg{display:none}}
+details.insmore>summary::before{content:none!important}
 </style>
 </head>
 <body>
@@ -918,6 +939,15 @@ body.teacher span.teacher-only.skiptag{display:inline-block}
   <p class="sub">AI가 나에게 묻고, 나는 답하고, 공식 사이트에서 확인해요. 직무 찾기부터 회사 맞춤 자기소개서까지, 버튼만 고르면 프롬프트가 완성돼요.</p>
   <div class="homeurl">📌 오늘 수업 주소 <b>joo.is/20261212</b><button type="button" class="shorturl hu-copy" data-short="joo.is/20261212">복사<span class="su-ok">복사됨!</span></button><small>주소를 잊으면 친구에게 물어보거나, 맨 위 🔗를 눌러 복사해요</small></div>
   <div class="pills"><span class="pill">대상 · <b>특성화고 2학년</b></span><span class="pill">방식 · <b>Zoom 실시간 · PART 1~3</b></span><span class="pill">도구 · <b>ChatGPT 또는 Gemini</b></span></div>
+</div></section>
+
+<section class="block insblock"><div class="wrap">
+  <span class="eyebrow">👩‍🏫 INSTRUCTOR · 오늘의 강사</span>
+<section class="ins" aria-label="강사 소개"><small>INSTRUCTOR · 강사</small>
+<div class="nm">이애진<span>Lee Ae-jin</span></div>
+<div class="chips"><span class="ichip">구글 공식 PD 파트너사 · FlowDX <b>대표</b></span><span class="ichip">구글 공식 트레이너 (Google Certified Trainer)</span><span class="ichip">🎓 서울대학교 정보문화학(ICT)</span></div>
+<div class="ct"><a href="mailto:ai@flowdx.kr">✉ ai@flowdx.kr</a><a href="tel:01023198419">☎ 010-2319-8419</a><a href="https://capable-tarsier-97affe.netlify.app/" target="_blank" rel="noopener">🔗 프로필 보기</a></div></section>
+<details class="insmore"><summary><span class="pl">+</span>강사 상세 이력 보기<span class="tg">학력 · 경력 · 저서</span></summary><div class="insgrid"><div class="col"><h4>🎓 학력 · 자격</h4><ul><li>서울대학교 정보문화학(ICT)</li><li>Google Certified Trainer (구글 공식 트레이너)</li><li>Gemini Certified Educator (제미나이 에듀케이터)</li><li>ADsP · 데이터 분석 준전문가</li></ul></div><div class="col"><h4>📰 언론 보도 · 공식 성과</h4><ul><li>중앙뉴스타임스(2025.11) · 인천시교육청 교육연수원 직무연수</li><li>인천광역시교육청(2025.12) · 초·중등 교실수업혁명 직무연수 운영</li><li>미디어투데이(2025.07) · 파주교육지원청 AI 소통 역량 강화·실무 적용</li></ul></div><div class="col wide"><h4>🏫 교육 · 행정 혁신 주요 경력</h4><ul><li>구글 코리아 제미나이 아카데미 주강사</li><li>전국 학교장·교감 대상 AI 리터러시 리더십 연수 200회+</li><li>대학 교직원·교수·학생 대상 AI 행정 혁신 연수</li><li>경기도교육연구원 박사급 연구원 대상 정책연구 AI 활용 연수</li><li>5~9급 교육행정직 공무원 AI 정책보고서 연수</li><li>한국과학창의재단 ‘찾아가는 학교컨설팅’ 코디네이터·주강사</li><li>대원외고 등 특목고 AI 연수 및 영재교육연구소 강사 양성 연수</li></ul></div><div class="col"><h4>🏛️ 대학 연수</h4><ul><li>고려대학교 대학생 연수 (유튜버 미미미누 촬영)</li><li>성균관대학교</li><li>숙명여자대학교</li><li>한양대학교 교직원 연수</li><li>대진대학교 교수 연수</li></ul></div><div class="col"><h4>🏢 기업 연수</h4><ul><li>삼성전자 임원 연수</li><li>LG생활건강</li><li>삼성바이오에피스</li><li>SK에코플래닛</li></ul></div><div class="col"><h4>💼 산업 현장 실무</h4><ul><li>FlowDX 대표 — AI 비즈니스 모델링·공공기관 DX 전환 컨설팅 총괄</li><li>Ebay·G마켓·옥션 해외 플랫폼 개발 프로젝트 기획 참여</li><li>Nexon·Ebay 등 글로벌 기업 주요 프로젝트 기획·개발</li></ul></div><div class="col"><h4>📚 주요 저서</h4><ul><li>『HTML, CSS, JavaScript를 배우는 마법코딩학교』</li><li>『AI시대, 보고서가 당신의 무기가 된다』</li><li>『AI 기반 문화콘텐츠 기획』</li></ul></div></div></details>
 </div></section>
 
 <section class="block"><div class="wrap">
