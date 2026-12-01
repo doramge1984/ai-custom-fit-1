@@ -1014,6 +1014,9 @@ body:not(.teacher) .sgbtn{display:none}
 .sharefig.wide{max-width:520px}
 .tabfigs{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}.tabfigs .sharefig{flex:1 1 280px;max-width:420px}
 .tabfigs .sharefig.andfig{flex:0 0 240px;max-width:240px}
+.gemnote.lp{grid-template-columns:1fr auto;border-color:#F3C98B;background:#FFF8EC}.gemnote.lp .andfig{margin:0}.gg-easy{margin:0 0 10px;padding:8px 12px;border-radius:10px;background:#FFF4E5;font-size:.95rem}
+.gemnote.lp .andfig{flex:none;max-width:230px;width:230px}
+.sg-dev{margin:-8px 0 14px;padding:12px 18px;border-radius:14px;background:#FFF4E5;font-size:clamp(17px,2vw,24px);color:#5a3d00}
 </style>
 </head>
 <body>
@@ -1119,6 +1122,10 @@ body:not(.teacher) .sgbtn{display:none}
     <ol class="setlist"><li><b>크롬</b>에서 새 탭 <b>(+)</b>을 열어요.</li><li>주소창을 <b>꾹 눌러 → 붙여넣기 → 이동</b>.</li><li>오른쪽 위 동그라미가 <b>오늘 받은 수업 계정</b>인지 확인해요.</li></ol>
     <p class="note">왜? 앱으로 열리면 태블릿에 원래 있던 <b>다른 계정</b>으로 열릴 수 있어서예요.</p></div>
     <img class="shot gn-img" src="img/gemini_guide.jpg" alt="Gemini 버튼을 누르면 뜨는 안내 창: 주소를 복사했어요, 크롬 새 탭에서 붙여넣기" loading="lazy"></div>
+  <div class="gemnote lp"><div class="gn-tx"><b>✨ 더 쉬운 방법: 버튼을 <u>꾹</u> 누르기</b>
+    <p>💎 Gemini나 [Gemini 열기] 버튼을 <b>짧게 누르지 말고 꾹</b> 누르면 메뉴가 떠요. 여기서 <b>새 탭에서 열기</b>를 누르면 앱으로 넘어가지 않고 <b>크롬 새 탭</b>에서 바로 열려요. 주소를 복사해서 붙여 넣을 필요가 없어요.</p>
+    <p class="note">구글 문서·드라이브·사이트 버튼도 똑같이 <b>꾹 → 새 탭에서 열기</b>로 열면 돼요.</p></div>
+    <figure class="sharefig andfig"><img class="shot gn-img" src="img/android_gemini_longpress.jpg" alt="갤럭시 탭 크롬에서 Gemini 버튼을 꾹 누르면 나오는 메뉴: 새 탭에서 열기, 새 탭을 그룹에서 열기, 시크릿 탭에서 열기 등" loading="lazy"><figcaption>🤖 갤럭시 탭 · Gemini 버튼을 꾹 누른 화면</figcaption></figure></div>
 </div></section>
 
 <section class="block" id="setTabs"><div class="wrap">
@@ -1231,6 +1238,7 @@ body:not(.teacher) .sgbtn{display:none}
 <div class="sguide" id="sGuide" hidden><div class="sg-box">
   <span class="sg-kick">AI Custom-Fit · 수업 시작 전에</span>
   <h2>태블릿으로 들어오는 친구는 <b>이 순서대로!</b></h2>
+  <p class="sg-dev">먼저 <b>채팅</b>에 내 기기를 써 주세요 → <b>🍎 아이패드</b> · <b>🤖 갤럭시 탭</b> · <b>💻 PC</b></p>
   <div class="sg-step"><span class="sg-n">1</span><div><b>크롬(Chrome) 설치하기</b><p>갤럭시 탭 → <b>Play 스토어</b> · 아이패드 → <b>App Store</b><br>검색창에 <b class="sg-kw">Chrome</b> 검색 → 설치 <small>(이미 있으면 건너뛰기)</small></p></div></div>
   <div class="sg-step"><span class="sg-n">2</span><div><b>크롬을 열고 주소창에 입력하기</b><p class="sg-url">joo.is/20261212</p><small>사파리·삼성 인터넷 말고 꼭 <b>크롬</b>에서!</small></div></div>
   <p class="sg-foot">들어오면 맨 위 <b>🛠 사전 세팅</b> 탭에서 내 계정을 확인해요.</p>
@@ -5145,7 +5153,7 @@ document.querySelectorAll('.prompt-head .copy').forEach(function(c){
   var box=document.createElement('div'); box.className='gemguide'; box.hidden=true;
   box.innerHTML='<div class="gg-box"><b class="gg-ok">📋 주소를 복사했어요</b><p class="gg-url"></p>'+
     '<ol><li><b>크롬</b>에서 새 탭 <b>(+)</b>을 열어요.</li><li>주소창을 <b>꾹 눌러 → 붙여넣기</b> → <b>이동</b>.</li><li>오늘 받은 <b>수업 계정</b>으로 로그인돼 있는지 오른쪽 위 동그라미를 봐요.</li></ol>'+
-    '<p class="gg-why">버튼으로 바로 열면 <b class="gg-app"></b> <b>앱</b>으로 넘어가서 다른 계정으로 열릴 수 있어요.</p>'+
+    '<p class="gg-easy">✨ <b>더 쉬운 방법:</b> 이 창을 닫고 버튼을 <b>꾹</b> 눌러 → <b>새 탭에서 열기</b></p>'+'<p class="gg-why">버튼으로 바로 열면 <b class="gg-app"></b> <b>앱</b>으로 넘어가서 다른 계정으로 열릴 수 있어요.</p>'+
     '<div class="gg-btns"><button type="button" class="gg-x">알겠어요</button><a class="gg-go" target="_blank" rel="noopener">그래도 바로 열기</a></div></div>';
   document.body.appendChild(box);
   box.addEventListener('click',function(e){ if(e.target===box||e.target.closest('.gg-x')||e.target.closest('.gg-go')) box.hidden=true; });
