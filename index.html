@@ -924,6 +924,16 @@ details.insmore>summary::before{content:none!important}
 .giftbox ol{margin:0;padding-left:20px}.giftbox li{margin:4px 0;line-height:1.6}.giftbox small{color:#6b6b6b}
 .giftbox .gb-num{font-size:1.1em;letter-spacing:.5px}
 .gb-copy{margin-left:8px;border:1px solid #EAA942;background:#fff;border-radius:99px;padding:3px 12px;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;color:#8a5a00}
+
+.padbtn-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:.8rem 0}
+.padbtn{display:inline-flex;align-items:center;gap:6px;min-height:52px;padding:12px 26px;border-radius:14px;background:linear-gradient(135deg,#E8505B,#F07A4A);color:#fff!important;font-weight:800;font-size:1.05rem;text-decoration:none;box-shadow:0 6px 16px rgba(232,80,91,.28)}
+.padbtn:hover{filter:brightness(1.05)}.padbtn-row small{color:#6b6b6b}
+.padcall{margin:1.4rem 0 0;padding:16px 18px;border:2px solid #F3B4B8;border-radius:14px;background:#FFF5F5}.padcall .padbtn-row{margin:.6rem 0 .3rem}.padhow{color:#6b6b6b}
+.capdev{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:12px 0 18px}
+.capcard{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff}.capcard h3{margin:0 0 8px}
+.caplist{margin:0 0 6px;padding-left:18px}.caplist li{margin:8px 0;line-height:1.6}
+.srcline{font-size:.8rem;color:#777;margin:.4rem 0 0}
+@media (max-width:760px){.capdev{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1329,13 +1339,14 @@ details.insmore>summary::before{content:none!important}
             <li><b>게시된 사이트: 공개</b> → 친구들이 링크로 볼 수 있어요. 그대로 두고 <b>완료</b>를 눌러요.</li>
           </ul><img class="shot" src="img/sites_s4.jpg" alt="공유 창: 초안 제한됨, 게시된 사이트 공개, 완료" loading="lazy">
         </li>
-        <li>오른쪽 위 <b>🔗 (링크)</b> 아이콘 → <b>게시된 사이트 링크</b> 창에서 <b>링크 복사</b> → 패들렛 내 게시물 댓글에 붙여 넣어요.<img class="shot" src="img/sites_s5.jpg" alt="게시된 사이트 링크 창의 링크 복사 버튼" loading="lazy"></li>
+        <li>오른쪽 위 <b>🔗 (링크)</b> 아이콘 → <b>게시된 사이트 링크</b> 창에서 <b>링크 복사</b> → 패들렛 내 게시물 댓글에 붙여 넣어요.<p class="padbtn-row"><a class="padbtn" href="https://padlet.com/doramge1984/ai-custom-fit-s025nlt6jfoq2xr64v6t" target="_blank" rel="noopener">📌 패들렛 열기 ↗</a><small>새 탭으로 열려요. 다 올리면 이 화면으로 돌아와요.</small></p><img class="shot" src="img/sites_s5.jpg" alt="게시된 사이트 링크 창의 링크 복사 버튼" loading="lazy"></li>
       </ol>
       <p class="note">⚠️ 게시된 사이트가 <b>공개</b>라서, 주소를 아는 누구나 볼 수 있어요. 나중에 내리고 싶으면 같은 공유 창의 '게시된 사이트' 메뉴(공개 ▾)에서 선생님과 함께 정리해요. '내 사이트를 볼 수 있는 사용자'가 <b>모든 사용자</b>로 되어 있어서, 게시하면 주소를 아는 누구나 볼 수 있어요. 게시 전에 실명·학교 이름·연락처가 없는지 꼭 봐요. 사이트는 내 구글 드라이브에 저장돼요. ChatGPT 캔버스에는 이 메뉴가 없을 수 있어요.</p>
       <p style="margin-top:1rem"><a class="linkbtn" href="https://sites.google.com/u/0/" target="_blank" rel="noopener">🌐 내가 만든 구글 사이트 다시 보기 ↗</a></p>
       <p class="note">나중에 내 카드 사이트를 다시 보거나 고치고 싶으면 이 버튼을 눌러요. 수업 때 쓴 계정으로 로그인하면 내가 만든 사이트 목록이 나와요.</p>
     </div></details>
-    <details class="tipbox gdocs padtog" style="margin:1.4rem 0 2rem"><summary>📌 패들렛에 공유하기</summary><div class="inner">
+    <div class="padcall"><b>✅ 직무 후보 카드 링크를 패들렛에 올려요</b><p class="padbtn-row"><a class="padbtn" href="https://padlet.com/doramge1984/ai-custom-fit-s025nlt6jfoq2xr64v6t" target="_blank" rel="noopener">📌 패들렛에 올리기 ↗</a><small>새 탭으로 열려요. 다 올리면 이 화면으로 돌아와요.</small></p><small class="padhow">올리는 방법이 헷갈리면 아래 ‘📌 패들렛에 공유하기’를 펼쳐 봐요.</small></div>
+    <details class="tipbox gdocs padtog" style="margin:.6rem 0 2rem"><summary>📌 패들렛에 공유하기</summary><div class="inner">
     <ol>
       <li>링크 복사: 구글 사이트로 내보냈으면 <b>게시된 사이트 링크</b>, 아니면 Gemini 캔버스 오른쪽 위 <b>공유</b> → 링크 복사</li>
       <li><a href="https://padlet.com/doramge1984/ai-custom-fit-s025nlt6jfoq2xr64v6t" target="_blank" rel="noopener"><b>패들렛</b></a>을 열고 <b>'AI로 나에게 맞는 직무 찾기 - 제미나이캔버스 + 구글사이트'</b> 칸 아래 <b>+</b>를 눌러요.</li>
@@ -1671,6 +1682,7 @@ details.insmore>summary::before{content:none!important}
         <li><b>일반 액세스</b>를 <b>제한됨 → 링크가 있는 모든 사용자</b>로 바꾸고, 오른쪽은 <b>뷰어</b> 그대로 둬요.</li>
         <li><b>링크 복사</b> → <b>완료</b>를 누르고, 패들렛에 붙여 넣어요.</li>
       </ol>
+      <p class="padbtn-row"><a class="padbtn" href="https://padlet.com/doramge1984/ai-custom-fit-s025nlt6jfoq2xr64v6t" target="_blank" rel="noopener">📌 패들렛에 올리기 ↗</a><small>새 탭으로 열려요. 다 올리면 이 화면으로 돌아와요.</small></p>
       <p class="note">⚠️ 링크가 있는 사람은 누구나 볼 수 있어요. 문서 제목과 내용에 <b>실명·학교 이름·연락처</b>가 없는지 먼저 확인해요. 제목은 실명 대신 닉네임으로 써요.</p>
       <img class="shot" src="img/docs_share.jpg" alt="구글 문서 공유 창에서 일반 액세스를 링크가 있는 모든 사용자로 바꾸는 화면" loading="lazy">
     </div>
@@ -2765,11 +2777,23 @@ ToT 기법으로 각자 좋은 점과 걱정되는 점을 말하고,
 
 <section class="block"><div class="wrap">
   <span class="eyebrow">🧰 TIPS · 알아두면 편한 것</span><h2 class="sec">📸 화면 캡처하는 방법</h2>
-  <p class="lead">직무 카드, AI 답변, 진단 결과를 그림으로 남기거나 패들렛에 올릴 때 써요.</p>
-  <div class="capwrap one">
-    <img class="shot capimg" src="img/capture_keys.jpg" alt="캡처 단축키: 윈도우 + Shift + S 와 Prt Sc 키 위치" loading="lazy">
+  <p class="lead">직무 카드, AI 답변, 진단 결과를 그림으로 남기거나 패들렛에 올릴 때 써요. <b>내 기기</b>에 맞는 방법을 보세요.</p>
+  <div class="capdev">
+    <div class="capcard"><h3>💻 PC · 노트북 (윈도우)</h3>
+      <p><kbd>⊞ Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> → 원하는 부분을 드래그 → 붙일 곳에서 <kbd>Ctrl</kbd> + <kbd>V</kbd></p>
+      <img class="shot capimg" src="img/capture_keys.jpg" alt="캡처 단축키: 윈도우 + Shift + S 와 Prt Sc 키 위치" loading="lazy">
+      <p class="note">💡 맥북은 <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd>로 원하는 부분을 캡처해요. 스크롤이 긴 페이지를 통째로 캡처하려면 아래 확장 프로그램 <b>GoFullPage</b>를 써요.</p>
+    </div>
+    <div class="capcard"><h3>📱 태블릿</h3>
+      <ul class="caplist">
+        <li><b>아이패드 (홈 버튼 없음)</b><br>상단 버튼 + 음량 버튼 하나를 <b>동시에 빠르게</b> 눌렀다 떼요.</li>
+        <li><b>아이패드 (홈 버튼 있음)</b><br>상단 버튼 + 홈 버튼을 <b>동시에 빠르게</b> 눌렀다 떼요.</li>
+        <li><b>갤럭시 탭</b><br>측면 버튼 + 음량(하) 버튼을 <b>동시에 가볍게</b> 눌렀다 떼요.</li>
+      </ul>
+      <p class="note">✅ 캡처한 사진은 아이패드는 <b>사진</b> 앱, 갤럭시 탭은 <b>갤러리</b> 앱에 저장돼요. 패들렛에서는 <b>+</b> → 사진(이미지) 올리기로 골라 넣어요.<br>✋ 태블릿에는 Ctrl+V가 없어요. 붙일 칸을 <b>꾹 누르고 → 붙여넣기</b>를 눌러요.<br>⚠️ 너무 길게 누르면 전원 화면이나 음량 막대가 떠요. 짧게 동시에!</p>
+      <p class="srcline">출처: <a href="https://support.apple.com/ko-kr/guide/ipad/ipad08a40f3b/ipados" target="_blank" rel="noopener">Apple 지원 · iPad 스크린샷</a> · <a href="https://www.samsungsvc.co.kr/solution/280087" target="_blank" rel="noopener">삼성전자서비스 · 갤럭시 탭 화면 캡처</a></p>
+    </div>
   </div>
-  <p class="note">💡 맥북은 <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd>로 원하는 부분을 캡처해요. 스크롤이 긴 페이지를 통째로 캡처하려면 아래 확장 프로그램 <b>GoFullPage</b>를 써요.</p>
 
   <div class="tiplist">
     <details class="tipbox"><summary>⌨️ 알아두면 편한 크롬 단축키 <span class="cnt">10개</span></summary><div class="inner">
@@ -2787,7 +2811,7 @@ ToT 기법으로 각자 좋은 점과 걱정되는 점을 말하고,
 <section class="block" id="warmupBlock"><div class="wrap">
   <span class="eyebrow">🎮 PRACTICE · 손 풀기</span>
   <h2 class="sec">🎮 손 풀기 게임 · 복사·붙여넣기·캡처 연습</h2>
-  <p class="lead">위에서 본 <b>화면 캡처</b>와 <b>복사·붙여넣기</b>를 게임으로 연습해요. 카드를 눌러 시작하고, 수업 후에 혼자 해 봐도 좋아요.</p>
+  <p class="lead">위에서 본 <b>화면 캡처</b>와 <b>복사·붙여넣기</b>를 게임으로 연습해요. 카드를 눌러 시작하고, 수업 후에 혼자 해 봐도 좋아요. <small>(키보드가 있는 PC용 게임이에요. 태블릿은 위 태블릿 캡처 방법으로 한 번 찍어 보면 돼요.)</small></p>
   <div class="wu-open"><a class="linkbtn" href="warmup.html" target="_blank" rel="noopener">🎮 새 창에서 크게 열기 ↗</a></div>
   <iframe class="wu-frame" src="warmup.html" title="워밍업 게임" loading="lazy" onload="(function(f){function fit(){try{var d=f.contentDocument;if(d&&d.body)f.style.height=(d.documentElement.scrollHeight+8)+'px';}catch(e){}}fit();try{new ResizeObserver(fit).observe(f.contentDocument.body);}catch(e){}})(this)"></iframe>
 </div></section>
