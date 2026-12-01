@@ -1000,6 +1000,7 @@ body:not(.teacher) .sgbtn{display:none}
 .gg-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .gg-x{border:0;background:#1E8E3E;color:#fff;border-radius:99px;padding:11px 24px;font:inherit;font-weight:800;cursor:pointer}
 .gg-go{color:#666!important;font-size:.88rem;text-decoration:underline}
+.gemnote{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start;margin:14px 0;padding:16px 18px;border:2px solid #C9D3F5;border-radius:16px;background:#F6F8FF}.gemnote p{margin:.4rem 0}.gn-img{margin:0;border-radius:12px}@media (max-width:760px){.gemnote{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1093,7 +1094,11 @@ body:not(.teacher) .sgbtn{display:none}
     <li>로그인되면 아래 버튼으로 <b>Gemini</b>가 열리는지 확인해요.</li>
   </ol>
   <div class="links"><a class="linkbtn" href="https://gemini.google.com" target="_blank" rel="noopener">Gemini 열기 ↗</a></div>
-  <p class="note">💡 태블릿에서 Gemini를 누르면 앱 설치 화면으로 넘어갈 수 있어요. 그럴 땐 크롬 주소창에 <b>gemini.google.com</b>을 직접 입력해요.</p>
+  <div class="gemnote"><div class="gn-tx"><b>📱 태블릿에서 Gemini 버튼을 누르면 이 창이 떠요</b>
+    <p>맨 위 <b>💎 Gemini</b>나 프롬프트 옆 <b>[Gemini 열기]</b>를 누르면, Gemini <b>앱</b>으로 넘어가지 않도록 주소만 복사하고 이 안내 창을 보여 줘요. 놀라지 말고 순서대로 해요.</p>
+    <ol class="setlist"><li><b>크롬</b>에서 새 탭 <b>(+)</b>을 열어요.</li><li>주소창을 <b>꾹 눌러 → 붙여넣기 → 이동</b>.</li><li>오른쪽 위 동그라미가 <b>오늘 받은 수업 계정</b>인지 확인해요.</li></ol>
+    <p class="note">왜? 앱으로 열리면 태블릿에 원래 있던 <b>다른 계정</b>으로 열릴 수 있어서예요.</p></div>
+    <img class="shot gn-img" src="img/gemini_guide.jpg" alt="Gemini 버튼을 누르면 뜨는 안내 창: 주소를 복사했어요, 크롬 새 탭에서 붙여넣기" loading="lazy"></div>
 </div></section>
 
 <section class="block" id="setHome"><div class="wrap">
