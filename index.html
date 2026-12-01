@@ -992,6 +992,14 @@ body:not(.teacher) .sgbtn{display:none}
 .prompt-head .gemgo{display:inline-flex;align-items:center;margin-left:6px;padding:5px 12px;border-radius:99px;background:linear-gradient(135deg,#4285F4,#9B72CB,#D96570);color:#fff!important;font-size:.82rem;font-weight:800;text-decoration:none;white-space:nowrap;cursor:pointer}
 .prompt-head .gemgo.same{background:#EEF2FB;color:#3A5BA0!important;cursor:default;font-weight:700}
 .gemtop{display:inline-flex;align-items:center;margin-left:6px;padding:7px 14px;border-radius:99px;background:linear-gradient(135deg,#4285F4,#9B72CB,#D96570);color:#fff!important;font-weight:800;font-size:.9rem;text-decoration:none;white-space:nowrap}
+.gemguide{position:fixed;inset:0;z-index:100002;background:rgba(20,30,60,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.gemguide[hidden]{display:none}
+.gg-box{background:#fff;border-radius:22px;padding:24px 26px;max-width:520px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.gg-ok{display:block;font-size:1.15rem;color:#1E8E3E}.gg-url{margin:6px 0 10px;font-size:1.7rem;font-weight:900;color:#4A5FD6;letter-spacing:.02em}
+.gg-box ol{margin:0 0 10px;padding-left:22px;line-height:1.8;font-size:1.02rem}.gg-why{font-size:.88rem;color:#666;margin:0 0 14px}
+.gg-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gg-x{border:0;background:#1E8E3E;color:#fff;border-radius:99px;padding:11px 24px;font:inherit;font-weight:800;cursor:pointer}
+.gg-go{color:#666!important;font-size:.88rem;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -5075,6 +5083,32 @@ document.querySelectorAll('.prompt-head .copy').forEach(function(c){
   if(same){a.removeAttribute('href');a.setAttribute('role','note');}
   c.insertAdjacentElement('afterend',a);
 });
+
+/* 태블릿·폰: Gemini 링크는 앱으로 새지 않게 → 주소 복사 + 안내 창 */
+(function(){
+  var ua=navigator.userAgent||'';
+  var mob=/Android|iPad|iPhone|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(!mob) return;
+  var URL_TXT='gemini.google.com';
+  var box=document.createElement('div'); box.className='gemguide'; box.hidden=true;
+  box.innerHTML='<div class="gg-box"><b class="gg-ok">📋 주소를 복사했어요</b><p class="gg-url">gemini.google.com</p>'+
+    '<ol><li><b>크롬</b>에서 새 탭 <b>(+)</b>을 열어요.</li><li>주소창을 <b>꾹 눌러 → 붙여넣기</b> → <b>이동</b>.</li><li>오늘 받은 <b>수업 계정</b>으로 로그인돼 있는지 오른쪽 위 동그라미를 봐요.</li></ol>'+
+    '<p class="gg-why">버튼으로 바로 열면 Gemini <b>앱</b>으로 넘어가서 다른 계정으로 열릴 수 있어요.</p>'+
+    '<div class="gg-btns"><button type="button" class="gg-x">알겠어요</button><a class="gg-go" href="https://gemini.google.com/app" target="_blank" rel="noopener">그래도 바로 열기</a></div></div>';
+  document.body.appendChild(box);
+  box.addEventListener('click',function(e){ if(e.target===box||e.target.closest('.gg-x')||e.target.closest('.gg-go')) box.hidden=true; });
+  function copy(t){
+    try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).catch(fb); return; } }catch(e){}
+    fb();
+    function fb(){ try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();}catch(e){} }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="gemini.google.com"]');
+    if(!a||a.classList.contains('gg-go')) return;
+    if(/\/share\//.test(a.getAttribute('href'))) return; /* 공유 예시 링크는 그대로 */
+    e.preventDefault(); copy(URL_TXT); box.hidden=false;
+  },true);
+})();
 
 </script>
 </body>
